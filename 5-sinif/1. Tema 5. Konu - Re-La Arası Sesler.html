@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Elimdeki Dizek</title>
+<style>
+/* =====================================================================
+   MÜZİK ATÖLYESİ — ORTAK TASARIM SİSTEMİ (tüm seride aynı kalır)
+   ===================================================================== */
+:root{
+  --bg:#FFF4E2;
+  --ink:#2A2350; --ink-2:#5A5480; --ink-3:#9A93B8;
+  --card:#FFFFFF; --cream:#FFF9EF; --edge:#F3DFC2; --edge-d:#E8CBA3;
+  /* canlı ana renkler + basılı gölge tonları */
+  --grape:#6A4CFF;  --grape-d:#4630D6; --grape-s:#ECE7FF; --grape-e:#CFC4FF;
+  --coral:#FF5C72;  --coral-d:#DB3A55; --coral-s:#FFE7EB; --coral-e:#FFC2CC;
+  --sun:#FFC23D;    --sun-d:#E59A00;   --sun-s:#FFF3D2;   --sun-e:#FFDF8E;
+  --mint:#21C690;   --mint-d:#0E9C6C;  --mint-s:#DDF8EE;  --mint-e:#A6EBD2;
+  --sky:#33B5FF;    --sky-d:#168ACF;   --sky-s:#E0F3FF;   --sky-e:#AEE0FF;
+  --gold:#F2B21B;
+  --r-xl:30px; --r-lg:24px; --r-md:18px;
+  --font:"Nunito","Baloo 2","Fredoka","Noto Sans","Ubuntu","Cantarell","DejaVu Sans",system-ui,sans-serif;
+  --tap:66px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(14px,1.04vw,22px)}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23EDB878' fill-opacity='.26' stroke='%23EDB878' stroke-opacity='.26' stroke-width='5' stroke-linecap='round'%3E%3Cpath fill='none' d='M44 78V36l30-7v40'/%3E%3Cellipse stroke='none' cx='35' cy='79' rx='10' ry='7.5' transform='rotate(-18 35 79)'/%3E%3Cellipse stroke='none' cx='65' cy='70' rx='10' ry='7.5' transform='rotate(-18 65 70)'/%3E%3Cpath fill='none' d='M190 170v-44c10 5 16 12 12 24'/%3E%3Cellipse stroke='none' cx='181' cy='171' rx='10' ry='7.5' transform='rotate(-18 181 171)'/%3E%3Cpath fill='none' d='M110 226c6-14 24-14 30 0M200 52l6 6M206 52l-6 6'/%3E%3Ccircle stroke='none' cx='128' cy='118' r='4'/%3E%3Ccircle stroke='none' cx='26' cy='200' r='3'/%3E%3Ccircle stroke='none' cx='238' cy='108' r='3.5'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 6% 12%,#FFE0E8 0,transparent 30%),
+    radial-gradient(circle at 96% 8%,#DFF0FF 0,transparent 32%),
+    radial-gradient(circle at 80% 96%,#E2F9EC 0,transparent 34%),
+    radial-gradient(circle at 18% 92%,#F0E8FF 0,transparent 30%),
+    var(--bg);}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+svg{display:block}
+
+.app{height:100vh;display:grid;grid-template-rows:auto auto 1fr auto}
+
+/* ---------- Üst bar ---------- */
+.topbar{display:flex;align-items:center;gap:1.1rem;padding:.9rem 1.6rem .4rem}
+.brand{width:3.6rem;height:3.6rem;border-radius:18px;background:var(--grape);display:grid;place-items:center;flex:none;
+  box-shadow:0 5px 0 var(--grape-d);transform:rotate(-6deg)}
+.brand svg{width:60%;height:60%}
+.titles{flex:1;min-width:0}
+.series{display:inline-block;font-size:.84rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--coral);
+  padding:.18rem .6rem;border-radius:999px;box-shadow:0 3px 0 var(--coral-d);margin-bottom:.25rem}
+.title{font-size:1.9rem;font-weight:900;line-height:1.05;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subtitle{font-size:1.05rem;color:var(--ink-2);font-weight:700}
+.tools{display:flex;gap:.7rem;align-items:center}
+.chip-btn{height:3.5rem;min-width:3.5rem;padding:0 1rem;border-radius:18px;background:#fff;border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge-d);
+  display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:900;font-size:1rem;transition:transform .08s,box-shadow .08s}
+.chip-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge-d)}
+.chip-btn svg{width:1.45rem;height:1.45rem}
+.stop-all{background:var(--coral);color:#fff;border-color:var(--coral);box-shadow:0 5px 0 var(--coral-d);display:none;animation:pulse 1.2s ease-in-out infinite}
+.stop-all.show{display:flex}
+.stop-all:active{box-shadow:0 1px 0 var(--coral-d)}
+@keyframes pulse{50%{filter:brightness(1.12)}}
+
+/* Renkli piyano düğmesi */
+.piano-fab{height:3.9rem;padding:0 1.25rem 0 .7rem;border-radius:20px;color:#fff;display:flex;align-items:center;gap:.6rem;
+  background:linear-gradient(120deg,var(--coral) 0%,#FF8A4C 45%,var(--sun) 100%);box-shadow:0 6px 0 var(--coral-d),0 14px 24px -10px rgba(219,58,85,.6);
+  font-weight:900;font-size:1.1rem;text-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .08s,box-shadow .08s;animation:wiggle 7s ease-in-out infinite}
+.piano-fab:active{transform:translateY(5px);box-shadow:0 1px 0 var(--coral-d)}
+.piano-fab .pk{width:2.9rem;height:2.4rem;border-radius:10px;background:#fff;display:flex;gap:2px;padding:3px;position:relative;box-shadow:inset 0 -3px 0 #F0E6FF}
+.piano-fab .pk i{flex:1;border-radius:0 0 4px 4px;display:block}
+.piano-fab .pk b{position:absolute;top:3px;width:12%;height:55%;background:var(--ink);border-radius:0 0 3px 3px}
+.piano-fab.open{background:linear-gradient(120deg,var(--grape),var(--sky));box-shadow:0 6px 0 var(--grape-d);animation:none}
+@keyframes wiggle{0%,90%,100%{transform:rotate(0)}92%{transform:rotate(-5deg) scale(1.05)}94%{transform:rotate(5deg) scale(1.05)}96%{transform:rotate(-3deg)}}
+
+/* ---------- Ders akışı (adımlar) ---------- */
+.steps{display:flex;gap:.8rem;padding:.7rem 1.6rem .9rem;overflow-x:auto;scrollbar-width:none}
+.step{--c:var(--grape);--cd:var(--grape-d);--cs:var(--grape-s);
+  flex:1;min-width:10rem;display:flex;align-items:center;gap:.7rem;padding:.45rem .9rem .45rem .5rem;border-radius:22px;
+  background:#fff;border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge-d);min-height:var(--tap);text-align:left;transition:transform .1s,box-shadow .1s,background .2s}
+.step:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge-d)}
+.step .n{width:2.8rem;height:2.8rem;border-radius:14px;display:grid;place-items:center;background:var(--cs);color:var(--c);flex:none}
+.step .n svg{width:1.6rem;height:1.6rem}
+.step .l{font-weight:900;font-size:1.18rem;line-height:1.1;display:block}
+.step .m{font-size:.9rem;font-weight:800;color:var(--ink-2)}
+.step.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 5px 0 var(--cd);transform:translateY(-2px)}
+.step.on .n{background:#fff} .step.on .m{color:rgba(255,255,255,.85)}
+.s-coral{--c:var(--coral);--cd:var(--coral-d);--cs:var(--coral-s)} .s-sky{--c:var(--sky);--cd:var(--sky-d);--cs:var(--sky-s)}
+.s-grape{--c:var(--grape);--cd:var(--grape-d);--cs:var(--grape-s)} .s-sun{--c:var(--sun);--cd:var(--sun-d);--cs:var(--sun-s)}
+.s-mint{--c:var(--mint);--cd:var(--mint-d);--cs:var(--mint-s)}
+.s-sun.on{color:var(--ink)} .s-sun.on .m{color:rgba(42,35,80,.85)}
+/* Aktif sekmede koyu, doygun zemin + yazı gölgesi (akıllı tahtada parlamaya karşı) */
+.step.on{text-shadow:0 2px 0 rgba(0,0,0,.18)} .step.on .m{color:#fff;opacity:.95}
+.s-sky.on{background:#0F7FC2;border-color:#0F7FC2;box-shadow:0 5px 0 #0A5E91} .s-sky.on .n{color:#0F7FC2}
+.s-mint.on{background:#0A8C60;border-color:#0A8C60;box-shadow:0 5px 0 #066A48} .s-mint.on .n{color:#0A8C60}
+.s-coral.on{background:#EC3F58;border-color:#EC3F58;box-shadow:0 5px 0 #C22A43}
+.s-sun.on{text-shadow:none}
+
+/* ---------- Sahne ---------- */
+.stage{position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;padding:.3rem 1.6rem 1.1rem;overflow:auto;display:none;animation:rise .35s ease}
+.scene.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:1.2rem;height:100%}
+
+/* Oyun kartı: renkli çerçeve + basılı alt gölge */
+.card{--cb:var(--edge);--cs:var(--edge-d);
+  background:var(--card);border-radius:var(--r-xl);border:3px solid var(--cb);box-shadow:0 8px 0 var(--cs),0 20px 34px -20px rgba(120,70,20,.4);
+  padding:1.25rem 1.4rem;position:relative;min-height:0}
+.c-grape{--cb:var(--grape-e);--cs:#B3A4FF} .c-coral{--cb:var(--coral-e);--cs:#FF9FAE} .c-sun{--cb:var(--sun-e);--cs:#F7C75A}
+.c-mint{--cb:var(--mint-e);--cs:#7FDDB9} .c-sky{--cb:var(--sky-e);--cs:#83CDFA}
+.inset{background:var(--cream);border:3px dashed var(--edge);border-radius:var(--r-lg)}
+.kicker{white-space:nowrap;display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#fff;
+  background:var(--k,var(--grape));padding:.28rem .75rem;border-radius:999px;margin-bottom:.55rem;box-shadow:0 3px 0 var(--kd,var(--grape-d))}
+.kicker svg{width:.95rem;height:.95rem}
+.k-coral{--k:var(--coral);--kd:var(--coral-d)} .k-sun{--k:var(--sun);--kd:var(--sun-d);color:var(--ink)} .k-mint{--k:var(--mint);--kd:var(--mint-d)}
+.k-sky{--k:var(--sky);--kd:var(--sky-d)}
+h2{font-size:1.5rem;font-weight:900;line-height:1.15;margin-bottom:.45rem}
+h3{font-size:1.25rem;font-weight:900;margin-bottom:.3rem}
+.sub{font-size:1.04rem;line-height:1.4;color:var(--ink-2);font-weight:700}
+p{font-size:1.12rem;line-height:1.45;color:var(--ink-2);font-weight:700}
+.big-q{font-size:1.42rem;font-weight:900;line-height:1.35}
+
+/* ---------- Butonlar (basılma hissi) ---------- */
+.btn{--b:var(--grape);--bd:var(--grape-d);--bt:#fff;
+  min-height:var(--tap);padding:0 1.6rem;border-radius:22px;font-weight:900;font-size:1.1rem;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  background:var(--b);color:var(--bt);box-shadow:0 6px 0 var(--bd);transition:transform .07s,box-shadow .07s,background .2s;position:relative}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--bd)}
+.btn svg{width:1.45rem;height:1.45rem}
+.btn.ghost{--b:#fff;--bd:var(--edge-d);--bt:var(--ink);border:3px solid var(--edge)}
+.btn.coral{--b:var(--coral);--bd:var(--coral-d)} .btn.mint{--b:var(--mint);--bd:var(--mint-d)} .btn.sky{--b:var(--sky);--bd:var(--sky-d)}
+.btn.sun{--b:var(--sun);--bd:var(--sun-d);--bt:var(--ink)}
+.btn.is-playing{--b:var(--coral);--bd:var(--coral-d);--bt:#fff;border-color:var(--coral)}
+.btn.xl{min-height:5.4rem;padding:0 2.2rem;font-size:1.45rem;border-radius:26px}
+.btn.xl svg{width:2.1rem;height:2.1rem}
+.seg{display:flex;background:var(--cream);border:3px solid var(--edge);border-radius:22px;padding:.3rem;gap:.3rem}
+.seg button{flex:1;min-height:3.4rem;border-radius:16px;font-weight:900;font-size:1rem;padding:0 .8rem;color:var(--ink-2);transition:all .12s}
+.seg button.on{background:var(--ink);color:#fff;box-shadow:0 4px 0 #120E33}
+.seg button:active{transform:translateY(2px)}
+.toggle{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.45rem;min-height:5.2rem;padding:.6rem .85rem;border-radius:var(--r-md);
+  background:var(--cream);border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge-d);font-weight:900;font-size:.92rem;width:100%;text-align:left}
+.toggle:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge-d)}
+.toggle .sw{width:3.3rem;height:1.95rem;border-radius:999px;background:#DCD2C3;position:relative;transition:background .2s;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:.25rem;left:.25rem;width:1.45rem;height:1.45rem;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .2s}
+.toggle.on{background:var(--mint-s);border-color:var(--mint-e);box-shadow:0 4px 0 #8ADDBF}
+.toggle.on .sw{background:var(--mint)} .toggle.on .sw::after{transform:translateX(1.35rem)}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .9rem;border-radius:999px;font-size:1.05rem;font-weight:900;background:var(--grape-s);color:var(--grape);border:2px solid var(--grape-e)}
+
+/* ---------- Takım skor tablosu (maskotlu) ---------- */
+.teams{display:grid;grid-template-columns:repeat(var(--tc,4),1fr);gap:.9rem}
+.team{--t:var(--grape);--td:var(--grape-d);
+  border-radius:var(--r-lg);padding:.6rem .8rem .6rem .6rem;background:var(--t);color:#fff;box-shadow:0 6px 0 var(--td);
+  display:flex;align-items:center;gap:.7rem;transition:transform .2s;position:relative;text-align:left}
+.team .mascot{width:3.3rem;height:3.3rem;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.team .mascot svg{width:2.2rem;height:2.2rem}
+.team .nm{font-weight:900;font-size:1.2rem;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.team .tag{font-size:.8rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--td);padding:.12rem .5rem;border-radius:999px;display:inline-block;margin-bottom:.2rem;visibility:hidden}
+.team .sc{margin-left:auto;font-size:2.3rem;font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.team .adj{display:flex;flex-direction:column;gap:.25rem}
+.team .adj button{width:2.1rem;height:1.7rem;border-radius:9px;background:rgba(255,255,255,.25);font-weight:900;color:#fff}
+.team.turn{transform:translateY(-5px) scale(1.03);box-shadow:0 6px 0 var(--td),0 0 0 5px #fff,0 0 0 9px var(--t)}
+.team.turn .tag{visibility:visible;animation:bob 1s ease-in-out infinite}
+.team.turn .mascot{animation:bob 1s ease-in-out infinite}
+.team.pop .sc{animation:pop .5s ease}
+.team.sun{color:var(--ink)} .team.sun .nm,.team.sun .sc{text-shadow:none} .team.sun .adj button{background:rgba(0,0,0,.1);color:var(--ink)}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes pop{40%{transform:scale(1.6)}}
+
+/* ---------- Geri bildirim ---------- */
+.toast{position:fixed;left:50%;top:20%;transform:translate(-50%,-12px) scale(.85);opacity:0;pointer-events:none;z-index:60;
+  padding:1rem 2.1rem;border-radius:999px;font-size:1.65rem;font-weight:900;color:#fff;transition:all .25s cubic-bezier(.3,1.6,.5,1)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast.ok{background:var(--mint);box-shadow:0 6px 0 var(--mint-d)} .toast.no{background:var(--coral);box-shadow:0 6px 0 var(--coral-d)}
+.toast.info{background:var(--grape);box-shadow:0 6px 0 var(--grape-d)}
+.spark{position:fixed;z-index:70;pointer-events:none;width:26px;height:26px;margin:-13px 0 0 -13px;animation:spark .9s ease-out forwards}
+.spark svg{width:100%;height:100%}
+@keyframes spark{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg);opacity:0}}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-8px) rotate(-1deg)}40%{transform:translateX(7px) rotate(1deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* ---------- Alt imza ---------- */
+.footer{text-align:center;font-size:.82rem;font-weight:800;color:var(--ink-2);opacity:.75;padding:.2rem 1rem .5rem;letter-spacing:.02em}
+
+/* ---------- Sabit piyano (açılır alt panel) ---------- */
+.piano-sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(#3A2E8F,#251C66);padding:.8rem 1.2rem 1.1rem;border-radius:30px 30px 0 0;
+  box-shadow:0 -6px 0 var(--grape),0 -24px 50px -20px rgba(0,0,0,.5);transform:translateY(110%);transition:transform .34s cubic-bezier(.2,.9,.2,1)}
+.piano-sheet.open{transform:none}
+.piano-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;color:#fff}
+.piano-head .lbl{font-weight:900;letter-spacing:.12em;font-size:.95rem;text-transform:uppercase;margin-right:auto;display:flex;align-items:center;gap:.5rem}
+.piano-head .lbl i{width:.7rem;height:.7rem;border-radius:50%;display:block}
+.piano-head button{height:3.1rem;min-width:3rem;padding:0 1.1rem;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:1.02rem;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.piano-head button:active{transform:translateY(3px);box-shadow:none}
+.piano-head button.on{background:#fff;color:var(--ink)}
+.piano-head .close{background:var(--coral);box-shadow:0 4px 0 var(--coral-d)}
+.piano-head .oct{font-weight:900;min-width:5.5rem;text-align:center;font-size:.92rem}
+.keys{position:relative;height:min(30vh,17rem);display:flex;touch-action:none}
+.wkey{flex:1;position:relative;margin:0 3px;border:2.5px solid #CFC4EE;border-top:0;border-radius:0 0 16px 16px;background:linear-gradient(#fff 82%,#EEE9FA);box-shadow:inset 0 -7px 0 #D9D1EE;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.25rem;padding-bottom:.9rem;transition:background .05s}
+.wkey .dot{width:.85rem;height:.85rem;border-radius:50%;background:var(--kc)}
+.wkey .nm{font-weight:900;font-size:1.4rem;color:#17123A;letter-spacing:.01em}
+.wkey .oc{font-size:.8rem;font-weight:900;color:#5A5480;margin-top:-.25rem}
+.wkey.down{background:linear-gradient(#fff 10%,var(--kc));box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);transform:translateY(3px)}
+.wkey.lit{background:linear-gradient(#FFF6DA 30%,var(--gold));box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.bkey{position:absolute;top:0;height:58%;border-radius:0 0 11px 11px;background:linear-gradient(#4A4170,#1D173F);z-index:2;outline:3px solid #251C66;
+  box-shadow:inset 0 -6px 0 #0D0A24,0 4px 8px rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;padding-bottom:.6rem}
+.bkey .nm{font-size:.92rem;font-weight:900;color:#fff;text-shadow:0 1px 0 #000}
+.bkey.down{background:linear-gradient(#8A7BFF,var(--grape-d));transform:translateY(2px)}
+.bkey.lit{background:linear-gradient(#FFD66B,#D99500)}
+.keys.hide-names .nm,.keys.hide-names .oc{visibility:hidden}
+
+/* =====================================================================
+   KONUYA ÖZEL STİLLER — Elimdeki Dizek (Re–La arası sesler)
+   ===================================================================== */
+.flexcol{display:flex;flex-direction:column;gap:.6rem}
+.rowhead{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.rowhead h2,.rowhead h3{margin:0}
+.rowfoot{display:flex;align-items:center;gap:.8rem}
+.svgbox{flex:1;min-height:0;position:relative}
+.svgbox>svg{width:100%;height:100%;display:block}
+.say{flex:1;font-weight:900;font-size:1.35rem;color:var(--ink);min-height:2rem}
+.say small{display:block;font-size:.95rem;color:var(--ink-2);font-weight:800}
+svg .hi{opacity:0;transition:opacity .18s;pointer-events:none}
+svg .hi.on{opacity:1}
+svg .nt{cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),filter .2s;transform-box:fill-box;transform-origin:center}
+svg .nt.lit{transform:scale(1.22);filter:drop-shadow(0 0 8px #FFC23D) drop-shadow(0 0 3px #fff)}
+svg .bdg{opacity:0;transition:opacity .25s,transform .25s;transform-box:fill-box;transform-origin:center;transform:scale(.4)}
+svg .bdg.on{opacity:1;transform:none}
+svg .pop{animation:notepop .35s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes notepop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+svg .col-bg{fill:#FFF9EF;stroke:#F3DFC2;stroke-width:2;stroke-dasharray:6 8;transition:fill .15s}
+svg .col-bg.play{fill:#ECE7FF;stroke:#B3A4FF;stroke-dasharray:none}
+svg .col-bg.done{fill:#DDF8EE;stroke:#A6EBD2;stroke-dasharray:none}
+svg text{font-family:var(--font);font-weight:900}
+.hit{fill:transparent;cursor:pointer}
+
+/* Isınma */
+.warm{grid-template-columns:1.35fr 1fr;grid-template-rows:auto 1fr}
+.think{grid-column:1/-1;display:flex;gap:1.4rem;align-items:center;padding:1rem 1.4rem;background:linear-gradient(115deg,var(--grape),#8E5BFF 60%,#B363F0);border-color:#8C72FF;--cs:var(--grape-d);color:#fff}
+.think .qs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;flex:1}
+.think .qbox{background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.3);border-radius:var(--r-lg);padding:.8rem 1.1rem;display:flex;gap:.9rem;align-items:center}
+.think .qbox .qm{width:3rem;height:3rem;border-radius:14px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:1.7rem;font-weight:900;flex:none;box-shadow:0 4px 0 var(--sun-d)}
+.counters{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end}
+.pill.cnt{font-size:1.15rem;padding:.45rem 1rem}
+.pill.cnt.sky{background:var(--sky-s);color:var(--sky-d);border-color:var(--sky-e)}
+.pill.cnt.coral{background:var(--coral-s);color:var(--coral-d);border-color:var(--coral-e)}
+.pill.cnt.full{background:var(--mint);color:#fff;border-color:var(--mint-d)}
+.ladder{display:flex;gap:.5rem;align-items:flex-end;flex:1;min-height:6rem;width:100%;justify-content:center;padding-top:.6rem}
+.ladder .rung{flex:1;max-width:4.6rem;border-radius:16px 16px 8px 8px;background:var(--sun-s);border:3px solid var(--sun-e);display:flex;align-items:flex-start;justify-content:center;padding-top:.4rem;
+  font-size:1.15rem;font-weight:900;color:#B57800;transition:all .12s}
+.ladder .rung.on{background:var(--kc);border-color:rgba(0,0,0,.12);color:#fff;transform:translateY(-8px);box-shadow:0 6px 0 rgba(0,0,0,.16);text-shadow:0 2px 0 rgba(0,0,0,.18)}
+
+/* Keşfet */
+.discover{grid-template-columns:1.75fr 1fr}
+.nowbox{display:flex;align-items:center;gap:.9rem;padding:.45rem 1.1rem;border-radius:20px;background:var(--cream);border:3px dashed var(--edge);min-width:22rem;min-height:4.2rem}
+.nowbox .dot{width:2.6rem;height:2.6rem;border-radius:50%;flex:none;border:3px solid var(--ink)}
+.nowbox .big{font-size:2.1rem;font-weight:900;line-height:1}
+.nowbox .inf{font-weight:900;font-size:1.1rem;line-height:1.2}
+.nowbox .inf small{display:block;color:var(--ink-2);font-size:.95rem;font-weight:800}
+.notebar{display:flex;gap:.7rem;align-items:stretch}
+.nbtn{--kc:var(--grape);flex:1;min-height:4.2rem;border-radius:20px;background:#fff;border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge-d);font-weight:900;font-size:1.45rem;
+  display:flex;align-items:center;justify-content:center;gap:.55rem;transition:transform .08s,box-shadow .08s,background .15s}
+.nbtn i{width:1.15rem;height:1.15rem;border-radius:50%;background:var(--kc);border:2px solid var(--ink)}
+.nbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge-d)}
+.nbtn.on{background:var(--kc);border-color:var(--kc);box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.nbtn.on{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)} .nbtn.on.light{color:var(--ink);text-shadow:none}
+.notebar .btn{flex:1.4}
+.ids{display:grid;gap:.5rem;flex:1;min-height:0;grid-auto-rows:1fr}
+.idrow{--kc:var(--grape);display:grid;grid-template-columns:4.2rem 1fr 7.4rem;align-items:center;gap:.8rem;text-align:left;padding:.3rem .7rem;border-radius:var(--r-md);
+  background:var(--cream);border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge-d);transition:all .15s;min-height:0}
+.idrow:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge-d)}
+.idrow .nm{height:3.2rem;border-radius:14px;background:var(--kc);display:grid;place-items:center;font-weight:900;font-size:1.3rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.idrow b{font-size:1.15rem;display:block;line-height:1.15}
+.idrow small{font-size:.95rem;font-weight:800;color:var(--ink-2);line-height:1.15;display:block}
+.idrow svg{width:100%;height:3.3rem}
+.idrow.on{background:#fff;border-color:var(--kc);box-shadow:0 4px 0 var(--kc)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.rule{display:flex;gap:.6rem;align-items:center;padding:.5rem .7rem;border-radius:var(--r-md);background:var(--sky-s);border:3px solid var(--sky-e)}
+.rule svg{width:4.6rem;height:3rem;flex:none}
+.rule b{display:block;font-size:1.05rem}
+.rule span{font-size:.92rem;font-weight:800;color:var(--ink-2);line-height:1.2;display:block}
+
+/* Uygulayalım */
+.compose{grid-template-columns:1fr 21rem}
+.controls{display:flex;flex-direction:column;gap:.42rem;padding:.9rem 1rem;overflow:hidden}
+.controls .btn.xl{min-height:4.4rem;font-size:1.35rem;width:100%}
+.controls .seg button{min-height:3rem}
+.controls .toggle{min-height:3.5rem;padding:.35rem .75rem;gap:.25rem}
+.controls .btn{min-height:3.4rem;font-size:1rem;padding:0 .8rem}
+.ctl-lbl{font-size:.86rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:.1rem}
+.tempo{display:flex;align-items:center;gap:.6rem;justify-content:space-between}
+.tempo .v{font-size:2.1rem;font-weight:900;min-width:4.6rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+.tempo .v small{font-size:.72rem;color:var(--ink-3);display:block;font-weight:900}
+.tempo button{width:3.6rem;height:3.6rem;border-radius:20px;background:#fff;border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge-d);font-size:1.8rem;font-weight:900}
+.tempo button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge-d)}
+.tempo-hint{font-size:.92rem;font-weight:800;color:var(--ink-2)}
+.tg-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.respect{margin-top:auto;display:flex;gap:.6rem;align-items:center;padding:.5rem .8rem;border-radius:var(--r-md);background:var(--coral-s);border:3px solid var(--coral-e);color:var(--coral-d);font-weight:900;font-size:.95rem;line-height:1.25}
+.respect svg{width:1.7rem;height:1.7rem;flex:none}
+.palette{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.palette .pc{--kc:var(--grape);display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border-radius:999px;background:#fff;border:3px solid var(--edge);font-weight:900;font-size:1.05rem}
+.palette .pc i{width:.95rem;height:.95rem;border-radius:50%;background:var(--kc);border:2px solid var(--ink)}
+
+/* Oyun */
+.game{grid-template-rows:auto 1fr}
+.game-top{display:flex;gap:1rem;align-items:center}
+.game-top .seg{min-width:22rem}
+.teams{display:grid;grid-template-columns:repeat(var(--tc,4),1fr);gap:.9rem}
+.arena{display:flex;flex-direction:column;gap:.8rem}
+.round-info{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.round-info .seg{margin-left:auto;min-width:19rem}
+.found{font-weight:900;color:var(--ink-2);font-size:1.18rem}
+.prompt{display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap;flex:1}
+.prompt .lb{font-size:1.4rem;font-weight:900;color:var(--ink-2);margin-right:.3rem}
+.tchip{display:inline-flex;align-items:center;justify-content:center;min-width:5rem;height:3.6rem;padding:0 1.1rem;border-radius:18px;background:var(--ink);color:#fff;font-size:1.9rem;font-weight:900;box-shadow:0 5px 0 #120E33;transition:all .2s}
+.tchip.done{background:var(--mint);box-shadow:0 5px 0 var(--mint-d)}
+.prompt .ar{font-size:2rem;font-weight:900;color:var(--ink-3)}
+.refrow{display:flex;justify-content:center;gap:1rem;align-items:center}
+.refpill{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.3rem;border-radius:999px;font-weight:900;font-size:1.35rem;background:var(--cream);border:3px solid var(--edge);color:var(--ink-2);transition:all .15s}
+.refpill.on{background:var(--sun);border-color:var(--sun-d);color:var(--ink);transform:scale(1.08);box-shadow:0 5px 0 var(--sun-d)}
+.refpill.hid.on{background:var(--coral);border-color:var(--coral-d);color:#fff;box-shadow:0 5px 0 var(--coral-d)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.opt{min-height:5.4rem;border-radius:var(--r-lg);background:#fff;border:3px solid var(--edge);box-shadow:0 6px 0 var(--edge-d);padding:.8rem 1.2rem;text-align:left;display:flex;gap:1rem;align-items:center;transition:transform .08s,box-shadow .08s,background .2s}
+.opt:active{transform:translateY(5px);box-shadow:0 1px 0 var(--edge-d)}
+.opt .no{width:3.1rem;height:3.1rem;border-radius:15px;background:var(--grape);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.35rem;flex:none;box-shadow:0 4px 0 var(--grape-d)}
+.opt:nth-child(2) .no{background:var(--sky);box-shadow:0 4px 0 var(--sky-d)} .opt:nth-child(3) .no{background:var(--coral);box-shadow:0 4px 0 var(--coral-d)}
+.opt:nth-child(4) .no{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 var(--sun-d)}
+.opt:nth-child(5) .no{background:var(--mint);box-shadow:0 4px 0 var(--mint-d)}
+.opt .tx{font-weight:900;font-size:1.25rem;line-height:1.3}
+.opt.ok{background:var(--mint-s);border-color:var(--mint);box-shadow:0 6px 0 var(--mint-d)} .opt.ok .no{background:var(--mint);box-shadow:0 4px 0 var(--mint-d);color:#fff}
+.opt.no{background:var(--coral-s);border-color:var(--coral);box-shadow:0 6px 0 var(--coral-d)} .opt.no .no{background:var(--coral);color:#fff}
+.opts.mini{flex:1;min-height:0;grid-auto-rows:1fr}
+.opts.mini.five{grid-template-columns:repeat(5,1fr)}
+.opt.mini{flex-direction:column;align-items:stretch;gap:.3rem;padding:.5rem .7rem;min-height:0}
+.opt.mini .top{display:flex;align-items:center;gap:.6rem}
+.opt.mini .no{width:2.5rem;height:2.5rem;font-size:1.1rem;border-radius:12px}
+.opt.mini .tx{font-size:1.3rem}
+.opts.mini .opt.mini{padding:.7rem .9rem}
+.opt.mini svg{width:100%;flex:1;min-height:0;height:0}
+.center-row{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+
+/* Pekiştir */
+.review{grid-template-columns:1.4fr 1fr}
+.review>.card{display:flex;flex-direction:column}
+.review>.card>.kicker,.flexcol>.kicker{align-self:flex-start}
+.quiz-q{font-size:1.55rem;font-weight:900;line-height:1.3;margin:.4rem 0 .6rem}
+.quiz-q b{color:var(--grape-d)}
+.quiz-vis{display:flex;align-items:center;justify-content:center;gap:1.2rem;height:10rem;margin-bottom:.7rem}
+.quiz-vis>svg{height:100%;width:auto;background:var(--cream);border:3px dashed var(--edge);border-radius:var(--r-md);padding:.3rem}
+.quiz-prog{display:flex;gap:.45rem;margin-bottom:.3rem}
+.quiz-prog i{flex:1;height:.7rem;border-radius:999px;background:var(--edge)}
+.quiz-prog i.on{background:var(--grape)} .quiz-prog i.ok{background:var(--mint)} .quiz-prog i.no{background:var(--coral)}
+.review .opts{flex:1;grid-auto-rows:1fr;max-height:22rem}.review .opt{min-height:5.6rem}.review .opt .tx{font-size:1.4rem}
+.selfrow{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;padding:.7rem 0;border-bottom:3px dashed var(--edge)}
+.selfrow:last-child{border:0}
+.selfrow .st{font-weight:900;font-size:1.1rem;line-height:1.3}
+.votes{display:flex;gap:.45rem}
+.vote{min-width:4.8rem;height:4rem;border-radius:16px;font-weight:900;font-size:.95rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;border:3px solid}
+.vote b{font-size:1.35rem}
+.vote:active{transform:translateY(3px)}
+.vote.y{background:var(--mint-s);color:var(--mint-d);border-color:var(--mint-e);box-shadow:0 4px 0 #8ADDBF}
+.vote.k{background:var(--sun-s);color:#B57800;border-color:var(--sun-e);box-shadow:0 4px 0 #F7C75A}
+.vote.h{background:var(--coral-s);color:var(--coral-d);border-color:var(--coral-e);box-shadow:0 4px 0 #FF9FAE}
+.done-banner{text-align:center;padding:1.2rem 0}
+.done-banner .medal{width:6rem;height:6rem;margin:0 auto .6rem;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 6px 0 var(--sun-d)}
+.done-banner .medal svg{width:3.6rem;height:3.6rem}
+
+@media (max-width:1100px){
+  .warm{grid-template-columns:1fr}.think{flex-direction:column;align-items:stretch}
+  .compose{grid-template-columns:1fr}
+  .discover,.review{grid-template-columns:1fr}
+  .grid{height:auto}.svgbox{min-height:16rem}
+  .opts.mini.five{grid-template-columns:repeat(3,1fr)}
+  .piano-fab span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== ÜST BAR ===== -->
+  <header class="topbar">
+    <div class="brand" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5a2.6 2.6 0 1 1-2.6-2.6A2.6 2.6 0 0 1 9 18.5Zm0 0V5.2l10-2v12.3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.4" cy="15.5" r="2.6" stroke="#fff" stroke-width="2.4"/></svg>
+    </div>
+    <div class="titles">
+      <div class="series">Müzik Atölyesi</div>
+      <div class="title">Elimdeki Dizek</div>
+      <div class="subtitle">Re · Mi · Fa · Sol · La — dizekteki yerlerini tanıyalım</div>
+    </div>
+    <div class="tools">
+      <button class="chip-btn stop-all" id="stopAll" title="Çalan sesi durdur (Esc)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>Durdur
+      </button>
+      <button class="chip-btn" id="fsBtn" title="Tam ekran (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+      <button class="piano-fab" id="pianoFab" title="Piyano (P)" aria-label="Piyano">
+        <span class="pk"><i style="background:#FF5C72"></i><i style="background:#FF9A3D"></i><i style="background:#FFC23D"></i><i style="background:#21C690"></i><i style="background:#33B5FF"></i><b style="left:22%"></b><b style="left:41%"></b><b style="left:79%"></b></span>
+        <span>Piyano</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== DERS AKIŞI ===== -->
+  <nav class="steps" id="steps"></nav>
+
+  <!-- ===== SAHNELER ===== -->
+  <main class="stage" id="stage">
+
+    <!-- 1. ISINMA -->
+    <section class="scene" data-scene="0">
+      <div class="grid warm">
+        <div class="card think">
+          <div style="flex:0 0 17rem">
+            <div class="kicker k-sun">Düşünelim – Bulalım</div>
+            <h2 style="color:#fff">Elimiz bir dizek olabilir mi?</h2>
+            <p style="color:#E8E2FF">Önce dizeği tanıyalım, sonra sesimizi ısıtalım.</p>
+          </div>
+          <div class="qs">
+            <div class="qbox"><span class="qm">?</span><div class="big-q">Elinizi yana çevirin: 5 parmağınız ve aralarındaki boşluklar neye benziyor?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">Dizekte kaç çizgi, kaç aralık vardır? Çizgileri hangi yönden sayarız?</div></div>
+          </div>
+        </div>
+
+        <div class="card c-sky flexcol">
+          <div class="rowhead">
+            <div><div class="kicker k-sky">Dizeği Tanıyalım</div><h3>Çizgilere ve aralıklara dokunarak sayalım</h3></div>
+            <div class="counters"><span class="pill cnt sky" id="cntL">Çizgi 0 / 5</span><span class="pill cnt coral" id="cntS">Aralık 0 / 4</span></div>
+          </div>
+          <div class="svgbox" id="countBox"></div>
+          <div class="rowfoot">
+            <div class="say" id="countSay">Bir çizgiye ya da aralığa dokunun.<small>Çizgiler ve aralıklar aşağıdan yukarı sayılır.</small></div>
+            <button class="btn sky" id="countDemo" data-primary></button>
+            <button class="btn ghost" id="countReset">Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="card c-sun flexcol">
+          <div class="kicker k-sun" style="align-self:flex-start">Ses Merdiveni</div>
+          <h3 style="margin:0">Re'den La'ya çıkalım, geri inelim</h3>
+          <p class="sub">1. turda “na” ile, 2. turda nota adlarıyla söyleyelim. Her notada o yeri elinizde gösterin!</p>
+          <div class="ladder" id="ladder"></div>
+          <div class="say" id="ladSay" style="text-align:center;flex:none">Hazır olduğumuzda başlayalım.</div>
+          <button class="btn sun" id="ladderBtn" style="width:100%"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KEŞFET -->
+    <section class="scene" data-scene="1">
+      <div class="grid discover">
+        <div class="card c-grape flexcol">
+          <div class="rowhead">
+            <div><div class="kicker">El Dizeği</div><h2>Parmaklar çizgi, aralar aralık!</h2></div>
+            <div class="nowbox" id="nowBox"></div>
+          </div>
+          <div class="svgbox" id="edBox"></div>
+          <div class="notebar" id="noteBar"></div>
+        </div>
+        <div class="card c-sky flexcol">
+          <div><div class="kicker k-sky">Nota Kimlikleri</div><h2 style="margin:0">Hangi nota nerede?</h2></div>
+          <div class="ids" id="ids"></div>
+          <div class="rules">
+            <div class="rule"><svg viewBox="0 0 92 60"><g stroke="#2A2350" stroke-width="3"><line x1="4" x2="88" y1="12" y2="12"/><line x1="4" x2="88" y1="30" y2="30"/><line x1="4" x2="88" y1="48" y2="48"/></g><ellipse cx="46" cy="30" rx="13" ry="9.5" transform="rotate(-18 46 30)" fill="#FFC23D" stroke="#2A2350" stroke-width="3"/></svg><div><b>Çizgi notası</b><span>Çizgi, notanın tam ortasından geçer.</span></div></div>
+            <div class="rule"><svg viewBox="0 0 92 60"><g stroke="#2A2350" stroke-width="3"><line x1="4" x2="88" y1="12" y2="12"/><line x1="4" x2="88" y1="30" y2="30"/><line x1="4" x2="88" y1="48" y2="48"/></g><ellipse cx="46" cy="39" rx="13" ry="9.5" transform="rotate(-18 46 39)" fill="#21C690" stroke="#2A2350" stroke-width="3"/></svg><div><b>Aralık notası</b><span>İki çizginin arasına oturur.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. UYGULAYALIM -->
+    <section class="scene" data-scene="2">
+      <div class="grid compose">
+        <div class="card c-grape flexcol">
+          <div class="rowhead">
+            <div><div class="kicker">Kendi Ezgini Diz</div><h2>Dizeğe dokun, notanı yerleştir!</h2></div>
+            <div class="palette" id="palette"></div>
+          </div>
+          <p class="sub" style="margin-top:-.3rem">Bir kutuya, notanın yüksekliğinde dokunun. Aynı notaya yeniden dokunursanız silinir; boş kutu “sus” olur. <b style="color:var(--coral-d)">İpucu:</b> Ezgini Re ile bitirirsen “bitti” hissi verir.</p>
+          <div class="svgbox" id="compBox"></div>
+        </div>
+        <div class="card controls">
+          <button class="btn xl" id="compPlay" data-primary></button>
+          <div class="ctl-lbl">Tını</div>
+          <div class="seg" id="toneSeg"><button data-k="piano" class="on">Piyano</button><button data-k="xylo">Ksilofon</button></div>
+          <div class="ctl-lbl">Hız (♩ / dakika)</div>
+          <div class="tempo"><button id="tDown">−</button><div class="v" id="tVal">84<small>BPM</small></div><button id="tUp">+</button></div>
+          <div class="tempo-hint" id="tHint"></div>
+          <div class="ctl-lbl">Sesler</div>
+          <div class="tg-grid" id="compToggles">
+            <button class="toggle on" data-tg="acc">Re eşliği<span class="sw"></span></button>
+            <button class="toggle" data-tg="click">Metronom<span class="sw"></span></button>
+            <button class="toggle on" data-tg="names">Nota adları<span class="sw"></span></button>
+            <button class="toggle" data-tg="loop">Tekrarla<span class="sw"></span></button>
+          </div>
+          <div class="ctl-lbl">Düzenle</div>
+          <button class="btn sun" id="compRand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Rastgele ezgi</button>
+          <div class="tg-grid">
+            <button class="btn ghost" id="compUndo">↶ Geri al</button>
+            <button class="btn ghost" id="compClear">Temizle</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OYUN -->
+    <section class="scene" data-scene="3">
+      <div class="grid game">
+        <div style="display:grid;gap:.9rem">
+          <div class="game-top">
+            <div>
+              <div class="kicker k-coral">Takım Yarışması</div>
+              <h2 style="margin:0" id="gameTitle">Dizekte Yakala</h2>
+            </div>
+            <div class="seg" id="gameSeg" style="margin-left:auto"><button data-g="catch" class="on">Dizekte Yakala</button><button data-g="ear">Kulaktan Nota Avı</button></div>
+            <div class="ctl-lbl" style="margin:0">Takım</div><div class="seg" id="teamCountSeg" title="Takım sayısı" style="min-width:11rem"><button data-t="2">2</button><button data-t="3">3</button><button data-t="4" class="on">4</button></div>
+          </div>
+          <div class="teams" id="teams"></div>
+        </div>
+        <div class="card arena c-coral" id="arena"></div>
+      </div>
+    </section>
+
+    <!-- 5. PEKİŞTİR -->
+    <section class="scene" data-scene="4">
+      <div class="grid review">
+        <div class="card c-grape" id="quizCard"></div>
+        <div class="card c-mint">
+          <div class="kicker k-mint">Öz Değerlendirme</div>
+          <h2>Kendimizi değerlendirelim</h2>
+          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları sayıp ilgili kutuya dokunun.</p>
+          <div id="selfRows"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Mahmut Furkan KARAKAYA tarafından eğitim amaçlı hazırlanmıştır.</footer>
+</div>
+
+<!-- ===== SABİT PİYANO (açılır alt panel) ===== -->
+<div class="piano-sheet" id="pianoSheet">
+  <div class="piano-head">
+    <span class="lbl"><i style="background:var(--coral)"></i><i style="background:var(--sun)"></i><i style="background:var(--mint)"></i>Sınıf Piyanosu</span>
+    <button id="octDown">− Oktav</button><span class="oct" id="octLbl"></span><button id="octUp">+ Oktav</button>
+    <button id="nameTg" class="on">Nota adları</button>
+    <button id="pianoClose" class="close">Kapat ✕</button>
+  </div>
+  <div class="keys" id="keys"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Konuya özel piyano aralığı (Do4 – Do5: Re–La arası seslerin tamamı) */
+window.PIANO_CONFIG = { start:60, octaves:1 };
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   ORTAK ÇEKİRDEK — tüm seride aynı kalır
+   ===================================================================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const NOTE_TR = ['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const NOTE_COLOR = {0:'#FF5C72',2:'#FF9A3D',4:'#FFC23D',5:'#21C690',7:'#19B9B0',9:'#33B5FF',11:'#8A6BFF'}; // Do-Si renk kodları
+const pc = m => ((m%12)+12)%12;
+const noteName = m => NOTE_TR[pc(m)];
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+const ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="5.5" width="13" height="13" rx="2.8"/></svg>';
+const ICON_WIND = '<svg viewBox="0 0 24 24" fill="none" stroke="#2A2350" stroke-width="2.8" stroke-linecap="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>';
+const ICON_STAR = c => `<svg viewBox="0 0 24 24"><path fill="${c}" d="M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6l-6.2 4.1 2-7.2L2 8.9l7.4-.3z"/></svg>`;
+
+/* ---------- SES MOTORU (Web Audio API) ----------
+   Tekil ses kanalı (Audio Lock): ezgi/ritim gibi her oynatma bir "oturum"dur.
+   Yeni oturum başlarken önceki oturum anında susturulur ve bağlantısı kesilir.
+   Piyano tuşları ve geri bildirim sesleri ('ui') oturumdan bağımsızdır. */
+const Audio = (() => {
+  let ctx, master, revIn, ui, waveCache = {}, noiseBuf, cur = null;
+  // Aktif oturum: kendi çıkışı, kendi yankı gönderimi, oluşturduğu tüm kaynak düğümleri ve zamanlayıcıları
+  const levels = { melody:1, acc:.5, fx:1, click:0, seq:1 };
+  function makeImpulse(sec=2.2, decay=3.2){
+    const rate=ctx.sampleRate, len=Math.floor(rate*sec), buf=ctx.createBuffer(2,len,rate);
+    for(let c=0;c<2;c++){ const d=buf.getChannelData(c); let lp=0;
+      for(let i=0;i<len;i++){ const t=i/len; lp += (Math.random()*2-1 - lp)*0.35; d[i]=lp*Math.pow(1-t,decay)*(i<rate*0.012?i/(rate*0.012):1); } }
+    return buf;
+  }
+  function init(){
+    if(ctx){ if(ctx.state==='suspended') ctx.resume(); return ctx; }
+    ctx = new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value=-16; comp.knee.value=18; comp.ratio.value=3.2; comp.attack.value=.004; comp.release.value=.22;
+    master = ctx.createGain(); master.gain.value=.85; master.connect(comp); comp.connect(ctx.destination);
+    const conv = ctx.createConvolver(); conv.buffer = makeImpulse();
+    const revTone = ctx.createBiquadFilter(); revTone.type='lowpass'; revTone.frequency.value=5200;
+    const wet = ctx.createGain(); wet.gain.value=.24;
+    revIn = ctx.createGain(); revIn.connect(conv); conv.connect(revTone); revTone.connect(wet); wet.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate);
+    const nd=noiseBuf.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+    ui = ctx.createGain(); ui.connect(master); const us=ctx.createGain(); us.gain.value=.9; ui.connect(us); us.connect(revIn);
+    return ctx;
+  }
+  function mkBus(dest, level){ const g=ctx.createGain(); g.gain.value=level; g.connect(dest); return g; }
+  // Oturum: tüm zamanlanmış sesler buradan geçer
+  function begin(onStop){
+    init(); stopAll();                                   // yeni ses başlamadan önce her şey susar
+    const out=ctx.createGain(); out.connect(master);
+    const send=ctx.createGain(); send.gain.value=.9; out.connect(send); send.connect(revIn); // yankı da oturuma bağlı
+    cur = { out, send, buses:{}, nodes:[], timers:new Set(), rafs:new Set(), onStop };
+    Bus.emit('transport', true);
+    return cur;
+  }
+  /* MERKEZİ DURDURMA: aktif oturumdaki tüm Oscillator/BufferSource düğümlerini durdurur,
+     Gain düğümlerini keser, oturuma ait tüm setTimeout ve requestAnimationFrame'leri iptal eder. */
+  function stopAll(){
+    if(!cur) return;
+    const s=cur; cur=null;
+    const t=ctx.currentTime;
+    s.out.gain.cancelScheduledValues(t); s.out.gain.setValueAtTime(s.out.gain.value,t); s.out.gain.linearRampToValueAtTime(0,t+.012);
+    s.nodes.forEach(n=>{ try{ n.stop(t+.015); }catch(e){} });
+    s.timers.forEach(id=>clearTimeout(id)); s.rafs.forEach(id=>cancelAnimationFrame(id));
+    setTimeout(()=>{ try{ s.out.disconnect(); s.send.disconnect(); }catch(e){} Object.values(s.buses).forEach(b=>{ try{b.disconnect();}catch(e){} }); }, 40);
+    s.onStop && s.onStop();
+    Bus.emit('transport', false);
+  }
+  // oturuma bağlı zamanlayıcılar (stopAll ile birlikte iptal olur)
+  function later(fn, ms){ if(!cur) return null; const s=cur; const id=setTimeout(()=>{ s.timers.delete(id); fn(); }, ms); s.timers.add(id); return id; }
+  function frame(fn){ if(!cur) return null; const s=cur; const id=requestAnimationFrame(ts=>{ s.rafs.delete(id); fn(ts); }); s.rafs.add(id); return id; }
+  const wait = ms => new Promise(res=>later(res, ms));
+  function track(busName, ...nodes){ if(cur && busName!=='ui') cur.nodes.push(...nodes); }
+  function bus(name){
+    init();
+    if(name==='ui' || !cur) return ui;
+    return cur.buses[name] || (cur.buses[name] = mkBus(cur.out, levels[name] ?? 1));
+  }
+  function setLevel(name, v){ levels[name]=v; if(cur && cur.buses[name]) cur.buses[name].gain.setTargetAtTime(v, ctx.currentTime, .05); }
+  function pianoWave(m){
+    const key = Math.max(2, Math.min(9, Math.round(m/12)));
+    if(waveCache[key]) return waveCache[key];
+    const N=24, re=new Float32Array(N+1), im=new Float32Array(N+1), bright=1+(key-5)*.12;
+    for(let n=1;n<=N;n++) im[n] = Math.abs(Math.sin(Math.PI*n/7.3)) * Math.pow(n,-(1.05*bright)) * (n===1?1:.9);
+    return waveCache[key] = ctx.createPeriodicWave(re, im);
+  }
+  const hz = m => 440*Math.pow(2,(m-69)/12);
+  // Piyano notası. dur=null ise release() çağrılana kadar sürer.
+  function piano(m, when, dur=null, vel=.8, busName='ui'){
+    init();
+    const t = when ?? ctx.currentTime, f = hz(m), out = bus(busName);
+    const g = ctx.createGain(); g.gain.value=0;
+    const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=.6;
+    const o1=ctx.createOscillator(), o2=ctx.createOscillator(), o3=ctx.createOscillator();
+    const w=pianoWave(m); o1.setPeriodicWave(w); o2.setPeriodicWave(w);
+    o1.frequency.value=f; o2.frequency.value=f; o2.detune.value=3.2; o1.detune.value=-1.4;
+    o3.type='sine'; o3.frequency.value=f; const g3=ctx.createGain(); g3.gain.value=.35;
+    o1.connect(lp); o2.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(g); g.connect(out);
+    const peak = .23*vel*(m<48?1.15:1);
+    const sustainLen = Math.max(.8, 4.2*Math.pow(2,-(m-48)/18));
+    lp.frequency.setValueAtTime(Math.min(18000, f*(5+vel*9)), t);
+    lp.frequency.setTargetAtTime(Math.min(9000, f*2.4+200), t+.005, sustainLen*.25);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t+.005);
+    g.gain.setTargetAtTime(peak*.42, t+.01, .09); g.gain.setTargetAtTime(.0001, t+.25, sustainLen);
+    const nz=ctx.createBufferSource(); nz.buffer=noiseBuf;
+    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(5200, Math.max(900, f*4)); bp.Q.value=1.2;
+    const ng=ctx.createGain(); ng.gain.setValueAtTime(.05*vel, t); ng.gain.exponentialRampToValueAtTime(.0001, t+.035);
+    nz.connect(bp); bp.connect(ng); ng.connect(out); nz.start(t, Math.random()); nz.stop(t+.05);
+    [o1,o2,o3].forEach(o=>o.start(t)); track(busName,o1,o2,o3,nz);
+    if(dur!=null){ g.gain.setTargetAtTime(0, t+dur, .07); [o1,o2,o3].forEach(o=>o.stop(t+dur+.6)); return {release(){}}; }
+    let done=false;
+    return { release(){ if(done) return; done=true; const r=ctx.currentTime;
+      try{ g.gain.cancelAndHoldAtTime(r); }catch(e){ g.gain.cancelScheduledValues(r); }
+      g.gain.setTargetAtTime(0, r, .07); [o1,o2,o3].forEach(o=>o.stop(r+.6)); } };
+  }
+  // Çan tınısı (başarı melodileri için)
+  function bell(m, t, len=.9, lvl=.12, busName='ui'){
+    const f=hz(m), out=bus(busName);
+    [[1,1],[2.76,.35],[5.4,.12]].forEach(([r,a])=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=f*r;
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl*a,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+len*(r>2?.4:1));
+      o.connect(g); g.connect(out); o.start(t); o.stop(t+len+.05); track(busName,o); });
+  }
+  function click(when, accent=false, busName='seq'){
+    init(); const t=when??ctx.currentTime;
+    const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=accent?1760:1180;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(accent?.5:.32,t+.002); g.gain.exponentialRampToValueAtTime(.0001,t+.06);
+    o.connect(g); g.connect(bus(busName)); o.start(t); o.stop(t+.08); track(busName,o);
+  }
+  function whoosh(when, len=.55, lvl=.16, busName='fx'){
+    init(); const t=when??ctx.currentTime;
+    const n=ctx.createBufferSource(); n.buffer=noiseBuf;
+    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=.9;
+    bp.frequency.setValueAtTime(500,t); bp.frequency.exponentialRampToValueAtTime(2400,t+len*.55); bp.frequency.exponentialRampToValueAtTime(900,t+len);
+    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl,t+len*.4); g.gain.linearRampToValueAtTime(0,t+len);
+    n.connect(bp); bp.connect(g); g.connect(bus(busName)); n.start(t, Math.random()); n.stop(t+len+.05); track(busName,n);
+  }
+  function hiss(when, len, lvl=.1){
+    init(); const t=when??ctx.currentTime;
+    const n=ctx.createBufferSource(); n.buffer=noiseBuf; n.loop=true;
+    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=4200;
+    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl,t+.25); g.gain.linearRampToValueAtTime(lvl*.7,t+len-.6); g.gain.linearRampToValueAtTime(0,t+len);
+    n.connect(hp); hp.connect(g); g.connect(bus('seq')); n.start(t); n.stop(t+len+.05); track('seq',n);
+  }
+  function pad(midis, when, len, lvl=.07, busName='seq'){
+    init(); const t=when??ctx.currentTime;
+    midis.forEach(m=>{ const o=ctx.createOscillator(), o2=ctx.createOscillator(), lp=ctx.createBiquadFilter(), g=ctx.createGain();
+      o.type='triangle'; o2.type='sine'; o.frequency.value=hz(m); o2.frequency.value=hz(m); o2.detune.value=7; lp.type='lowpass'; lp.frequency.value=1400;
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl,t+len*.45); g.gain.linearRampToValueAtTime(0,t+len);
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(bus(busName)); o.start(t); o2.start(t); o.stop(t+len+.05); o2.stop(t+len+.05); track(busName,o,o2); });
+  }
+  // Ksilofon tınısı: tahta çubuğun kısmi sesleri + yumuşak tokmak vuruşu
+  function xylo(m, when, dur=.6, vel=.8, busName='ui'){
+    init(); const t=when??ctx.currentTime, f=hz(m), out=bus(busName);
+    const len=Math.max(.55, Math.min(1.7, (dur||.6)+.55));
+    [[1,1,len],[3.93,.3,len*.33],[9.4,.1,len*.13]].forEach(([r,a,l])=>{
+      const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=f*r;
+      const pk=.3*vel*a; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(pk,t+.003); g.gain.exponentialRampToValueAtTime(.0001,t+l);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t+l+.05); track(busName,o); });
+    const nz=ctx.createBufferSource(); nz.buffer=noiseBuf;
+    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(6000,f*5); bp.Q.value=2;
+    const ng=ctx.createGain(); ng.gain.setValueAtTime(.07*vel,t); ng.gain.exponentialRampToValueAtTime(.0001,t+.025);
+    nz.connect(bp); bp.connect(ng); ng.connect(out); nz.start(t,Math.random()); nz.stop(t+.04); track(busName,nz);
+    return { release(){} };
+  }
+  // Neşeli başarı melodisi: piyano arpej + çan parıltısı
+  function success(){
+    init(); const t=ctx.currentTime+.01;
+    [[72,0],[76,.08],[79,.16],[84,.26]].forEach(([m,d])=>piano(m,t+d,.45,.6,'ui'));
+    bell(91,t+.26,.9,.07); bell(96,t+.36,.8,.05);
+  }
+  // Büyük kutlama (tur/bölüm sonu)
+  function fanfare(){
+    init(); const t=ctx.currentTime+.01;
+    [[67,0,.18],[72,.18,.18],[76,.36,.18],[79,.54,.7]].forEach(([m,d,l])=>{ piano(m,t+d,l,.7,'ui'); piano(m-12,t+d,l,.4,'ui'); });
+    [55,60,64].forEach(m=>piano(m,t+.54,.9,.45,'ui'));
+    bell(91,t+.6,1.1,.06); bell(98,t+.75,1,.04);
+  }
+  // Tatlı uyarı sesi: yumuşak "boing"
+  function oops(){
+    init(); const t=ctx.currentTime+.01;
+    [[76,0],[71,.13]].forEach(([m,d])=>{ const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type='triangle'; o.frequency.setValueAtTime(hz(m)*1.04,t+d); o.frequency.exponentialRampToValueAtTime(hz(m)*.94,t+d+.18);
+      g.gain.setValueAtTime(0,t+d); g.gain.linearRampToValueAtTime(.16,t+d+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d+.26);
+      o.connect(g); g.connect(ui); o.start(t+d); o.stop(t+d+.3); });
+  }
+  return { init, begin, end:stopAll, stopAll, later, frame, wait, setLevel, piano, xylo, bell, click, whoosh, hiss, pad, success, fanfare, oops,
+    get active(){ return !!cur; }, get now(){ return init().currentTime; } };
+})();
+['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>Audio.init(),{once:true,capture:true}));
+/* Tüm uygulamanın tek durdurma noktası */
+function stopAllAudio(){ Audio.stopAll(); }
+
+/* ---------- Olay yolu ---------- */
+const Bus = (()=>{ const h={}; return { on(n,f){(h[n]=h[n]||[]).push(f);}, emit(n,...a){(h[n]||[]).forEach(f=>f(...a));} }; })();
+
+/* ---------- Genel durdur düğmesi ---------- */
+Bus.on('transport', on=>$('#stopAll').classList.toggle('show', on));
+$('#stopAll').onclick=()=>stopAllAudio();
+
+/* ---------- Çal/Durdur düğmesi yardımcısı ----------
+   start(done): oynatmayı Audio.begin(...) ile başlatır; bitince/durunca done() çağrılır. */
+function soundButton(btn, label, start, {labelEl=btn, stopLabel='Durdur'}={}){
+  const set = on => { btn.classList.toggle('is-playing',on); labelEl.innerHTML=(on?ICON_STOP+stopLabel:ICON_PLAY+label); };
+  set(false);
+  btn.onclick = () => { if(btn.classList.contains('is-playing')){ stopAllAudio(); return; } start(()=>set(false)); set(true); };
+  return { set };
+}
+
+/* ---------- Geri bildirim: tost, yıldız parıltısı, titreşim ---------- */
+let toastT;
+function toast(msg, kind='info', ms=1300){
+  const t=$('#toast'); t.textContent=msg; t.className='toast show '+kind;
+  clearTimeout(toastT); toastT=setTimeout(()=>t.className='toast '+kind, ms);
+}
+function sparkle(target, n=12){
+  const r = target.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const cols=['#F2B21B','#FFD66B','#FFFFFF','#F7C948'];
+  for(let i=0;i<n;i++){
+    const s=el('div','spark',ICON_STAR(cols[i%cols.length])); const a=(Math.PI*2*i)/n + Math.random()*.4, d=60+Math.random()*70;
+    s.style.left=cx+'px'; s.style.top=cy+'px'; s.style.setProperty('--dx',Math.cos(a)*d+'px'); s.style.setProperty('--dy',Math.sin(a)*d+'px');
+    s.style.animationDelay=(Math.random()*.08)+'s'; const sz=16+Math.random()*16; s.style.width=s.style.height=sz+'px';
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1100);
+  }
+}
+function shake(node){ node.classList.remove('shake'); void node.offsetWidth; node.classList.add('shake'); setTimeout(()=>node.classList.remove('shake'),500); }
+function correct(node, msg='Doğru!'){ Audio.success(); sparkle(node); toast(msg,'ok'); }
+function wrong(node, msg='Bir daha deneyelim!'){ Audio.oops(); shake(node); toast(msg,'no',1500); }
+
+/* ---------- Ders akışı (adım menüsü) ---------- */
+const STEP_ICONS = {
+  warm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>',
+  look:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>',
+  sing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',
+  make:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>',
+  game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8l-1-4H9z"/></svg>',
+  done:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.5l-5.4 2.9 1-6.1L3.2 9l6.1-.9z"/></svg>',
+};
+function buildSteps(list, onChange){
+  const nav=$('#steps');
+  list.forEach((s,i)=>{
+    const b=el('button','step s-'+s.color,`<span class="n">${STEP_ICONS[s.icon]}</span><span><span class="l">${s.label}</span><span class="m">${s.hint}</span></span>`);
+    b.onclick=()=>go(i); nav.appendChild(b);
+  });
+  let cur=-1;
+  function go(i){
+    if(i===cur) return;
+    $$('.step',nav).forEach((b,j)=>b.classList.toggle('on',j===i));
+    $$('.scene').forEach(s=>s.classList.toggle('on', +s.dataset.scene===i));
+    stopAllAudio();                       // sahne değişince çalan ses susar
+    const prev=cur; cur=i; onChange && onChange(i, prev);
+  }
+  return { go, get cur(){return cur;}, count:list.length };
+}
+$('#fsBtn').onclick=()=>{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); };
+document.addEventListener('contextmenu', e=>e.preventDefault());
+
+/* ---------- Takım skor tablosu (müzik maskotlu) ---------- */
+const MASCOTS = {
+  nota:c=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5l10-2.5v12"/><path d="M9 9l10-2.5"/><ellipse cx="6.3" cy="17.6" rx="2.8" ry="2.2" fill="${c}"/><ellipse cx="16.3" cy="15.1" rx="2.8" ry="2.2" fill="${c}"/></svg>`,
+  davul:c=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="3" fill="${c}" fill-opacity=".25"/><path d="M4 10v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V10"/><path d="M4.5 12.5l3.5 6.4M19.5 12.5 16 18.9M12 13v6.5"/><path d="M6 2.5l5 6M18 2.5l-5 6"/></svg>`,
+  gitar:c=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 10.5 20 4M18 2.5l3.5 3.5"/><path d="M11 9.2c-1.8-.9-4.6-.3-5.8 1.8-.9 1.6.1 2.6-1 4.1-1.3 1.7-.8 3.9.9 5s3.8.9 4.9-.6c1.2-1.6 2.4-.4 4-1.4 2-1.2 2.6-4 1.6-5.8" fill="${c}" fill-opacity=".25"/><circle cx="9.6" cy="14.4" r="1.6" fill="${c}"/></svg>`,
+  trompet:c=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11.5h3.5v3H2.5z"/><path d="M6 12.2h9M6 13.8h9"/><path d="M15 9.5c2.5 1 4.5.5 6.5-1.5v9c-2-2-4-2.5-6.5-1.5z" fill="${c}" fill-opacity=".25"/><path d="M8.5 12V8.5M11 12V8.5M13.5 12V8.5"/><path d="M7.5 15v2.5h7V15"/></svg>`,
+};
+const Teams = (()=>{
+  const DEF=[
+    {nm:'Notalar',  ic:'nota',   t:'var(--coral)', td:'var(--coral-d)', hex:'#FF5C72'},
+    {nm:'Davullar', ic:'davul',  t:'var(--sky)',   td:'var(--sky-d)',   hex:'#168ACF'},
+    {nm:'Gitarlar', ic:'gitar',  t:'var(--sun)',   td:'var(--sun-d)',   hex:'#C98200', cls:'sun'},
+    {nm:'Trompetler',ic:'trompet',t:'var(--mint)', td:'var(--mint-d)',  hex:'#0E9C6C'},
+  ];
+  let n=4, scores=[0,0,0,0], turn=0; const root=$('#teams');
+  function render(){
+    root.style.setProperty('--tc',n); root.innerHTML='';
+    for(let i=0;i<n;i++){
+      const d=DEF[i];
+      const t=el('div','team'+(i===turn?' turn':'')+(d.cls?' '+d.cls:''),
+        `<div class="mascot">${MASCOTS[d.ic](d.hex)}</div><div><span class="tag">Sıra sizde</span><div class="nm">${d.nm}</div></div><div class="sc">${scores[i]}</div><div class="adj"><button data-a="1">+</button><button data-a="-1">−</button></div>`);
+      t.style.setProperty('--t',d.t); t.style.setProperty('--td',d.td);
+      t.querySelectorAll('.adj button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); add(i,+b.dataset.a); });
+      t.onclick=()=>{ turn=i; render(); };
+      root.appendChild(t);
+    }
+  }
+  function add(i,v){ scores[i]=Math.max(0,scores[i]+v); render(); if(v>0){ const node=root.children[i]; node.classList.add('pop'); sparkle(node.querySelector('.sc'),8); } }
+  return {
+    render, add, get turn(){return turn;}, get n(){return n;},
+    color:i=>DEF[i].hex, name:i=>DEF[i].nm,
+    award(v=1){ add(turn,v); }, next(){ turn=(turn+1)%n; render(); },
+    setCount(c){ n=c; if(turn>=n) turn=0; render(); }
+  };
+})();
+
+/* ---------- Sabit piyano ---------- */
+const Piano = (()=>{
+  const cfg = window.PIANO_CONFIG || { start:60, octaves:2 };
+  let base=cfg.start, showNames=true, open=false;
+  const keysEl=$('#keys'), sheet=$('#pianoSheet'), fab=$('#pianoFab');
+  const active=new Map();
+  const isBlack = m => [1,3,6,8,10].includes(pc(m));
+  function build(){
+    keysEl.innerHTML='';
+    const end = base + cfg.octaves*12;
+    const whites=[]; for(let m=base;m<=end;m++) if(!isBlack(m)) whites.push(m);
+    const ww = 100/whites.length;
+    whites.forEach(m=>{ const k=el('div','wkey',`<span class="dot"></span><span class="nm">${noteName(m)}</span><span class="oc">${Math.floor(m/12)-1}</span>`);
+      k.dataset.m=m; k.style.setProperty('--kc',NOTE_COLOR[pc(m)]); keysEl.appendChild(k); });
+    for(let m=base;m<=end;m++) if(isBlack(m)){
+      const idx = whites.indexOf(m-1);
+      const k=el('div','bkey',`<span class="nm">${noteName(m)}</span>`); k.dataset.m=m;
+      k.style.left=`calc(${(idx+1)*ww}% - ${ww*0.29}%)`; k.style.width=`${ww*0.58}%`;
+      keysEl.appendChild(k);
+    }
+    $('#octLbl').textContent = `${noteName(base)}${Math.floor(base/12)-1} – ${noteName(end)}${Math.floor(end/12)-1}`;
+  }
+  const keyAt=(x,y)=>{ const e=document.elementFromPoint(x,y); const k=e && e.closest('.wkey,.bkey'); return k && keysEl.contains(k) ? k : null; };
+  function press(id,k){ const m=+k.dataset.m; k.classList.add('down'); active.set(id,{m,k,v:Audio.piano(m,null,null,.85,'ui')}); }
+  function lift(id){ const a=active.get(id); if(!a) return; a.v.release(); a.k.classList.remove('down'); active.delete(id); }
+  keysEl.addEventListener('pointerdown',e=>{ e.preventDefault(); Audio.init(); const k=keyAt(e.clientX,e.clientY); if(k) press(e.pointerId,k); keysEl.setPointerCapture(e.pointerId); });
+  // Not: kayma (glissando) bilinçli olarak kapalı — kalem titrese bile yan tuş çalmaz.
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>keysEl.addEventListener(ev,e=>lift(e.pointerId)));
+  function toggle(v){ open = v ?? !open; if(!open) [...active.keys()].forEach(lift); sheet.classList.toggle('open',open); fab.classList.toggle('open',open); }
+  fab.onclick=()=>toggle(); $('#pianoClose').onclick=()=>toggle(false);
+  $('#octDown').onclick=()=>{ if(base>36){ base-=12; build(); } };
+  $('#octUp').onclick=()=>{ if(base<72){ base+=12; build(); } };
+  $('#nameTg').onclick=e=>{ showNames=!showNames; e.currentTarget.classList.toggle('on',showNames); keysEl.classList.toggle('hide-names',!showNames); };
+  Bus.on('note', m=>{ $$('.lit',keysEl).forEach(k=>k.classList.remove('lit')); if(m!=null){ const k=keysEl.querySelector(`[data-m="${m}"]`); k && k.classList.add('lit'); } });
+  Bus.on('transport', on=>{ if(!on) $$('.lit',keysEl).forEach(k=>k.classList.remove('lit')); });
+  build();
+  return { toggle, get isOpen(){ return open; } };
+})();
+/* ---------- Klavye kısayolları (öğretmen) ----------
+   Boşluk: aktif sesi durdurur; ses yoksa sahnenin ana sesini başlatır (data-primary).
+   ← / → : aşamalar arası geçiş.  P: piyano  F: tam ekran  Esc: sesi durdur / piyanoyu kapat.
+   Piyano açıkken Boşluk ve oklar devre dışıdır (çakışma olmaz). */
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey) return;
+  const k=e.key;
+  if(k==='p'||k==='P'){ Piano.toggle(); return; }
+  if(k==='f'||k==='F'){ $('#fsBtn').click(); return; }
+  if(k==='Escape'){ if(Audio.active) stopAllAudio(); else if(Piano.isOpen) Piano.toggle(false); return; }
+  if(e.code==='Space'||k==='ArrowRight'||k==='ArrowLeft'){
+    e.preventDefault();                       // odaklı düğmenin boşlukla tıklanmasını engelle
+    if(Piano.isOpen || e.repeat) return;
+    const F=window.LessonFlow; if(!F) return;
+    if(e.code==='Space'){
+      if(Audio.active){ stopAllAudio(); return; }
+      const pb=$('.scene.on [data-primary]'); pb && pb.click();
+    }
+    if(k==='ArrowRight') F.go(Math.min(F.count-1,F.cur+1));
+    if(k==='ArrowLeft')  F.go(Math.max(0,F.cur-1));
+  }
+});
+window.addEventListener('keyup',e=>{ if(e.code==='Space') e.preventDefault(); });
+
+/* =====================================================================
+   KONUYA ÖZEL BÖLÜM — Elimdeki Dizek (Re–La arası sesler)
+   ===================================================================== */
+const NOTES = [
+  {n:'Re',  m:62, pos:'1. çizginin altı', hand:'Başparmağın altı',                 kind:'Çizginin altında'},
+  {n:'Mi',  m:64, pos:'1. çizgi',          hand:'Başparmak',                        kind:'Çizgi notası'},
+  {n:'Fa',  m:65, pos:'1. aralık',         hand:'Başparmak ile işaret parmağı arası', kind:'Aralık notası'},
+  {n:'Sol', m:67, pos:'2. çizgi',          hand:'İşaret parmağı',                   kind:'Çizgi notası'},
+  {n:'La',  m:69, pos:'2. aralık',         hand:'İşaret ile orta parmak arası',     kind:'Aralık notası'},
+];
+const NAMES = NOTES.map(x=>x.n);
+const POSNAME = ['1. çizginin altı','1. çizgi','1. aralık','2. çizgi','2. aralık','3. çizgi','3. aralık','4. çizgi','4. aralık','5. çizgi'];
+const POSMIDI = [62,64,65,67,69,71,72,74,76,77];
+const DARK = ['#C9600C','#A86E00','#0E8C60','#0C7F79','#1478B8'];
+const INK = '#2A2350';
+const col = i => NOTE_COLOR[pc(NOTES[i].m)];
+const rnd = n => Math.floor(Math.random()*n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+
+/* ---------- Tını seçimi: piyano / ksilofon ---------- */
+const Tone = { kind:'piano' };
+function tone(m, when=null, dur=.7, vel=.8, bus='ui'){
+  return Tone.kind==='xylo' ? Audio.xylo(m, when, dur, vel, bus) : Audio.piano(m, when, dur, vel, bus);
+}
+
+/* ---------- Dizek çizim yardımcıları (SVG) ----------
+   p: dizek konumu — 0 = 1. çizginin altı (Re), 1 = 1. çizgi (Mi), 2 = 1. aralık (Fa) ... 9 = 5. çizgi */
+const yOf = (p, yTop, S) => yTop + 4*S - (p-1)*S/2;
+const CLEF_D = 'M12 33C8 33 7 27 11 25C16 23 20 28 19 33C18 39 10 41 6 37C1 32 3 24 9 19C14 14 19 9 18 1C17 -6 11 -9 10 -2L13 50C13.5 56 8 58 6 54';
+function clef(x, yTop, S, color=INK){
+  return `<g transform="translate(${x} ${yTop}) scale(${S/10})" pointer-events="none"><path d="${CLEF_D}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="53" r="2.6" fill="${color}"/></g>`;
+}
+function staffLines(x0, x1, yTop, S, w=3, color=INK){
+  let s=''; for(let k=0;k<5;k++){ const y=yTop+k*S; s+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" pointer-events="none"/>`; } return s;
+}
+function head(x, y, S, fill, stroke=INK, extra=''){
+  return `<ellipse cx="${x}" cy="${y}" rx="${S*.6}" ry="${S*.43}" transform="rotate(-18 ${x} ${y})" fill="${fill}" stroke="${stroke}" stroke-width="${Math.max(2,S*.065)}" ${extra}/>`;
+}
+function quarter(x, y, S, fill, stroke=INK){
+  const sx = x + S*.55;
+  return head(x,y,S,fill,stroke) + `<line x1="${sx}" y1="${y-S*.12}" x2="${sx}" y2="${y-3.2*S}" stroke="${stroke}" stroke-width="${Math.max(2,S*.075)}" stroke-linecap="round"/>`;
+}
+/* Küçük dizek (seçenekler, kimlik kartları, sorular) */
+function miniStaff(ps, {W=300, H=128, S=18, yTop=30, colored=false, stems=true}={}){
+  const x0=8, x1=W-8, sx=92;
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">` + staffLines(x0,x1,yTop,S,2) + clef(14,yTop,S);
+  ps.forEach((p,i)=>{
+    const x = sx + (i+.5)*(x1-6-sx)/ps.length, y=yOf(p,yTop,S), f = colored ? col(p) : INK;
+    s += stems ? quarter(x,y,S,f) : head(x,y,S,f);
+  });
+  return s+'</svg>';
+}
+function svgPoint(svg, e){ const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+
+/* ---------- 1) ISINMA ---------- */
+(function warmup(){
+  // a) Dizeği tanıyalım: 5 çizgi + 4 aralık
+  const S=52, yTop=40, x0=120, x1=820, W=900, H=290;
+  const foundL=new Set(), foundS=new Set(); let celebrated=false;
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" id="cntSvg">`;
+  for(let p=1;p<=9;p++){ const y=yOf(p,yTop,S);
+    if(p%2) s+=`<line class="hi" data-p="${p}" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="#FFC23D" stroke-width="14" stroke-linecap="round"/>`;
+    else s+=`<rect class="hi" data-p="${p}" x="${x0}" y="${y-S/2+6}" width="${x1-x0}" height="${S-12}" rx="12" fill="#FF8FA0" fill-opacity=".5"/>`;
+  }
+  s+=staffLines(x0,x1,yTop,S,4)+clef(x0+14,yTop,S);
+  for(let p=1;p<=9;p++){ const y=yOf(p,yTop,S), k=Math.ceil(p/2);
+    if(p%2) s+=`<g class="bdg" data-p="${p}"><circle cx="${x0-42}" cy="${y}" r="19" fill="#33B5FF" stroke="#168ACF" stroke-width="3"/><text x="${x0-42}" y="${y+7}" text-anchor="middle" font-size="21" fill="#fff">${k}</text></g>`;
+    else s+=`<g class="bdg" data-p="${p}"><circle cx="${x1+44}" cy="${y}" r="19" fill="#FF5C72" stroke="#DB3A55" stroke-width="3"/><text x="${x1+44}" y="${y+7}" text-anchor="middle" font-size="21" fill="#fff">${p/2}</text></g>`;
+  }
+  for(let p=1;p<=9;p++){ const y=yOf(p,yTop,S); s+=`<rect class="hit" data-p="${p}" x="${x0-70}" y="${y-S/4}" width="${x1-x0+140}" height="${S/2}"/>`; }
+  $('#countBox').innerHTML = s+'</svg>';
+  const svg=$('#cntSvg'), say=$('#countSay');
+  const label = p => p%2 ? `${Math.ceil(p/2)}. çizgi` : `${p/2}. aralık`;
+  function flash(p){ $$('.hi',svg).forEach(h=>h.classList.toggle('on', +h.dataset.p===p)); }
+  function counters(){
+    const L=$('#cntL'), Sp=$('#cntS');
+    L.textContent=`Çizgi ${foundL.size} / 5`; Sp.textContent=`Aralık ${foundS.size} / 4`;
+    L.classList.toggle('full', foundL.size===5); Sp.classList.toggle('full', foundS.size===4);
+    $$('.bdg',svg).forEach(b=>{ const p=+b.dataset.p; b.classList.toggle('on', (p%2?foundL:foundS).has(p)); });
+  }
+  svg.addEventListener('pointerdown', e=>{
+    const h=e.target.closest('.hit'); if(!h) return;
+    const p=+h.dataset.p; flash(p); tone(POSMIDI[p], null, .7, .75, 'ui');
+    (p%2?foundL:foundS).add(p); counters();
+    say.innerHTML = `${label(p)}<small>${p%2?'Çizgi: notanın ortasından geçer.':'Aralık: iki çizginin arasıdır.'}</small>`;
+    if(!celebrated && foundL.size===5 && foundS.size===4){ celebrated=true; setTimeout(()=>{ Audio.fanfare(); sparkle(svg,18); toast('Dizek: 5 çizgi + 4 aralık!','ok',1800); },300); }
+  });
+  $('#countReset').onclick=()=>{ foundL.clear(); foundS.clear(); celebrated=false; flash(-1); counters(); say.innerHTML='Bir çizgiye ya da aralığa dokunun.<small>Çizgiler ve aralıklar aşağıdan yukarı sayılır.</small>'; };
+  soundButton($('#countDemo'),'Birlikte sayalım', done=>{
+    Audio.begin(()=>{ flash(-1); done(); });
+    const order=[1,3,5,7,9,2,4,6,8], t=Audio.now+.2, gap=.75;
+    order.forEach((p,i)=>{
+      tone(POSMIDI[p], t+i*gap+(i>=5?.6:0), .6, .75, 'seq');
+      Audio.later(()=>{ flash(p); say.innerHTML=`${label(p)}<small>${i<5?'Çizgileri aşağıdan yukarı sayıyoruz…':'Şimdi aralıklar…'}</small>`; Bus.emit('note',POSMIDI[p]); }, (i*gap+(i>=5?.6:0))*1000+200);
+    });
+    Audio.later(()=>{ stopAllAudio(); say.innerHTML='Dizek 5 çizgi ve 4 aralıktan oluşur.<small>Şimdi sıra sizde: hepsine dokunun!</small>'; }, (order.length*gap+.6)*1000+500);
+  });
+
+  // b) Ses merdiveni: Re Mi Fa Sol La Sol Fa Mi Re
+  const lad=$('#ladder'), pat=[0,1,2,3,4,3,2,1,0], ladSay=$('#ladSay'); let tok=0;
+  function drawLadder(word){ lad.innerHTML=''; pat.forEach(i=>{ const r=el('div','rung',word||NOTES[i].n); r.style.height=(30+i*15)+'%'; r.style.setProperty('--kc',col(i)); lad.appendChild(r); }); }
+  drawLadder();
+  soundButton($('#ladderBtn'),'Merdiveni çal', async done=>{
+    const my=++tok;
+    Audio.begin(()=>{ tok++; Bus.emit('note',null); drawLadder(); ladSay.textContent='Hazır olduğumuzda başlayalım.'; done(); });
+    const beat=.6;
+    for(const [round,txt] of [[0,'1. tur: “na” ile söyleyelim'],[1,'2. tur: nota adlarıyla söyleyelim']]){
+      if(my!==tok) return;
+      drawLadder(round===0?'na':null); ladSay.textContent=txt;
+      const t=Audio.now+.1;
+      Audio.pad([50,57],t,beat*12,.05);
+      [50,57,62].forEach((m,i)=>Audio.piano(m,t+i*.01,beat*1.8,.45,'seq'));
+      pat.forEach((i,k)=>tone(NOTES[i].m, t+beat*(2+k), beat*(k===pat.length-1?2:.92), .8,'seq'));
+      await Audio.wait(beat*2000+100);
+      for(let k=0;k<pat.length;k++){
+        if(my!==tok) return;
+        $$('.rung',lad).forEach((r,j)=>r.classList.toggle('on',j===k)); Bus.emit('note',NOTES[pat[k]].m);
+        await Audio.wait(beat*1000);
+      }
+      await Audio.wait(beat*1500);
+    }
+    if(my===tok){ stopAllAudio(); toast('Sesimiz ısındı!','ok'); }
+  });
+})();
+
+/* ---------- 2) KEŞFET: El Dizeği ---------- */
+const ED = (()=>{
+  const S=64, yTop=70, th=S*.6, L1=yTop+4*S;
+  const yl = k => yTop+(4-k)*S;                       // parmak k: 0 başparmak … 4 serçe parmak
+  const F=[[150,388],[205,442],[205,465],[205,445],[205,405]];
+  const HX=[276,300,324,348,372];                     // eldeki nota noktaları
+  const SX0=560, SX1=1130, NX=i=>760+i*86;             // dizek ve dizekteki notalar
+  const skin='#FFD9B8', edge='#E2A27C';
+  let s=`<svg viewBox="0 0 1150 440" preserveAspectRatio="xMidYMid meet" id="edSvg">`;
+  // kılavuz çizgiler: parmak ucu → dizek çizgisi
+  for(let k=0;k<5;k++) s+=`<line x1="${F[k][1]+14}" x2="${SX0-34}" y1="${yl(k)}" y2="${yl(k)}" stroke="#B3A4FF" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round" pointer-events="none"/>`;
+  // el üzerindeki vurgu bantları (parmakların arkasında)
+  const band=(n,x0,x1,y0,y1)=>`<rect class="hi" data-n="${n}" x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="12" fill="#FFC23D" fill-opacity=".7"/>`;
+  s+=band(0,150,392,yl(0)+th/2+2,yl(0)+th/2+46);
+  s+=band(2,232,392,yl(1)+th/2-8,yl(0)-th/2+8);
+  s+=band(4,232,446,yl(2)+th/2-8,yl(1)-th/2+8);
+  // kol (kazak)
+  s+=`<rect x="0" y="60" width="86" height="236" rx="20" fill="#33B5FF"/><rect x="70" y="52" width="26" height="252" rx="12" fill="#168ACF"/>`;
+  // parmaklar
+  for(let k=4;k>=0;k--){ const [a,b]=F[k], y=yl(k);
+    const tag = k===0?'data-n="1"':k===1?'data-n="3"':`data-x="${k}"`;
+    s+=`<rect ${tag} x="${a}" y="${y-th/2}" width="${b-a}" height="${th}" rx="${th/2}" fill="${skin}" stroke="${edge}" stroke-width="3" style="cursor:pointer"/>`;
+    s+=`<rect x="${b-36}" y="${y-th/2+6}" width="26" height="${th-12}" rx="9" fill="#FFF1E6" pointer-events="none"/>`;
+    s+=`<text x="${b-23}" y="${y+7}" text-anchor="middle" font-size="19" fill="#B9764E" pointer-events="none">${k+1}</text>`;
+  }
+  // avuç içi
+  s+=`<path d="M96 52Q96 36 120 36L222 36Q248 36 248 62L248 292Q248 318 222 322L178 336Q150 344 128 330Q100 312 96 280Z" fill="${skin}" stroke="${edge}" stroke-width="3" pointer-events="none"/>`;
+  s+=`<path d="M122 120Q170 140 226 128M128 200Q172 214 222 206" stroke="${edge}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55" pointer-events="none"/>`;
+  // parmak vurgu çerçeveleri (Mi = başparmak, Sol = işaret parmağı)
+  [[1,0],[3,1]].forEach(([n,k])=>{ const [a,b]=F[k], y=yl(k); s+=`<rect class="hi" data-n="${n}" x="${a-4}" y="${y-th/2-4}" width="${b-a+8}" height="${th+8}" rx="${th/2+4}" fill="none" stroke="#FFC23D" stroke-width="8"/>`; });
+  // aralık / alt dokunma alanları
+  s+=`<rect class="hit" data-n="2" x="250" y="${yl(1)+th/2-2}" width="138" height="${S-th+4}"/>`;
+  s+=`<rect class="hit" data-n="4" x="250" y="${yl(2)+th/2-2}" width="192" height="${S-th+4}"/>`;
+  s+=`<rect class="hit" data-n="0" x="150" y="${yl(0)+th/2}" width="242" height="46"/>`;
+  // eldeki notalar
+  NOTES.forEach((nt,i)=>{ const x=HX[i], y=yOf(i,yTop,S);
+    s+=`<g class="nt" data-n="${i}"><circle cx="${x}" cy="${y}" r="19" fill="${col(i)}" stroke="${INK}" stroke-width="3"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="${nt.n.length>2?13:15}" fill="${i===1?INK:'#fff'}">${nt.n}</text></g>`; });
+  // dizek vurguları
+  s+=band(0,SX0,SX1,L1+4,L1+S*.78).replace('fill-opacity=".7"','fill-opacity=".55"');
+  s+=band(2,SX0,SX1,yl(1)+5,L1-5).replace('fill-opacity=".7"','fill-opacity=".55"');
+  s+=band(4,SX0,SX1,yl(2)+5,yl(1)-5).replace('fill-opacity=".7"','fill-opacity=".55"');
+  [[1,L1],[3,yl(1)]].forEach(([n,y])=>s+=`<line class="hi" data-n="${n}" x1="${SX0}" x2="${SX1}" y1="${y}" y2="${y}" stroke="#FFC23D" stroke-width="14" stroke-linecap="round"/>`);
+  s+=staffLines(SX0,SX1,yTop,S,3.5)+clef(SX0+12,yTop,S);
+  for(let k=0;k<5;k++) s+=`<text x="${SX0-12}" y="${yl(k)+7}" text-anchor="end" font-size="19" fill="#9A93B8" pointer-events="none">${k+1}</text>`;
+  for(let i=0;i<5;i++) s+=`<rect class="hit" data-n="${i}" x="${SX0}" y="${yOf(i,yTop,S)-S/4}" width="${SX1-SX0}" height="${S/2}"/>`;
+  NOTES.forEach((nt,i)=>{ const x=NX(i), y=yOf(i,yTop,S);
+    s+=`<g class="nt" data-n="${i}">${head(x,y,S,col(i))}<text x="${x}" y="${L1+S*1.3}" text-anchor="middle" font-size="27" fill="${DARK[i]}">${nt.n}</text></g>`; });
+  $('#edBox').innerHTML = s+'</svg>';
+
+  const svg=$('#edSvg'), now=$('#nowBox');
+  function setNow(i){
+    if(i==null){ now.innerHTML=`<span class="dot" style="background:var(--edge)"></span><span class="inf">Bir notaya dokunun<small>Elde ya da dizekte, ikisi birlikte parlar.</small></span>`; return; }
+    const nt=NOTES[i];
+    now.innerHTML=`<span class="dot" style="background:${col(i)}"></span><span class="big" style="color:${DARK[i]}">${nt.n}</span><span class="inf">${nt.pos}<small>Elde: ${nt.hand.toLowerCase()}</small></span>`;
+  }
+  function light(i){
+    $$('.nt',svg).forEach(e=>e.classList.toggle('lit', +e.dataset.n===i));
+    $$('.hi',svg).forEach(e=>e.classList.toggle('on', +e.dataset.n===i));
+    $$('#noteBar .nbtn').forEach((b,j)=>b.classList.toggle('on',j===i));
+    $$('#ids .idrow').forEach((b,j)=>b.classList.toggle('on',j===i));
+    setNow(i);
+  }
+  function select(i){ light(i); tone(NOTES[i].m, null, .8, .85, 'ui'); Bus.emit('note',NOTES[i].m); setTimeout(()=>{ if(!Audio.active) Bus.emit('note',null); },700); }
+  svg.addEventListener('pointerdown', e=>{
+    const t=e.target.closest('[data-n],[data-x]'); if(!t) return;
+    if(t.dataset.x!=null){ toast(`${+t.dataset.x+1}. çizgi: sonraki derslerde!`,'info'); return; }
+    select(+t.dataset.n);
+  });
+  // nota düğmeleri + kimlik satırları
+  const bar=$('#noteBar');
+  NOTES.forEach((nt,i)=>{ const b=el('button','nbtn',`<i></i>${nt.n}`); b.style.setProperty('--kc',col(i)); if(i===1) b.classList.add('light'); b.onclick=()=>select(i); bar.appendChild(b); });
+  const seqBtn=el('button','btn'); seqBtn.dataset.primary=''; bar.appendChild(seqBtn);
+  soundButton(seqBtn,'Sırayla çal', done=>{
+    Audio.begin(()=>{ light(null); done(); });
+    const order=[0,1,2,3,4,3,2,1,0], t=Audio.now+.15, g=.62;
+    order.forEach((i,k)=>{ tone(NOTES[i].m, t+k*g, g*.9, .82, 'seq'); Audio.later(()=>{ light(i); Bus.emit('note',NOTES[i].m); }, k*g*1000+150); });
+    Audio.later(()=>stopAllAudio(), order.length*g*1000+500);
+  });
+  const ids=$('#ids');
+  NOTES.forEach((nt,i)=>{ const r=el('button','idrow',`<span class="nm">${nt.n}</span><span><b>${nt.pos}</b><small>${nt.hand}</small></span>${miniStaff([i],{W:160,H:96,S:13,yTop:24,colored:true,stems:false})}`);
+    r.style.setProperty('--kc',col(i)); r.onclick=()=>select(i); ids.appendChild(r); });
+  setNow(null);
+  return { light };
+})();
+
+/* ---------- 3) UYGULAYALIM: Kendi Ezgini Diz ---------- */
+const Comp = (()=>{
+  const S=56, yTop=62, W=1200, H=400, cx0=175, cx1=1172, N=8, cw=(cx1-cx0)/N, L1=yTop+4*S;
+  let mel=Array(N).fill(null), hist=[], playCol=-1, lastC=-1, bpm=84;
+  const opts={acc:true, click:false, names:true, loop:false};
+  const box=$('#compBox');
+  Audio.setLevel('acc',1); Audio.setLevel('click',0);
+  $('#palette').innerHTML = NOTES.map((nt,i)=>`<span class="pc" style="--kc:${col(i)}"><i></i>${nt.n}</span>`).join('');
+  function render(){
+    let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" id="compSvg">`;
+    for(let c=0;c<N;c++) s+=`<rect class="col-bg${c===playCol?' play':''}" x="${cx0+c*cw+5}" y="8" width="${cw-10}" height="${H-16}" rx="18"/>`;
+    // Re–La bölgesi
+    s+=`<rect x="${cx0}" y="${yOf(4,yTop,S)-S/4}" width="${cx1-cx0}" height="${yOf(0,yTop,S)-yOf(4,yTop,S)+S/2}" fill="#FFC23D" fill-opacity=".1" pointer-events="none"/>`;
+    s+=staffLines(22,cx1,yTop,S,3.5)+clef(34,yTop,S);
+    s+=`<line x1="${cx0+4*cw}" x2="${cx0+4*cw}" y1="${yTop}" y2="${L1}" stroke="${INK}" stroke-width="3.5"/>`;
+    s+=`<line x1="${cx1-12}" x2="${cx1-12}" y1="${yTop}" y2="${L1}" stroke="${INK}" stroke-width="3"/><rect x="${cx1-6}" y="${yTop}" width="8" height="${4*S}" fill="${INK}"/>`;
+    for(let c=0;c<N;c++){
+      const x=cx0+c*cw+cw/2;
+      if(mel[c]!=null){ const p=mel[c];
+        s+=`<g class="${c===lastC?'pop':''}">${quarter(x,yOf(p,yTop,S),S,col(p))}</g>`;
+        if(opts.names) s+=`<text x="${x}" y="${H-22}" text-anchor="middle" font-size="30" fill="${DARK[p]}">${NOTES[p].n}</text>`;
+      } else {
+        s+=`<text x="${x}" y="${yOf(2,yTop,S)+10}" text-anchor="middle" font-size="30" fill="#D9C29F" pointer-events="none">+</text>`;
+        if(opts.names) s+=`<text x="${x}" y="${H-22}" text-anchor="middle" font-size="22" fill="#C9BBA4">sus</text>`;
+      }
+    }
+    box.innerHTML = s+'</svg>'; lastC=-1;
+  }
+  box.addEventListener('pointerdown', e=>{
+    const svg=$('#compSvg'); if(!svg) return;
+    const pt=svgPoint(svg,e), c=Math.floor((pt.x-cx0)/cw);
+    if(c<0||c>=N) return;
+    let p=1+Math.round((L1-pt.y)/(S/2));
+    if(p>4){ toast('Re ile La arasında kalalım!','info'); return; }
+    p=Math.max(0,p);
+    hist.push([...mel]); if(hist.length>60) hist.shift();
+    if(mel[c]===p) mel[c]=null; else { mel[c]=p; lastC=c; tone(NOTES[p].m,null,.7,.82,'ui'); }
+    render();
+  });
+  function randomMel(){
+    const m=[]; let p=pick([0,1,2,3,4]);
+    for(let c=0;c<N;c++){
+      if(c===N-1){ m.push(0); break; }
+      if(c===N-2){ m.push(pick([1,2])); continue; }
+      if(c>0 && c!==4 && Math.random()<.12){ m.push(null); continue; }
+      if(c>0){ let s=pick([-2,-1,-1,1,1,2, Math.random()<.3?0:1]); if(p+s<0||p+s>4) s=-s; p=clamp(p+s,0,4); }
+      m.push(p);
+    }
+    return m;
+  }
+  $('#compRand').onclick=()=>{ hist.push([...mel]); mel=randomMel(); render(); sparkle($('#compRand'),8); };
+  $('#compUndo').onclick=()=>{ if(!hist.length){ toast('Geri alınacak adım yok','info'); return; } mel=hist.pop(); render(); };
+  $('#compClear').onclick=()=>{ if(mel.every(v=>v==null)) return; hist.push([...mel]); mel=Array(N).fill(null); render(); };
+  // tını
+  $$('#toneSeg button').forEach(b=>b.onclick=()=>{ Tone.kind=b.dataset.k; $$('#toneSeg button').forEach(x=>x.classList.toggle('on',x===b)); tone(62,null,.6,.8,'ui'); });
+  // hız
+  const setT=v=>{ bpm=clamp(v,60,132); $('#tVal').innerHTML=`${bpm}<small>BPM</small>`; $('#tHint').textContent = bpm<80?'Yavaş: öğrenme hızı':bpm>108?'Hızlı: usta besteciler!':'Orta hız: birlikte söyleyelim'; };
+  $('#tDown').onclick=()=>setT(bpm-6); $('#tUp').onclick=()=>setT(bpm+6); setT(84);
+  // anahtarlar
+  $$('#compToggles .toggle').forEach(t=>t.onclick=()=>{ const k=t.dataset.tg; opts[k]=!opts[k]; t.classList.toggle('on',opts[k]);
+    if(k==='acc') Audio.setLevel('acc', opts.acc?1:0);
+    if(k==='click') Audio.setLevel('click', opts.click?.55:0);
+    if(k==='names') render(); });
+  // çal
+  soundButton($('#compPlay'),'Ezgimi çal', done=>{
+    if(mel.every(v=>v==null)){ toast('Önce dizeğe nota yerleştir!','info'); setTimeout(done,0); return; }
+    Audio.begin(()=>{ playCol=-1; render(); Bus.emit('note',null); done(); });
+    const spb=60/bpm, t0=Audio.now+.15;
+    for(let k=0;k<4;k++) Audio.click(t0+k*spb, k===0, 'seq');           // dört vuruşluk giriş
+    const pass = ts => {
+      for(let c=0;c<N;c++){ const t=ts+c*spb;
+        Audio.click(t, c%4===0, 'click');
+        if(mel[c]!=null) tone(NOTES[mel[c]].m, t, spb*.92, .85, 'melody');
+        Audio.later(()=>{ playCol=c; render(); Bus.emit('note', mel[c]!=null?NOTES[mel[c]].m:null); }, Math.max(0,(t-Audio.now)*1000));
+      }
+      for(let k=0;k<2;k++) Audio.pad([50,57,62], ts+k*4*spb, 4*spb, .055, 'acc');
+      const end=ts+N*spb;
+      Audio.later(()=>{ if(opts.loop) pass(end); else { stopAllAudio(); toast('Bravo, besteci!','ok'); } }, Math.max(0,(end-Audio.now)*1000-40));
+    };
+    pass(t0+4*spb);
+  });
+  mel=[0,1,2,null,4,3,1,0]; render();
+  return { render };
+})();
+
+/* ---------- 4) OYUN ---------- */
+const Game = (()=>{
+  const arena=$('#arena'); let mode='catch', tok=0;
+  Teams.render();
+  $$('#teamCountSeg button').forEach(b=>b.onclick=()=>{ $$('#teamCountSeg button').forEach(x=>x.classList.toggle('on',x===b)); Teams.setCount(+b.dataset.t); });
+  $$('#gameSeg button').forEach(b=>b.onclick=()=>{ $$('#gameSeg button').forEach(x=>x.classList.toggle('on',x===b)); mode=b.dataset.g; $('#gameTitle').textContent=b.textContent; stopAllAudio(); mode==='catch'?catchG.start():ear.start(); });
+  const levelSeg=(level,a,b,onPick)=>{ const s=el('div','seg',`<button data-l="1"${level===1?' class="on"':''}>${a}</button><button data-l="3"${level===3?' class="on"':''}>${b}</button>`);
+    $$('button',s).forEach(x=>x.onclick=()=>{ stopAllAudio(); onPick(+x.dataset.l); }); return s; };
+  const turnTxt = () => `Sıra: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b>`;
+
+  /* a) Dizekte Yakala: istenen notayı dizekte doğru çizgi/aralığa yerleştir */
+  const catchG = (()=>{
+    const W=1700, H=330, S=46, yTop=52, L1=yTop+4*S, cx0=210, cx1=1660;
+    let level=1, qn=0, seq=[], placed=[], temp=null, reveal=false, locked=false, last=-1, box, chips, info;
+    function start(){ qn=0; ask(); }
+    function gen(){
+      if(level===1){ let p; do{ p=rnd(5); }while(p===last); last=p; return [p]; }
+      const s=[]; while(s.length<3){ const p=rnd(5); if(s[s.length-1]!==p) s.push(p); } return s;
+    }
+    function draw(){
+      const n=seq.length, cw=(cx1-cx0)/n;
+      let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" id="catchSvg">`;
+      for(let c=0;c<n;c++) s+=`<rect class="col-bg${placed[c]!=null?' done':''}" data-c="${c}" x="${cx0+c*cw+6}" y="8" width="${cw-12}" height="${H-16}" rx="18"/>`;
+      s+=staffLines(24,cx1,yTop,S,3.5)+clef(36,yTop,S);
+      for(let c=0;c<n;c++){ const x=cx0+c*cw+cw/2;
+        if(n>1) s+=`<text x="${x}" y="32" text-anchor="middle" font-size="20" fill="#B9AE9C">${c+1}. nota</text>`;
+        if(placed[c]!=null){ const p=placed[c]; s+=`<g class="pop">${head(x,yOf(p,yTop,S),S,col(p))}</g><text x="${x}" y="${H-18}" text-anchor="middle" font-size="28" fill="${DARK[p]}">${NOTES[p].n} ✓</text>`; }
+        else if(reveal){ const p=seq[c]; s+=head(x,yOf(p,yTop,S),S,'#FFF3D2','#E59A00','stroke-dasharray="7 6"')+`<text x="${x}" y="${H-18}" text-anchor="middle" font-size="24" fill="#B57800">${NOTES[p].pos}</text>`; }
+        if(temp && temp.c===c){ s+=`<g class="pop">${head(x,yOf(temp.p,yTop,S),S,'#FF5C72','#DB3A55')}</g><text x="${x}" y="${H-18}" text-anchor="middle" font-size="24" fill="#DB3A55">✗ ${POSNAME[temp.p]}</text>`; }
+      }
+      box.innerHTML=s+'</svg>';
+      $$('.tchip',chips).forEach((t,i)=>t.classList.toggle('done', placed[i]!=null));
+    }
+    function ask(){
+      stopAllAudio(); const my=++tok; qn++; seq=gen(); placed=seq.map(()=>null); temp=null; reveal=false; locked=false;
+      arena.innerHTML='';
+      info=el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="found" id="catchTurn">${turnTxt()}</span>`);
+      info.append(levelSeg(level,'Tek nota','3 notalık ezgi',l=>{ level=l; start(); }));
+      chips=el('div','prompt',`<span class="lb">Yerleştir:</span>`+seq.map((p,i)=>(i?'<span class="ar">→</span>':'')+`<span class="tchip">${NOTES[p].n}</span>`).join(''));
+      box=el('div','svgbox inset');
+      box.addEventListener('pointerdown', e=>{
+        const svg=$('#catchSvg'); if(!svg || locked) return;
+        const n=seq.length, cw=(cx1-cx0)/n, pt=svgPoint(svg,e), c=Math.floor((pt.x-cx0)/cw);
+        if(c<0||c>=n||placed[c]!=null) return;
+        const p=clamp(1+Math.round((L1-pt.y)/(S/2)),0,9), node=$(`#catchSvg .col-bg[data-c="${c}"]`);
+        if(p===seq[c]){
+          placed[c]=p; temp=null; tone(NOTES[p].m,null,.7,.85,'ui'); draw(); Teams.award(1); correct(node,`Doğru! ${NOTES[p].n} +1`);
+          if(placed.every(v=>v!=null)){ locked=true;
+            setTimeout(()=>{ if(my!==tok) return; Audio.fanfare(); sparkle(box,18); toast(n>1?'Ezgi tamamlandı!':'Harika yakaladınız!','ok',1500); },450);
+            setTimeout(()=>{ if(my!==tok) return; Teams.next(); ask(); },2300); }
+        } else {
+          temp={c,p}; draw(); Teams.next(); wrong(node,`Burası ${POSNAME[p]}! Sıra: ${Teams.name(Teams.turn)}`);
+          $('#catchTurn').innerHTML=turnTxt();
+          setTimeout(()=>{ if(my!==tok) return; if(temp && temp.c===c){ temp=null; draw(); } },1300);
+        }
+      });
+      const row=el('div','center-row');
+      const listen=el('button','btn ghost'); listen.dataset.primary='';
+      soundButton(listen,'Notaları dinle', done=>{ Audio.begin(()=>{ Bus.emit('note',null); done(); }); const t=Audio.now+.1;
+        seq.forEach((p,i)=>{ tone(NOTES[p].m,t+i*.7,.62,.85,'seq'); Audio.later(()=>Bus.emit('note',NOTES[p].m),i*700+100); }); Audio.later(()=>stopAllAudio(), seq.length*700+700); });
+      const rv=el('button','btn sun','Cevabı göster'); rv.onclick=()=>{ if(locked) return; locked=true; reveal=true; temp=null; draw(); };
+      const nx=el('button','btn','Yeni soru →'); nx.onclick=()=>{ Teams.next(); ask(); };
+      row.append(listen,rv,nx);
+      info.insertBefore(chips, info.children[2]); arena.append(info,box,row); draw();
+    }
+    return { start };
+  })();
+
+  /* b) Kulaktan Nota Avı: referans Re'nin ardından gizli notayı/ezgiyi bul */
+  const ear = (()=>{
+    let level=1, qn=0, ans=[], tries=0, done=false, last=-1;
+    const key=a=>a.join('-');
+    function mutate(sq){ const s=[...sq]; shuffle([0,1,2]).slice(0,1+rnd(2)).forEach(i=>{ let v; do{ v=rnd(5); }while(v===sq[i]); s[i]=v; }); return s; }
+    function optionSet(sq){ const m=new Map([[key(sq),sq]]); let g=0; while(m.size<4 && g++<300){ const x=mutate(sq); m.set(key(x),x); } return shuffle([...m.values()]); }
+    function start(){ qn=0; ask(); }
+    function ask(){
+      stopAllAudio(); tok++; qn++; done=false; tries=0;
+      if(level===1){ let p; do{ p=1+rnd(4); }while(p===last); last=p; ans=[p]; }
+      else { ans=[]; while(ans.length<3){ const p=rnd(5); if(ans[ans.length-1]!==p) ans.push(p); } }
+      arena.innerHTML='';
+      const info=el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="found" id="earTurn">${turnTxt()} · ilk denemede +2, sonra +1</span>`);
+      info.append(levelSeg(level,'Tek nota','3 notalık ezgi',l=>{ level=l; start(); }));
+      const ref=el('div','refrow');
+      const rp=el('span','refpill','1 · Referans: Re'), hp=el('span','refpill hid',level===1?'2 · Gizli nota: ?':'2 · Gizli ezgi: ? ? ?');
+      const play=el('button','btn coral'); play.dataset.primary='';
+      soundButton(play,'Dinle', d=>{
+        Audio.begin(()=>{ rp.classList.remove('on'); hp.classList.remove('on'); Bus.emit('note',null); d(); });
+        const t=Audio.now+.15; tone(62,t,.9,.8,'seq');
+        Audio.later(()=>rp.classList.add('on'),150); Audio.later(()=>{ rp.classList.remove('on'); hp.classList.add('on'); },1550);
+        ans.forEach((p,i)=>tone(NOTES[p].m, t+1.5+i*.65, .6, .85, 'seq'));
+        Audio.later(()=>stopAllAudio(), 1500+ans.length*650+900);
+      });
+      const onlyRef=el('button','btn ghost','Sadece Re'); onlyRef.onclick=()=>{ tone(62,null,.9,.8,'ui'); rp.classList.add('on'); setTimeout(()=>rp.classList.remove('on'),700); };
+      const nb=el('button','btn ghost','Yeni soru →'); nb.onclick=()=>{ Teams.next(); ask(); };
+      ref.append(rp,hp,play,onlyRef,nb);
+      const list = level===1 ? shuffle([0,1,2,3,4]).map(p=>[p]) : optionSet(ans);
+      const opts=el('div','opts mini'); opts.style.gridTemplateColumns=`repeat(${list.length},1fr)`;
+      list.forEach((sq,k)=>{
+        const o=el('button','opt mini',`<span class="top"><span class="no">${'ABCDE'[k]}</span><span class="tx">${sq.map(p=>NOTES[p].n).join(' – ')}</span></span>${miniStaff(sq,{W:level===1?200:260,H:128})}`);
+        o.onclick=()=>{
+          if(done || o.classList.contains('no')) return;
+          if(key(sq)===key(ans)){ o.classList.add('ok'); done=true; stopAllAudio(); Teams.award(tries===0?2:1); correct(o, tries===0?'İlk denemede! +2':'Doğru! +1'); }
+          else { o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinleyin! Sıra: ${Teams.name(Teams.turn)}`); $('#earTurn').innerHTML=`${turnTxt()} · ilk denemede +2, sonra +1`; }
+        };
+        opts.appendChild(o);
+      });
+      arena.append(info,ref,opts);
+    }
+    return { start };
+  })();
+  return { start(){ mode==='catch'?catchG.start():ear.start(); }, started:false };
+})();
+
+/* ---------- 5) PEKİŞTİR ---------- */
+(function review(){
+  const fmt = s => s.map(p=>NOTES[p].n).join(' – ');
+  const mk = (q, right, wrongs, extra={}) => { const opts=shuffle([right,...wrongs]); return { q, opts, ans:opts.indexOf(right), ...extra }; };
+  const others = (pool, right, k) => shuffle(pool.filter(x=>x!==right)).slice(0,k);
+  const rand3 = () => { const s=[]; while(s.length<3){ const p=rnd(5); if(s[s.length-1]!==p) s.push(p); } return s; };
+  const G = {
+    staff(){ const p=rnd(5); return mk('Dizekteki nota hangisidir?', NOTES[p].n, others(NAMES,NOTES[p].n,3), {svg:miniStaff([p])}); },
+    pos(){ const i=rnd(5); return mk(`<b>${NOTES[i].n}</b> notası dizekte nerede yazılır?`, POSNAME[i], others(POSNAME.slice(0,7),POSNAME[i],3)); },
+    hand(){ const i=rnd(5); return mk(`El dizeğinde <b>“${NOTES[i].hand}”</b> hangi notayı gösterir?`, NOTES[i].n, others(NAMES,NOTES[i].n,3)); },
+    kind(){ if(Math.random()<.5){ const c=pick(['Mi','Sol']); return mk('Hangi nota <b>çizgi üzerinde</b> yazılır?', c, ['Re','Fa','La']); }
+      const c=pick(['Fa','La']); return mk('Hangi nota <b>aralıkta</b> yazılır?', c, ['Re','Mi','Sol']); },
+    seq(){ const s=rand3(), set=new Map([[fmt(s),1]]); while(set.size<4){ const m=[...s]; const i=rnd(3); let v; do{ v=rnd(5); }while(v===s[i]); m[i]=v; set.set(fmt(m),1); }
+      const w=[...set.keys()].slice(1); return mk('Bu ezgideki notalar sırasıyla hangileridir?', fmt(s), w, {svg:miniStaff(s)}); },
+    ear(){ const p=1+rnd(4); return mk('Önce <b>Re</b>, ardından gizli nota çalacak. Gizli nota hangisi?', NOTES[p].n, others(NAMES.slice(1),NOTES[p].n,3), {ear:p}); },
+    step(){ const up=Math.random()<.5, i=up?rnd(4):1+rnd(4), j=up?i+1:i-1;
+      return mk(`<b>${NOTES[i].n}</b> notasından bir basamak <b>${up?'yukarı':'aşağı'}</b> gidersek hangi notayı buluruz?`, NOTES[j].n, others(NAMES.filter(x=>x!==NOTES[i].n),NOTES[j].n,3), {svg:miniStaff([i])}); },
+    count(){ return mk('Dizek kaç çizgi ve kaç aralıktan oluşur?', '5 çizgi, 4 aralık', ['4 çizgi, 5 aralık','5 çizgi, 5 aralık','6 çizgi, 4 aralık']); },
+  };
+  const newRound = () => shuffle(['staff','staff','pos','hand','kind','seq','ear','step','count']).slice(0,5).map(k=>G[k]());
+  const card=$('#quizCard'); let Q=newRound(), i=0, res=[];
+  function draw(){
+    card.innerHTML='';
+    card.append(el('div','kicker','Çıkış Kartı'));
+    const prog=el('div','quiz-prog'); Q.forEach((_,k)=>prog.appendChild(el('i', k<i?(res[k]?'ok':'no'):k===i?'on':''))); card.append(prog);
+    if(i>=Q.length){
+      const ok=res.filter(Boolean).length;
+      const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2.1rem">${ok} / ${Q.length} doğru!</h2><p>Re, Mi, Fa, Sol ve La artık elimizde! Bir sonraki derste bu notalarla yeni ezgiler okuyacağız.</p>`);
+      card.append(ban);
+      const again=el('button','btn','Yeni sorularla başla'); again.onclick=()=>{ Q=newRound(); i=0; res=[]; draw(); };
+      const r=el('div','center-row'); r.style.marginTop='1rem'; r.append(again); card.append(r);
+      Audio.fanfare(); setTimeout(()=>sparkle(ban.querySelector('.medal'),18),50); return;
+    }
+    const q=Q[i];
+    card.append(el('div','quiz-q',q.q));
+    if(q.svg || q.ear!=null){
+      const vis=el('div','quiz-vis'); if(q.svg) vis.insertAdjacentHTML('beforeend',q.svg);
+      if(q.ear!=null){ const b=el('button','btn coral xl'); b.dataset.primary='';
+        soundButton(b,'Dinle', d=>{ Audio.begin(()=>d()); const t=Audio.now+.15; tone(62,t,.85,.8,'seq'); tone(NOTES[q.ear].m,t+1.4,.9,.85,'seq'); Audio.later(()=>stopAllAudio(),2900); });
+        vis.append(b); }
+      card.append(vis);
+    }
+    const o=el('div','opts'); let locked=false;
+    q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
+      b.onclick=()=>{ if(locked) return; locked=true; const ok=k===q.ans; res[i]=ok; stopAllAudio();
+        b.classList.add(ok?'ok':'no');
+        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[q.ans].classList.add('ok'); wrong(b,'Doğrusu yeşil olan!'); }
+        setTimeout(()=>{ i++; Teams.next(); draw(); }, 1700); };
+      o.appendChild(b); });
+    card.append(o);
+    card.append(el('p',null,`<span class="sub" style="display:block;margin-top:.8rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`));
+  }
+  draw();
+  const S=['Elimi dizek gibi kullanabiliyorum.','Re, Mi, Fa, Sol, La notalarının dizekteki yerini biliyorum.','Çizgi notalarını ve aralık notalarını ayırt edebiliyorum.','Bu notalarla kendi kısa ezgimi yazabiliyorum.'];
+  const box=$('#selfRows');
+  S.forEach(s=>{ const r=el('div','selfrow'); r.append(el('div','st',s)); const v=el('div','votes');
+    [['y','Evet'],['k','Kısmen'],['h','Hayır']].forEach(([c,l])=>{ let n=0; const b=el('button','vote '+c,`<b>0</b>${l}`);
+      b.onclick=()=>{ n++; b.querySelector('b').textContent=n; Audio.piano(c==='y'?69:c==='k'?65:62,null,.3,.45,'ui'); };
+      v.appendChild(b); });
+    r.append(v); box.appendChild(r); });
+})();
+
+/* ---------- Ders akışını başlat (süre içermez; aşamalar serbestçe geçilir) ---------- */
+const Flow = buildSteps([
+  {label:'Isınma',      hint:'dizek · ses merdiveni', color:'coral', icon:'warm'},
+  {label:'Keşfet',      hint:'el dizeği',             color:'sky',   icon:'look'},
+  {label:'Uygulayalım', hint:'kendi ezgini diz',      color:'grape', icon:'make'},
+  {label:'Oyun',        hint:'takım yarışması',       color:'sun',   icon:'game'},
+  {label:'Pekiştir',    hint:'çıkış kartı',           color:'mint',  icon:'done'},
+], i=>{
+  if(i===3 && !Game.started){ Game.started=true; Game.start(); }
+});
+Flow.go(0);
+window.LessonFlow = Flow;
+</script>
+</body>
+</html>
