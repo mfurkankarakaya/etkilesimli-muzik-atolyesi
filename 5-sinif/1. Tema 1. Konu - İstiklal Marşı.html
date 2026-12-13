@@ -2,7 +2,61 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<!-- Mobil Tam Ekran (Web App) Görünümü İçin Meta Etiketler -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+  /* Telefon dikey tutulduğunda yatay çevirme uyarısı (Sadece mobil cihazlarda çalışır) */
+  #yatay-uyari {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #1e1b4b;
+    color: #ffffff;
+    z-index: 99999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  @media screen and (orientation: portrait) and (max-width: 900px) {
+    #yatay-uyari { display: flex; }
+  }
+</style>
+
+<script>
+  // Sayfa yüklendiğinde uyarı katmanını ekler ve ilk tıklamada Tam Ekran + Yatay Kilit başlatır
+  document.addEventListener("DOMContentLoaded", () => {
+    const uyari = document.createElement("div");
+    uyari.id = "yatay-uyari";
+    uyari.innerHTML = `
+      <div style="font-size: 48px; margin-bottom: 16px;">📱🔄</div>
+      <h2 style="margin: 0 0 8px 0; font-size: 22px;">Lütfen Cihazınızı Yatay Çevirin</h2>
+      <p style="margin: 0; opacity: 0.85; font-size: 15px;">Etkileşimli Müzik Atölyesi en iyi yatay ve tam ekran görünümde çalışır.</p>
+    `;
+    document.body.appendChild(uyari);
+
+    const tamEkranYap = () => {
+      const el = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      }
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock("landscape").catch(() => {});
+      }
+    };
+
+    // Kullanıcı sayfadaki herhangi bir yere ilk kez dokunduğunda/tıkladığında tam ekranı açar
+    document.addEventListener("click", tamEkranYap, { once: true });
+    document.addEventListener("touchstart", tamEkranYap, { once: true });
+  });
+</script>
 <title>Marşımızı Doğru Söyleyelim</title>
 <style>
 /* =====================================================================
