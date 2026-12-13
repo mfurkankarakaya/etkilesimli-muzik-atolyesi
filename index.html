@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijital Sahne · Müzik Atölyesi</title>
+<meta name="description" content="Mahmut Furkan KARAKAYA'nın interaktif müzik dersi uygulamaları: 6. ve 7. sınıf modülleri ile günlük kulak eğitimi kokpiti. Tamamen çevrimdışı, akıllı tahta uyumlu.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M26 44V20l18-4v24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='44' r='6' fill='%23fff'/%3E%3Ccircle cx='39' cy='40' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================
+   DİJİTAL SAHNE · Kobalt Sahne & Akustik Prestij
+   Tek dosya · harici bağımlılık yok · çevrimdışı çalışır
+   ========================================================== */
+:root{
+  --ink:#0F172A; --ink-2:#1E293B; --muted:#475569; --soft:#64748B;
+  --line:#E2E8F0; --line-2:#CBD5E1; --bg:#F1F5F9; --card:#FFFFFF;
+  --cobalt:#2563EB; --cobalt-d:#1D4ED8; --navy:#1E3A8A;
+  --font:"Nunito","Nunito Sans","Baloo 2","Quicksand","Segoe UI","Noto Sans","Ubuntu","Cantarell","DejaVu Sans",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{font-size:clamp(15px, .55vw + 8.6px, 19px);scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='%2394A3B8' fill-opacity='.13'%3E%3Cellipse cx='32' cy='58' rx='8' ry='5.6' transform='rotate(-22 32 58)'/%3E%3Crect x='38' y='24' width='2.6' height='34' rx='1.3'/%3E%3Cellipse cx='142' cy='156' rx='8' ry='5.6' transform='rotate(-22 142 156)'/%3E%3Cellipse cx='172' cy='148' rx='8' ry='5.6' transform='rotate(-22 172 148)'/%3E%3Crect x='148' y='120' width='2.6' height='36' rx='1.3'/%3E%3Crect x='178' y='112' width='2.6' height='36' rx='1.3'/%3E%3Cpath d='M148 120 L180.6 112 V117 L148 125Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:4px solid #93C5FD;outline-offset:3px;border-radius:14px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Ortak rozet tipografisi (ders uygulamalarıyla aynı) ---------- */
+.ribbon{
+  display:inline-flex;align-items:center;gap:.45em;font-weight:900;font-size:.76rem;letter-spacing:.17em;
+  padding:.45em 1em;border-radius:10px;color:#fff;background:#F43F5E;box-shadow:0 3px 0 #BE123C;line-height:1.2;white-space:nowrap
+}
+.ribbon.violet{background:#7C3AED;box-shadow:0 3px 0 #5B21B6}
+.ribbon.teal{background:#0D9488;box-shadow:0 3px 0 #0F766E}
+.ribbon.amber{background:#F59E0B;box-shadow:0 3px 0 #B45309;color:#451A03}
+.ribbon.sm{font-size:.68rem;padding:.4em .85em}
+
+/* ======================= ÜST STÜDYO BAŞLIĞI ======================= */
+.stage{
+  position:relative;overflow:hidden;color:#fff;padding:38px 0 96px;
+  background:
+    radial-gradient(900px 380px at 78% -10%, rgba(59,130,246,.38), transparent 62%),
+    radial-gradient(600px 300px at 8% 120%, rgba(99,102,241,.30), transparent 60%),
+    linear-gradient(118deg,#0F172A 0%,#111C3D 48%,#1E3A8A 100%);
+}
+.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(147,197,253,.45),transparent)}
+.eqbg{position:absolute;inset:0 0 0 30%;width:70%;height:100%;opacity:.28;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 75%,transparent 100%)}
+.eqbg rect{transform-box:fill-box;transform-origin:center;animation:hb 2.6s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.stage-inner{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:22px;min-width:0}
+.logo-tile{
+  flex:none;width:82px;height:82px;border-radius:24px;border:0;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(150deg,#6366F1,#4F46E5);box-shadow:0 7px 0 #3730A3,0 22px 34px -12px rgba(99,102,241,.75);
+  transform:rotate(-6deg);transition:transform .25s var(--ease)
+}
+.logo-tile:hover{transform:rotate(0) scale(1.04)}
+.logo-tile:active{transform:translateY(5px) rotate(-3deg);box-shadow:0 2px 0 #3730A3}
+.logo-tile svg{width:44px;height:44px}
+.brand h1{
+  margin:.32em 0 .12em;font-size:clamp(2.3rem,3.6vw,3.6rem);line-height:1;font-weight:900;letter-spacing:.015em;
+  background:linear-gradient(180deg,#FFFFFF 30%,#BFDBFE 100%);-webkit-background-clip:text;background-clip:text;color:transparent
+}
+.tagline{margin:0;color:#CBD5E1;font-weight:700;font-size:1rem}
+.tagline b{color:#93C5FD;font-weight:800}
+.glass-row{display:flex;gap:12px;flex-wrap:wrap}
+.glass{
+  display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;min-height:64px;border-radius:18px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 0 rgba(2,6,23,.35)
+}
+.glass .gi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.12);flex:none}
+.glass .gi svg{width:22px;height:22px}
+.glass b{display:block;font-weight:900;font-size:1rem;line-height:1.15}
+.glass small{display:block;color:#BFDBFE;font-weight:700;font-size:.78rem}
+.glass .big{font-size:1.55rem;letter-spacing:.02em}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2s infinite;margin-right:6px;vertical-align:middle}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}80%,100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+
+/* ======================= YÜZEN KONTROL ÇUBUĞU ======================= */
+.dock-wrap{position:sticky;top:12px;z-index:40;margin-top:-62px}
+.dock{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px;border-radius:26px;
+  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:2px solid #fff;box-shadow:0 6px 0 var(--line-2),0 26px 50px -26px rgba(15,23,42,.5)
+}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;flex:0 1 auto}
+.tab{
+  --c:#1E40AF;--cd:#1E3A8A;--ct:#DBEAFE;
+  display:flex;align-items:center;gap:11px;min-height:60px;padding:8px 16px 8px 8px;border-radius:17px;cursor:pointer;text-align:left;
+  background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);
+  transition:transform .12s var(--ease),box-shadow .12s,background .2s,border-color .2s
+}
+.tab:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.tab:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.tab .ti{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--ct);color:var(--cd);font-weight:900;font-size:1.25rem;flex:none;transition:.2s}
+.tab .ti svg{width:22px;height:22px}
+.tab b{display:block;font-weight:900;font-size:1rem;line-height:1.15}
+.tab small{display:block;font-weight:700;font-size:.76rem;color:var(--soft)}
+.tab[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 5px 0 var(--cd)}
+.tab[aria-pressed="true"] .ti{background:#fff;color:var(--c)}
+.tab[aria-pressed="true"] small{color:rgba(255,255,255,.86)}
+
+.tools{display:flex;align-items:center;gap:10px;flex:1 1 440px;justify-content:flex-end}
+.search{position:relative;flex:1 1 240px;min-width:230px;max-width:none}
+.search input{
+  width:100%;height:56px;border-radius:17px;border:2px solid var(--line);background:#F8FAFC;
+  padding:0 84px 0 50px;font:inherit;font-weight:700;font-size:1rem;color:var(--ink);outline:none;
+  box-shadow:inset 0 2px 0 rgba(15,23,42,.04);transition:border-color .2s,box-shadow .2s,background .2s
+}
+.search input::placeholder{color:#94A3B8;font-weight:700}
+.search input:focus{border-color:var(--cobalt);background:#fff;box-shadow:0 0 0 5px rgba(37,99,235,.15)}
+.search .s-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:#64748B;pointer-events:none}
+.search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:inherit;font-weight:900;font-size:.8rem;color:#64748B;
+  border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;padding:1px 8px;background:#fff}
+.search .clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:12px;border:0;background:#E2E8F0;cursor:pointer;display:none;place-items:center}
+.search.has .clear{display:grid}.search.has kbd{display:none}
+.icon-btn{
+  position:relative;flex:none;width:56px;height:56px;border-radius:17px;cursor:pointer;display:grid;place-items:center;
+  background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);color:var(--ink-2);
+  transition:transform .12s var(--ease),box-shadow .12s,background .2s
+}
+.icon-btn svg{width:24px;height:24px}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.icon-btn.on{background:#EEF2FF;border-color:#C7D2FE;color:#4338CA;box-shadow:0 4px 0 #C7D2FE}
+.icon-btn.la{width:auto;padding:0 14px 0 10px;display:flex;gap:6px;font-weight:900;font-size:.9rem;color:#1E3A8A}
+.icon-btn.ring::after{content:"";position:absolute;inset:-4px;border-radius:20px;border:3px solid #60A5FA;animation:ring 1s ease-out infinite}
+@keyframes ring{from{opacity:1;transform:scale(.95)}to{opacity:0;transform:scale(1.18)}}
+
+/* --- Akustik Stüdyo açılır paneli --- */
+.studio-wrap{position:relative}
+.studio{
+  position:absolute;right:0;top:calc(100% + 14px);width:340px;z-index:60;padding:18px;border-radius:22px;background:#fff;
+  border:2px solid var(--line);box-shadow:0 6px 0 var(--line),0 34px 60px -22px rgba(15,23,42,.45);animation:pop .22s var(--ease)
+}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+.studio h4{margin:.7em 0 .8em;font-size:1.1rem;font-weight:900}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:16px;background:#F8FAFC;border:2px solid var(--line);cursor:pointer}
+.sw-row b{display:block;font-weight:900;font-size:.95rem}.sw-row small{color:var(--soft);font-weight:700;font-size:.78rem}
+.sw-row input{position:absolute;opacity:0;pointer-events:none}
+.sw{flex:none;width:58px;height:34px;border-radius:99px;background:#CBD5E1;position:relative;transition:.2s;box-shadow:inset 0 2px 0 rgba(0,0,0,.08)}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:.22s var(--ease)}
+.sw-row input:checked + .sw{background:#4F46E5}
+.sw-row input:checked + .sw::after{left:28px}
+.sw-row input:focus-visible + .sw{outline:4px solid #93C5FD;outline-offset:2px}
+.vol{display:flex;align-items:center;gap:12px;margin:12px 2px 14px;font-weight:800;font-size:.85rem;color:var(--muted)}
+.vol input{flex:1;accent-color:#4F46E5;height:28px}
+.sbtns{display:grid;gap:9px}
+.sbtn{
+  display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;cursor:pointer;
+  background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .12s,box-shadow .12s
+}
+.sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.sbtn .si{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff}
+.sbtn .si svg{width:22px;height:22px}
+.sbtn b{display:block;font-weight:900;font-size:.95rem}.sbtn small{display:block;font-weight:700;color:var(--soft);font-size:.76rem}
+.sbtn.playing{border-color:#A5B4FC;box-shadow:0 4px 0 #A5B4FC}
+.sbtn.playing .si{animation:bump .5s ease-in-out infinite alternate}
+@keyframes bump{to{transform:scale(1.08)}}
+
+/* ======================= BÖLÜM BAŞLIĞI ======================= */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:38px 0 18px}
+.section-head h2{margin:.45em 0 0;font-size:1.6rem;font-weight:900;color:var(--ink)}
+.section-head h2 span{color:var(--cobalt)}
+.count-pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--muted);font-size:.92rem;padding:10px 14px;border-radius:14px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.count-pill svg{width:18px;height:18px;color:var(--cobalt)}
+
+/* ======================= BENTO IZGARA ======================= */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;grid-auto-flow:dense}
+@media (max-width:1240px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:580px){.bento{grid-template-columns:1fr}}
+
+.card{
+  --a:#2563EB;--ad:#1D4ED8;--ae:#1E3A8A;--at:#DBEAFE;--al:#BFDBFE;
+  position:relative;display:flex;flex-direction:column;padding:12px;border-radius:26px;background:var(--card);
+  border:2px solid var(--line);box-shadow:0 6px 0 var(--line-2),0 20px 36px -26px rgba(15,23,42,.4);
+  transition:transform .28s var(--ease),box-shadow .28s,border-color .28s
+}
+.card[hidden]{display:none}
+.card:hover,.card:focus-within{transform:translateY(-5px);border-color:var(--a);box-shadow:0 9px 0 var(--ad),0 30px 44px -24px var(--al)}
+.card.enter{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
+
+.banner{
+  position:relative;height:146px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(130% 140% at 0% 0%,#fff 0%,var(--at) 62%);border:2px solid var(--al)
+}
+.banner svg{display:block;width:100%;height:100%}
+.dots{position:absolute;top:12px;right:14px;display:flex;gap:4px;z-index:2}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--a);opacity:.55}
+.cbody{display:flex;flex-direction:column;flex:1;padding:16px 6px 4px}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge{font-weight:900;font-size:.7rem;letter-spacing:.15em;padding:.48em .95em;border-radius:9px;color:#fff;background:var(--g);box-shadow:0 3px 0 var(--gd);white-space:nowrap}
+.no{font-weight:900;font-size:.95rem;letter-spacing:.08em;color:var(--line-2)}
+.card h3{margin:.62em 0 .38em;font-size:1.2rem;line-height:1.22;font-weight:900;color:var(--ink)}
+.card p{margin:0 0 .85em;color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.48}
+mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow:0 2px 0 #FACC15}
+.skills{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 16px;padding:0}
+.skills li{font-weight:800;font-size:.74rem;padding:.32em .75em;border-radius:99px;color:var(--ae);background:#fff;border:2px solid var(--al)}
+.actions{margin-top:auto;display:flex;gap:10px}
+.btn3d{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 16px;border-radius:15px;
+  background:var(--ad);color:#fff;text-decoration:none;font-weight:900;font-size:.95rem;letter-spacing:.01em;white-space:nowrap;
+  box-shadow:0 5px 0 var(--ae);transition:transform .1s,box-shadow .1s,filter .2s
+}
+.btn3d svg{width:20px;height:20px;transition:transform .25s var(--ease)}
+.btn3d:hover{filter:brightness(1.1)}
+.btn3d:hover svg{transform:translateX(4px)}
+.btn3d:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ae)}
+.btn-eye{
+  flex:none;width:54px;min-height:54px;border-radius:15px;cursor:pointer;display:grid;place-items:center;
+  background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);color:var(--ad);transition:transform .1s,box-shadow .1s
+}
+.btn-eye svg{width:24px;height:24px}
+.btn-eye:hover{border-color:var(--al);box-shadow:0 4px 0 var(--al)}
+.btn-eye:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+
+/* --- Öne çıkan master kart --- */
+.card.featured{grid-column:span 2;grid-row:span 2;border:3px solid var(--cobalt);
+  box-shadow:0 8px 0 var(--cobalt-d),0 34px 60px -30px rgba(37,99,235,.65);
+  background:linear-gradient(180deg,#fff 0%,#fff 70%,#F5F8FF 100%)}
+.card.featured:hover,.card.featured:focus-within{border-color:var(--cobalt);box-shadow:0 10px 0 var(--cobalt-d),0 40px 70px -30px rgba(37,99,235,.75)}
+.card.featured .banner{height:auto;flex:1 1 auto;min-height:250px;display:flex;align-items:center;
+  background:
+    repeating-radial-gradient(circle at 18% 50%, rgba(37,99,235,.07) 0 2px, transparent 2px 26px),
+    radial-gradient(70% 60% at 80% 15%, rgba(99,102,241,.18), transparent 70%),
+    radial-gradient(130% 140% at 0% 0%,#fff 0%,var(--at) 62%)}
+.card.featured .banner::before{content:"BUGÜNÜN ISINMASI · SES · KULAK · RİTİM";position:absolute;left:20px;top:16px;font-weight:900;font-size:.68rem;letter-spacing:.2em;color:#1D4ED8;opacity:.7}
+@media (max-width:580px){.card.featured .banner::before{display:none}}
+@media (max-width:1240px) and (min-width:581px){.btn3d{font-size:.9rem}}
+.card.featured h3{font-size:1.6rem}
+.card.featured p{font-size:1rem}
+.feat-flag{position:absolute;top:-16px;left:26px;z-index:3}
+.feat-flag svg{width:14px;height:14px}
+.modules{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.modules li{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:#F8FAFC;border:2px solid var(--line);font-weight:800;font-size:.88rem;color:var(--ink-2)}
+.modules li span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#DBEAFE;color:#1D4ED8;font-weight:900;font-size:.85rem;flex:none}
+@media (max-width:580px){.card.featured{grid-column:auto;grid-row:auto}.card.featured .banner{min-height:180px}}
+
+/* --- Hazırlanan 5. sınıf alanı --- */
+.card.soon{border:2px dashed #FDBA74;background:#FFF7ED;box-shadow:0 6px 0 #FED7AA;align-items:center;justify-content:center;text-align:center;padding:26px 20px;min-height:280px}
+.card.soon:hover{transform:none;border-color:#FB923C;box-shadow:0 6px 0 #FED7AA}
+.soon-ill{width:150px;height:110px}
+.card.soon h3{color:#9A3412}
+.card.soon p{color:#9A3412;opacity:.85;max-width:30ch;margin-inline:auto}
+
+/* --- Boş sonuç --- */
+.empty{display:none;text-align:center;padding:48px 20px;border-radius:26px;background:#fff;border:2px dashed var(--line-2);margin-top:8px}
+.empty.show{display:block}
+.empty svg{width:120px;height:90px}
+.empty h3{margin:.4em 0 .2em;font-weight:900;font-size:1.3rem}
+.empty p{color:var(--muted);font-weight:700;margin:0 0 18px}
+.btn-soft{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:15px;border:2px solid #C7D2FE;background:#EEF2FF;color:#3730A3;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #C7D2FE}
+.btn-soft:active{transform:translateY(3px);box-shadow:0 1px 0 #C7D2FE}
+
+/* ======================= ODAK MODU (önizleme) ======================= */
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(15,23,42,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .2s ease}
+.overlay[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.sheet{
+  --a:#2563EB;--ad:#1D4ED8;--ae:#1E3A8A;--at:#DBEAFE;--al:#BFDBFE;
+  position:relative;width:min(1120px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1.15fr 1fr;
+  background:#fff;border-radius:30px;border:3px solid var(--a);box-shadow:0 9px 0 var(--ad),0 50px 90px -30px rgba(0,0,0,.6);animation:pop .3s var(--ease)
+}
+.sheet .banner{height:100%;min-height:380px;border:0;border-radius:0}
+.sheet-body{padding:34px 32px 28px;display:flex;flex-direction:column}
+.sheet-body h3{margin:.55em 0 .35em;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.15;font-weight:900}
+.sheet-body p{margin:0 0 1.1em;color:var(--muted);font-weight:650;font-size:1.06rem;line-height:1.55}
+.sheet-body h4{margin:.2em 0 .6em;font-size:.74rem;letter-spacing:.17em;font-weight:900;color:var(--soft)}
+.sheet .skills li{font-size:.86rem;padding:.42em .9em}
+.path{display:flex;align-items:center;gap:8px;font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.82rem;color:var(--soft);background:#F8FAFC;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 18px;word-break:break-all}
+.path svg{width:16px;height:16px;flex:none}
+.sheet-nav{margin-top:auto;display:flex;gap:10px;align-items:stretch}
+.sheet-nav .btn3d{min-height:60px;font-size:1.08rem}
+.closeX{
+  position:absolute;top:16px;right:16px;z-index:5;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;
+  background:#334155;color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #0F172A
+}
+.closeX svg{width:24px;height:24px}
+.closeX:active{transform:translateY(3px);box-shadow:0 1px 0 #0F172A}
+.hint{margin-top:12px;font-size:.78rem;font-weight:700;color:#94A3B8;text-align:center}
+@media (max-width:860px){.sheet{grid-template-columns:1fr}.sheet .banner{min-height:220px}}
+
+/* ======================= ALT BİLGİ ======================= */
+.foot{margin:56px 0 0;padding:26px 0 34px;border-top:2px solid var(--line);text-align:center}
+.foot .sig{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--muted);font-size:.95rem}
+.foot .sig svg{width:20px;height:20px;color:#4F46E5}
+.foot .keys{margin-top:8px;font-size:.78rem;font-weight:700;color:#94A3B8}
+.foot kbd{font:inherit;font-weight:900;border:2px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;background:#fff;color:var(--muted)}
+
+/* ======================= SVG İLLÜSTRASYON ANİMASYONLARI ======================= */
+.ill{font-family:var(--font);font-weight:900}
+.ill text{font-family:var(--font);font-weight:900}
+.ill *{animation-play-state:paused!important}
+.card:hover .ill *,.card:focus-within .ill *,.live .ill *{animation-play-state:running!important}
+.a-bob{transform-box:fill-box;transform-origin:center;animation:bob 1.7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-7deg)}}
+.a-pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{opacity:.95;transform:scale(.88)}100%{opacity:0;transform:scale(1.35)}}
+.a-vib{animation:vib .085s linear infinite}
+@keyframes vib{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
+.a-swing{transform-box:view-box;animation:swing 1.15s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+.a-eq{transform-box:fill-box;transform-origin:50% 100%;animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+.a-beat{transform-box:fill-box;transform-origin:center;animation:beat 1.26s ease-out infinite}
+@keyframes beat{0%,100%{transform:scale(1);opacity:.82}7%{transform:scale(1.28);opacity:1}22%{transform:scale(1);opacity:.82}}
+.a-flow{stroke-dasharray:7 7;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.a-scan{animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateX(0)}50%{transform:translateX(-64px)}}
+.a-spin{transform-box:view-box;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-turn{transform-box:fill-box;transform-origin:center;animation:turn 3s ease-in-out infinite}
+@keyframes turn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.3)}}
+.a-key{animation:key 1.6s ease-in-out infinite}
+@keyframes key{0%,100%{fill:#fff}8%{fill:var(--a)}26%{fill:#fff}}
+.a-glow{animation:glow 1.5s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
+.a-sing{transform-box:fill-box;transform-origin:center;animation:sing .42s ease-in-out infinite alternate}
+@keyframes sing{from{transform:scaleY(.45)}to{transform:scaleY(1.35)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (max-width:700px){
+  .wrap{padding:0 16px}
+  .stage{padding-top:26px}
+  .logo-tile{width:64px;height:64px;border-radius:19px}
+  .tools{flex-basis:100%;flex-wrap:wrap;justify-content:flex-start}
+  .search{max-width:none;flex-basis:100%}
+  .dock-wrap{position:relative;top:0}
+  .tab{flex:1 1 140px}
+  .tab{padding-right:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= ÜST STÜDYO BAŞLIĞI ======================= -->
+<header class="stage">
+  <svg class="eqbg" id="eqbg" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="wrap stage-inner">
+    <div class="brand">
+      <button class="logo-tile" id="logoTile" type="button" aria-label="Akor çal" title="Bir akor çal">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M18 35V12l20-5v23" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="35" r="6" fill="#fff"/><circle cx="33" cy="30" r="6" fill="#fff"/></svg>
+      </button>
+      <div>
+        <span class="ribbon">MÜZİK ATÖLYESİ</span>
+        <h1>DİJİTAL SAHNE</h1>
+        <p class="tagline">İnteraktif Eğitim ve Stüdyo Arşivi · <b>Web Audio API</b> Tabanlı Müzik Uygulamaları</p>
+      </div>
+    </div>
+    <div class="glass-row">
+      <div class="glass">
+        <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+        <span><b class="big" id="appCount">0</b><small>İnteraktif Uygulama</small></span>
+      </div>
+      <div class="glass">
+        <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 10.5l3 3 7-6"/></svg></span>
+        <span><b><i class="live-dot"></i>Çevrimdışı Çalışır</b><small>Akıllı tahta · Pardus uyumlu</small></span>
+      </div>
+      <div class="glass">
+        <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <span><b>Mahmut Furkan KARAKAYA</b><small>Müzik Öğretmeni</small></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= YÜZEN KONTROL ÇUBUĞU ======================= -->
+<div class="dock-wrap">
+  <div class="wrap">
+    <nav class="dock" aria-label="Kategori ve arama">
+      <div class="tabs" id="tabs" role="group" aria-label="Sınıf filtresi"></div>
+      <div class="tools">
+        <div class="search" id="searchBox">
+          <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <label class="sr" for="q">Uygulama ara</label>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Konu, makam veya çalgı ara…">
+          <kbd aria-hidden="true">/</kbd>
+          <button class="clear" type="button" id="clearQ" aria-label="Aramayı temizle"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <button class="icon-btn la" id="laBtn" type="button" title="Referans La sesi (440 Hz)" aria-label="Referans La sesi, 440 Hertz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/></svg>La 440
+        </button>
+        <div class="studio-wrap">
+          <button class="icon-btn" id="soundBtn" type="button" aria-expanded="false" aria-controls="studio" title="Akustik Stüdyo"></button>
+          <div class="studio" id="studio" hidden>
+            <span class="ribbon sm violet">AKUSTİK STÜDYO</span>
+            <h4>Sınıfın kulağını açalım</h4>
+            <label class="sw-row">
+              <span><b>Dokunuş sesleri</b><small>Kartlara dokununca yumuşak arp tınısı</small></span>
+              <input type="checkbox" id="sndToggle" role="switch"><i class="sw" aria-hidden="true"></i>
+            </label>
+            <label class="vol">Ses düzeyi <input type="range" id="vol" min="0" max="100" step="1"></label>
+            <div class="sbtns">
+              <button class="sbtn" type="button" data-snd="la"><span class="si" style="background:#2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/></svg></span><span><b>Referans La · 440 Hz</b><small>Akort ve ses ısıtma için</small></span></button>
+              <button class="sbtn" type="button" data-snd="chord"><span class="si" style="background:#0D9488"><svg viewBox="0 0 24 24" fill="#fff"><ellipse cx="9" cy="18" rx="3.4" ry="2.5"/><ellipse cx="9" cy="12" rx="3.4" ry="2.5"/><ellipse cx="9" cy="6" rx="3.4" ry="2.5"/><rect x="11.6" y="2" width="1.8" height="16"/></svg></span><span><b>Do Majör Akor</b><small>Arpej + tam akor (tampere)</small></span></button>
+              <button class="sbtn" type="button" data-snd="ussak"><span class="si" style="background:#A21CAF"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20L19 5"/><circle cx="9" cy="15" r="1" fill="#fff"/><circle cx="12" cy="12" r="1" fill="#fff"/><circle cx="15" cy="9" r="1" fill="#fff"/></svg></span><span><b>Uşşak Çeşnisi</b><small>Dügâh–Segâh–Çargâh–Neva · komalı</small></span></button>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn" id="fsBtn" type="button" title="Tam ekran" aria-label="Tam ekran">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- ======================= MODÜLLER ======================= -->
+<main class="wrap">
+  <div class="section-head">
+    <div>
+      <span class="ribbon teal sm">DERS MODÜLLERİ</span>
+      <h2 id="secTitle">Sahnedeki <span>tüm uygulamalar</span></h2>
+    </div>
+    <span class="count-pill" id="countPill" aria-live="polite"></span>
+  </div>
+  <section class="bento" id="grid" aria-label="Uygulama kartları"></section>
+  <div class="empty" id="empty">
+    <svg viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke="#CBD5E1" stroke-width="2.4">
+      <line x1="8" y1="30" x2="112" y2="30"/><line x1="8" y1="40" x2="112" y2="40"/><line x1="8" y1="50" x2="112" y2="50"/><line x1="8" y1="60" x2="112" y2="60"/><line x1="8" y1="70" x2="112" y2="70"/></g>
+      <rect x="48" y="40" width="7" height="20" rx="2" fill="#94A3B8"/><rect x="65" y="40" width="7" height="20" rx="2" fill="#94A3B8"/></svg>
+    <h3>Bu aramada bir es var</h3>
+    <p id="emptyMsg">Aradığın kelimeyle eşleşen bir uygulama bulunamadı.</p>
+    <button class="btn-soft" type="button" id="emptyReset">Tüm uygulamaları göster</button>
+  </div>
+
+  <footer class="foot">
+    <div class="sig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Mahmut Furkan KARAKAYA tarafından eğitim amaçlı hazırlanmıştır · 2026</div>
+    <div class="keys"><kbd>/</kbd> ara · <kbd>Esc</kbd> temizle / kapat · odak modunda <kbd>←</kbd> <kbd>→</kbd> uygulamalar arasında gez</div>
+  </footer>
+</main>
+
+<!-- ======================= ODAK MODU ======================= -->
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet live" id="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="closeX" id="mClose" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="banner" id="mBanner"></div>
+    <div class="sheet-body">
+      <div><span class="badge" id="mBadge"></span></div>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <h4>BU UYGULAMADA KAZANILAN BECERİLER</h4>
+      <ul class="skills" id="mSkills"></ul>
+      <div class="path" id="mPath"></div>
+      <div class="sheet-nav">
+        <button class="btn-eye" id="mPrev" type="button" aria-label="Önceki uygulama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <a class="btn3d" id="mGo" href="#">Uygulamayı Başlat</a>
+        <button class="btn-eye" id="mNext" type="button" aria-label="Sonraki uygulama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="hint">Odak modu: uygulamayı sınıfa tanıtmak için büyük önizleme</div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ==========================================================
+   1) MERKEZİ VERİ YAPISI
+   Yeni modül eklemek için bu diziye bir obje eklemek yeterli.
+   grade: 'genel' | '5' | '6' | '7'   (yeni sınıf için GRADES ve FILTERS'a da ekleyin)
+   theme: [vurgu, koyu vurgu, açık zemin]
+   ill:   ILL nesnesindeki illüstrasyon adı
+   ========================================================== */
+const APPS = [
+
+ /* ================= GENEL MASTER KOKPİT ================= */
+  {
+    id:"gunluk-kokpit", grade:"genel", ill:"kokpit",
+    file:"genel/Günlük Müzik Egzersiz ve Kulak Stüdyosu.html",
+    title:"Günlük Müzik Egzersiz & Kulak Stüdyosu",
+    short:"Ses ısıtma, Sol/Fa/Do anahtarı atölyesi, sınırsız nota avı, tiz-pes kulak eğitimi ve ritim diktesi.",
+    long:"Her dersin başında veya bireysel pratiklerde kullanılabilecek; Sol, Fa ve Do anahtarı seçenekli sınırsız nota okuma, ezgi yankısı, tiz-pes ayrımı ve ritim diktesi kokpiti.",
+    skills:["Sol · Fa · Do Anahtarı","Kulak Eğitimi","Ritim Diktesi"],
+    keys:"günlük egzersiz kokpit sol fa do anahtarı nota avı kulak ritim ısıtma konservatuvar tiyatro",
+    theme:["#2563EB","#1D4ED8","#DBEAFE"]
+  },
+
+  /* ================= 5. SINIF MODÜLLERİ (6 UYGULAMA) ================= */
+  {
+    id:"5-istiklal-marsi", grade:"5", ill:"koro",
+    file:"5-sinif/1. Tema 1. Konu - İstiklal Marşı.html",
+    title:"Marşımızı Doğru Söyleyelim",
+    short:"İstiklâl Marşı'nı nefes yerlerine dikkat ederek doğru duruş ve ezgiyle söyleme atölyesi.",
+    long:"Ezgi sentezlenerek çalarken sözler eş zamanlı akar, nefes yerlerinde işaret yanar; doğru duruş, nefes ısınması ve Nefes Avcıları kulak oyunuyla marşımız pekiştirilir.",
+    skills:["Nefes Kontrolü","Doğru Söyleme","Kulaktan Takip"],
+    keys:"istiklal marşı nefes duruş söyleme milli marş 5. sınıf",
+    theme:["#EA580C","#C2410C","#FFEDD5"]
+  },
+  {
+    id:"5-beden-perkusyonu", grade:"5", ill:"motif",
+    file:"5-sinif/1. Tema 2. Konu - Beden Perküsyonu.html",
+    title:"Bedenimiz Bir Orkestra",
+    short:"Alkış, dize vurma, ayak ve parmak şıklatma pedleriyle 2/4'lük beden perküsyonu stüdyosu.",
+    long:"Müzik eserlerine bedensel hareketlerle eşlik etme, gruplar halinde 2/4'lük döngüde ritim kurma ve Yankı oyunuyla ritim tekrarı atölyesi.",
+    skills:["Beden Perküsyonu","2/4 Ölçü","Ritim Yankısı"],
+    keys:"beden perküsyonu alkış ritim yankı 2/4 hareket 5. sınıf",
+    theme:["#EA580C","#C2410C","#FFEDD5"]
+  },
+  {
+    id:"5-muzigin-yazisi", grade:"5", ill:"ekcizgi",
+    file:"5-sinif/1. Tema 3. Konu - Müzik Sembolleri.html",
+    title:"Müziğin Yazısı",
+    short:"Dizek, sol anahtarı, ölçü çizgisi ve bitiş çizgisi gibi temel müzik sembollerini tanıma.",
+    long:"Dokunmatik dizek üzerinde her sembolü sesli ve açıklamalı inceleme, ardından iki takımlı sembol yerleştirme yarışması.",
+    skills:["Sembol Tanıma","Dizek Bilgisi","Müzik Okuryazarlığı"],
+    keys:"dizek sol anahtarı ölçü çizgisi bitiş sembol nota yazısı 5. sınıf",
+    theme:["#EA580C","#C2410C","#FFEDD5"]
+  },
+  {
+    id:"5-vuruslari-paylasalim", grade:"5", ill:"aksak",
+    file:"5-sinif/1. Tema 4. Konu - Dörtlük ve Sekizlik.html",
+    title:"Vuruşları Paylaşalım",
+    short:"Dörtlük ve sekizlik nota ile sus değerlerini el vuruşu animasyonuyla 2/4'lük ölçüde kurgulama.",
+    long:"Elin inip kalkma animasyonuyla vuruş takibi yapma, 2/4'lük ölçüleri doğru süre değerleriyle doldurma ve sesli kontrol simülatörü.",
+    skills:["Nota Süreleri","2/4 Ölçü Kurma","Vuruş Takibi"],
+    keys:"dörtlük sekizlik sus 2/4 vuruş süre değeri 5. sınıf",
+    theme:["#EA580C","#C2410C","#FFEDD5"]
+  },
+  {
+    id:"5-elimdeki-dizek", grade:"5", ill:"kokpit",
+    file:"5-sinif/1. Tema 5. Konu - Re-La Arası Sesler.html",
+    title:"Elimdeki Dizek",
+    short:"Re ile La arasındaki seslerin dizekteki ve etkileşimli el dizeğindeki yerlerini tanıma.",
+    long:"Parmaklar ve parmak aralarıyla dizek eşleştirmesi yapma, kulaktan nota bulma ve Dizekte Yakala grup yarışması.",
+    skills:["Nota Okuma","El Dizeği","Kulaktan Ses Bulma"],
+    keys:"re mi fa sol la el dizeği nota okuma 5. sınıf",
+    theme:["#EA580C","#C2410C","#FFEDD5"]
+  },
+  {
+    id:"5-hiz-terimleri", grade:"5", ill:"aksak",
+    file:"5-sinif/1. Tema 6. Konu - Hız Terimleri.html",
+    title:"Yavaş mı, Orta mı, Hızlı mı?",
+    short:"Andante, moderato ve allegro hız terimlerini görsel metronom ve dinleme testleriyle ayırt etme.",
+    long:"Aynı ezgiyi üç farklı tempoda görsel metronom eşliğinde dinleme, kulaktan hız tahmini ve hıza uygun hareket oyunu.",
+    skills:["Hız Terimleri","Tempo Algısı","Metronom"],
+    keys:"andante moderato allegro hız tempo metronom yavaş hızlı 5. sınıf",
+    theme:["#EA580C","#C2410C","#FFEDD5"]
+  },
+
+  /* ================= 6. SINIF MODÜLLERİ (6 UYGULAMA) ================= */
+  {
+    id:"6-birlikte-soyleyelim", grade:"6", ill:"koro",
+    file:"6-sinif/1. Tema 2. Konu - Farklı Türlerde Birlikte Söyleyelim.html",
+    title:"Farklı Türlerde Birlikte Söyleyelim",
+    short:"Koro, solo ve eşlikli söyleme türleri; ses örnekleriyle etkileşimli koro dinleme atölyesi.",
+    long:"Koro, solo ve eşlikli söyleme türlerini tanıyan; çok sesli dinleme ve vokal sentez atölyesiyle sesleri katman katman ayrıştıran uygulama.",
+    skills:["Çok Seslilik","Koro Bilinci","Eleştirel Dinleme"],
+    keys:"koro solo eşlik vokal şarkı söyleme çok sesli 6. sınıf",
+    theme:["#0D9488","#0F766E","#CCFBF1"]
+  },
+  {
+    id:"6-belirli-gun-haftalar", grade:"6", ill:"koro",
+    file:"6-sinif/1. Tema 3. Konu - Belirli Gün ve Haftalarla İlgili Eserler.html",
+    title:"Belirli Gün ve Haftalarla İlgili Eserler",
+    short:"Millî bayramlar ve belirli gün ve haftalara özel eserleri anlam ve ezgi özellikleriyle tanıma.",
+    long:"Önemli gün ve haftalara ait marş ve şarkıları dinleyerek anlam bütünlüğü içinde seslendirme ve eşleştirme atölyesi.",
+    skills:["Kültürel Değerler","Repertuvar","Anlamlı Söyleme"],
+    keys:"belirli gün ve haftalar bayram marş şarkı tören 6. sınıf",
+    theme:["#0D9488","#0F766E","#CCFBF1"]
+  },
+  {
+    id:"6-gurluk-terimleri", grade:"6", ill:"insansesi",
+    file:"6-sinif/1. Tema 5. Konu - Müzikte Gürlük Terimleri.html",
+    title:"Müzikte Gürlük Terimleri",
+    short:"Piano (p), mezzoforte (mf), forte (f), kreşendo ve dekreşendo nüanslarını sesle deneyimleme.",
+    long:"Müziğin ses şiddeti değişimlerini canlı dinamik göstergelerle dinleme ve kulaktan gürlük basamaklarını ayırt etme stüdyosu.",
+    skills:["Gürlük Nüansları","Dinamik Algı","İşitsel Ayrım"],
+    keys:"gürlük piano forte kreşendo dekreşendo nüans ses şiddeti 6. sınıf",
+    theme:["#0D9488","#0F766E","#CCFBF1"]
+  },
+  {
+    id:"6-nota-sus-4-4", grade:"6", ill:"aksak",
+    file:"6-sinif/1. Tema 6. Konu - Nota ve Sus Değerleri ile 4-4lük Ölçü.html",
+    title:"Nota ve Sus Değerleri ile 4/4'lük Ölçü",
+    short:"Birlik, ikilik, dörtlük, sekizlik nota ve sus değerleriyle 4/4'lük ölçü kurma atölyesi.",
+    long:"Nota ve sus sürelerini 4/4'lük ölçü kalıbı içinde birleştirerek ritim cümleleri oluşturma ve sesli tartım kontrolü.",
+    skills:["4/4'lük Ölçü","Nota ve Suslar","Ritim Kurma"],
+    keys:"birlik ikilik dörtlük sekizlik sus 4/4 ölçü tartım 6. sınıf",
+    theme:["#0D9488","#0F766E","#CCFBF1"]
+  },
+  {
+    id:"6-turk-muzigi-turleri", grade:"6", ill:"turler",
+    file:"6-sinif/2. Tema 1. Konu - Türk Müziği Türleri.html",
+    title:"Türk Müziği Türleri",
+    short:"Türk Halk Müziği, Türk Sanat Müziği, Tasavvuf Müziği ve Askerî Müzik formları.",
+    long:"Geleneksel Türk müziği türlerini karakteristik ezgi, usul ve çalgı yapılarıyla karşılaştıran etkileşimli dinleme modülü.",
+    skills:["Türsel Ayırt Etme","Kültürel Miras","Dinleme Analizi"],
+    keys:"türk müziği türleri halk sanat tasavvuf askeri mehter 6. sınıf",
+    theme:["#0D9488","#0F766E","#CCFBF1"]
+  },
+  {
+    id:"6-turk-muzigi-calgilari", grade:"6", ill:"calgilar",
+    file:"6-sinif/2. Tema 3. Konu - Türk Müziği Çalgıları ve Toplulukları.html",
+    title:"Türk Müziği Çalgıları ve Toplulukları",
+    short:"Telli, üflemeli, yaylı ve vurmalı geleneksel çalgılarımızın tınıları ve topluluk düzenleri.",
+    long:"Bağlama, ud, ney, kemençe, kanun ve kudüm gibi geleneksel çalgılarımızın ses renklerini tanıtan ve toplulukları inceleyen atölye.",
+    skills:["Çalgı Tanıma","Tını Analizi","Topluluk Kültürü"],
+    keys:"türk müziği çalgıları bağlama ud ney kemençe kanun kudüm 6. sınıf",
+    theme:["#0D9488","#0F766E","#CCFBF1"]
+  },
+
+  /* ================= 7. SINIF MODÜLLERİ (8 UYGULAMA) ================= */
+  {
+    id:"7-ek-cizgili-notalar", grade:"7", ill:"ekcizgi",
+    file:"7-sinif/2. Bölüm 1. Konu - Ek Çizgili Notalar ve Çoğaltma Noktası.html",
+    title:"Ek Çizgili Notalar ve Çoğaltma Noktası",
+    short:"Dizeğin altı ve üstündeki kalın/ince sesler ile noktalı nota süre değerleri simülatörü.",
+    long:"Ek çizgilerle genişleyen ses alanını ve yanına nokta alan notaların uzayan süre değerlerini etkileşimli dizek üzerinde kavrama.",
+    skills:["Ek Çizgiler","Çoğaltma Noktası","Süre Hesaplama"],
+    keys:"ek çizgi çoğaltma noktası noktalı nota kalın ince sesler 7. sınıf",
+    theme:["#BE185D","#9D174D","#FCE7F3"]
+  },
+  {
+    id:"7-tekrar-aksak", grade:"7", ill:"aksak",
+    file:"7-sinif/2. Bölüm 2. Konu - Tekrar İşaretleri ve 7-8lik Aksak Ölçü.html",
+    title:"Tekrar İşaretleri ve 7/8'lik Aksak Ölçü",
+    short:"Da Capo, Senyö, Fine kısayolları ve 2+2+3, 2+3+2, 3+2+2 aksak ritim kalıpları.",
+    long:"Nota yazımındaki dönüş işaretlerinin işleyişini ve 7/8'lik aksak ölçünün farklı vurgulu gruplanışlarını deneyimleme stüdyosu.",
+    skills:["Tekrar İşaretleri","7/8 Aksak Ölçü","Usul Vurgusu"],
+    keys:"tekrar işareti röpriz senyö da capo fine 7/8 aksak ölçü 7. sınıf",
+    theme:["#BE185D","#9D174D","#FCE7F3"]
+  },
+  {
+    id:"7-motifler-ritim", grade:"7", ill:"motif",
+    file:"7-sinif/3. Bölüm 1. Konu - Motifler ve Ritim Oluşturma.html",
+    title:"Motifler ve Ritim Oluşturma",
+    short:"Şehir ve ilçe adlarının hece tartımlarıyla ritim motifi ve müzik cümlesi kurma atölyesi.",
+    long:"Kelime ve yer adlarının hece vurgularından yola çıkarak özgün ritim motifleri tasarlama ve müzik cümleleri oluşturma.",
+    skills:["Ritim Motifi","Hece Tartımı","Müzik Cümlesi"],
+    keys:"motif ritim oluşturma hece tartım şehir müzik cümlesi 7. sınıf",
+    theme:["#BE185D","#9D174D","#FCE7F3"]
+  },
+  {
+    id:"7-kendi-ezgini-bestele", grade:"7", ill:"bestele",
+    file:"7-sinif/3. Bölüm 2. Konu - Kendi Ezgini Bestele.html",
+    title:"Kendi Ezgini Bestele",
+    short:"4/4'lük ölçüde ritim dizilimi oluşturup Do dizisi sesleriyle beste yapma stüdyosu.",
+    long:"Kendi oluşturduğun ritim kalıplarını Do majör dizisi sesleriyle birleştirip anında dinleyebileceğin etkileşimli besteleme atölyesi.",
+    skills:["Besteleme","Ezgi Kurma","Yaratıcı Üretim"],
+    keys:"bestele ezgi do dizisi piyano 4/4 beste yapma 7. sınıf",
+    theme:["#BE185D","#9D174D","#FCE7F3"]
+  },
+  {
+    id:"7-makamlar", grade:"7", ill:"makam",
+    file:"7-sinif/4. Bölüm 1. Konu - Makamları Kulaktan Ayırt Etme.html",
+    title:"Makamları Kulaktan Ayırt Etme",
+    short:"Hüzzam, Segâh ve Uşşak makamlarının koma frekansları, seyir özellikleri ve kulak testleri.",
+    long:"Türk müziği koma sesleriyle Hüzzam, Segâh ve Uşşak makamlarının karakteristik seyirlerini dinleme ve kulaktan ayırt etme.",
+    skills:["Makam Seyri","Koma İşitme","Kulak Testi"],
+    keys:"makam hüzzam segah uşşak koma seyir kulak 7. sınıf",
+    theme:["#BE185D","#9D174D","#FCE7F3"]
+  },
+  {
+    id:"7-insan-sesi-korolar", grade:"7", ill:"insansesi",
+    file:"7-sinif/5. Bölüm 1. Konu - İnsan Sesi ve Ses Toplulukları.html",
+    title:"İnsan Sesi ve Ses Toplulukları",
+    short:"Sopranodan Basa 6 insan sesi aralığı ve 4 satırlı SATB canlı koro partisyonu.",
+    long:"Kadın ve erkek ses türlerinin ses sınırlarını (Soprano, Mezzo, Alto, Tenor, Bariton, Bas) ve SATB koro yapısını canlı dinleme.",
+    skills:["Ses Türleri","SATB Koro","Partisyon Okuma"],
+    keys:"insan sesi soprano alto tenor bas koro satb ses toplulukları 7. sınıf",
+    theme:["#BE185D","#9D174D","#FCE7F3"]
+  },
+  {
+    id:"7-calgi-topluluklari", grade:"7", ill:"orkestra",
+    file:"7-sinif/5. Bölüm 2. Konu - Çalgı Türleri ve Toplulukları.html",
+    title:"Çalgı Türleri ve Toplulukları",
+    short:"Türk Müziği, Klasik Batı ve Türk Dünyası çalgıları ile 5 büyük çalgı topluluğu sahnesi.",
+    long:"Senfoni orkestrasından oda müziğine, Türk halk ve sanat müziği topluluklarından Türk dünyası çalgılarına kapsamlı sahne rehberi.",
+    skills:["Orkestra Düzeni","Çalgı Kültürleri","Topluluk Türleri"],
+    keys:"çalgı türleri orkestra senfoni oda müziği türk dünyası topluluk 7. sınıf",
+    theme:["#BE185D","#9D174D","#FCE7F3"]
+  },
+  {
+    id:"7-dunya-muzikleri", grade:"7", ill:"dunya",
+    file:"7-sinif/5. Bölüm 3. Konu - Dünya Müzikleri ve Batı Müziği Dönemleri.html",
+    title:"Dünya Müzikleri ve Batı Dönemleri",
+    short:"9 farklı kültürün müzikleri, 5 Klasik Batı dönemi, Caz ve Pop müzik tınıları.",
+    long:"Barok'tan Romantik döneme Klasik Batı müziği tarihini, Caz ve Pop türlerini ve dünya kültürlerinin özgün tınılarını keşfetme.",
+    skills:["Müzik Tarihi","Dünya Kültürleri","Dönem Analizi"],
+    keys:"dünya müzikleri batı dönemleri barok klasik romantik caz pop 7. sınıf",
+    theme:["#BE185D","#9D174D","#FCE7F3"]
+  }
+];
+
+const GRADES = {
+  genel:{label:"GENEL KOKPİT", c:"#1E3A8A", d:"#172554"},
+  "5":  {label:"5. SINIF",     c:"#C2410C", d:"#7C2D12"},
+  "6":  {label:"6. SINIF",     c:"#0F766E", d:"#134E4A"},
+  "7":  {label:"7. SINIF",     c:"#BE123C", d:"#881337"}
+};
+const FILTERS = [
+  {key:"all",   hash:"",             name:"Tümü",          icon:"grid",  c:["#1E40AF","#1E3A8A","#DBEAFE"]},
+  {key:"genel", hash:"genel-kokpit", name:"Genel Kokpit",  icon:"mixer", c:["#4F46E5","#3730A3","#E0E7FF"]},
+  {key:"5",     hash:"5-sinif",      name:"5. Sınıf",      num:"5",      c:["#EA580C","#C2410C","#FFEDD5"]},
+  {key:"6",     hash:"6-sinif",      name:"6. Sınıf",      num:"6",      c:["#0D9488","#0F766E","#CCFBF1"]},
+  {key:"7",     hash:"7-sinif",      name:"7. Sınıf",      num:"7",      c:["#E11D48","#BE123C","#FFE4E6"]}
+];
+/* Kartların dokunuş notaları: Re majör pentatonik (Hz) */
+const NOTES = [293.66,329.63,369.99,440,493.88,587.33,659.25,739.99,880,987.77,1174.66,1318.51];
+
+/* ==========================================================
+   2) YARDIMCILAR
+   ========================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function mix(h1,h2,t){
+  const p = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+  const a = p(h1), b = p(h2);
+  return "#" + a.map((v,i) => Math.round(v + (b[i]-v)*t).toString(16).padStart(2,"0")).join("");
+}
+function themeVars(t){
+  const [a,ad,at] = t;
+  return `--a:${a};--ad:${ad};--ae:${mix(ad,"#000000",.38)};--at:${at};--al:${mix(a,"#FFFFFF",.62)}`;
+}
+const FOLD = {"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","â":"a","î":"i","û":"u"};
+const norm = s => Array.from(String(s)).map(ch => { const l = ch.toLocaleLowerCase("tr"); return FOLD[l] || l.charAt(0); }).join("");
+function highlight(text, tokens){
+  if(!tokens.length) return esc(text);
+  const n = norm(text);
+  let best = null;
+  tokens.forEach(t => { const i = n.indexOf(t); if(i>-1 && (!best || i<best[0])) best=[i,t.length]; });
+  if(!best) return esc(text);
+  const [i,len] = best;
+  return esc(text.slice(0,i)) + "<mark>" + esc(text.slice(i,i+len)) + "</mark>" + esc(text.slice(i+len));
+}
+
+/* --- UI ikonları --- */
+const IC = {
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  mixer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18"/><rect x="3.5" y="13" width="5" height="4" rx="1.5" fill="currentColor"/><rect x="9.5" y="6" width="5" height="4" rx="1.5" fill="currentColor"/><rect x="15.5" y="10" width="5" height="4" rx="1.5" fill="currentColor"/></svg>',
+  folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>',
+  spkOn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18.3 6a8.4 8.4 0 0 1 0 12"/></svg>',
+  spkOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+  notes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+};
+
+/* ==========================================================
+   3) KATMANLI INLINE SVG İLLÜSTRASYONLAR
+   ========================================================== */
+const staff = (x1,x2,y,sp,c,w=1.6) => { let s=""; for(let i=0;i<5;i++) s+=`<line x1="${x1}" x2="${x2}" y1="${y+i*sp}" y2="${y+i*sp}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; return s; };
+function note(x,y,c,o={}){
+  const {cls="a-bob", d=0, down=false, hollow=false, flag=false, s=1} = o;
+  const sx = down ? x-5.8*s : x+5.8*s, y1 = down ? y+1 : y-1, y2 = down ? y+28*s : y-28*s;
+  const head = hollow
+    ? `<ellipse cx="${x}" cy="${y}" rx="${6*s}" ry="${4.2*s}" transform="rotate(-22 ${x} ${y})" fill="#fff" stroke="${c}" stroke-width="2.6"/>`
+    : `<ellipse cx="${x}" cy="${y}" rx="${6.4*s}" ry="${4.6*s}" transform="rotate(-22 ${x} ${y})" fill="${c}"/>`;
+  const fl = flag && !down ? `<path d="M${sx} ${y2} q${8*s} ${5*s} ${9*s} ${14*s}" fill="none" stroke="${c}" stroke-width="${2.4*s}" stroke-linecap="round"/>` : "";
+  return `<g class="${cls}" style="animation-delay:${d}s">${head}<line x1="${sx}" y1="${y1}" x2="${sx}" y2="${y2}" stroke="${c}" stroke-width="${2.2*s}" stroke-linecap="round"/>${fl}</g>`;
+}
+const treble = (x,y,s,c,w=3) => `<path transform="translate(${x} ${y}) scale(${s})" d="M14 50 C8 52 6 44 12 43 M14 50 C18 48 18 40 17 30 L13 -8 C12 -16 20 -16 20 -8 C20 2 4 10 3 22 C2 34 12 38 18 34 C24 30 22 20 15 20 C9 20 8 28 13 30" fill="none" stroke="${c}" stroke-width="${(w/s).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const bass = (x,y,s,c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M3 7 C5 -2 22 -1 22 11 C22 23 12 31 1 35" fill="none" stroke="${c}" stroke-width="${(3/s).toFixed(2)}" stroke-linecap="round"/><circle cx="4" cy="7" r="3.6" fill="${c}"/><circle cx="28" cy="4" r="2.2" fill="${c}"/><circle cx="28" cy="14" r="2.2" fill="${c}"/></g>`;
+const alto = (x,y,s,c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="0" y="0" width="4.5" height="36" rx="1"/><rect x="7" y="0" width="2" height="36"/><path d="M10 18 L14 13 C20 4 26 2 26 9 C26 15 20 16 18 12 M10 18 L14 23 C20 32 26 34 26 27 C26 21 20 20 18 24" fill="none" stroke="${c}" stroke-width="${(2.6/s).toFixed(2)}" stroke-linecap="round"/></g>`;
+function bars(x0,n,step,w,base,maxH,fill,o={}){
+  let s="";
+  for(let i=0;i<n;i++){
+    const h = maxH*(.32 + .68*Math.abs(Math.sin(i*.62 + (o.ph||0))));
+    s += `<rect class="a-eq" style="animation-delay:-${((i*.137)%1).toFixed(2)}s;animation-duration:${(.75+((i*7)%5)*.12).toFixed(2)}s" x="${(x0+i*step).toFixed(1)}" y="${(base-h).toFixed(1)}" width="${w}" height="${h.toFixed(1)}" rx="${w/2}" fill="${fill}" opacity="${o.op||1}"/>`;
+  }
+  return s;
+}
+const pill = (x,y,w,h,fill,text,tc="#fff",fs=11) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${fill}"/><text x="${x+w/2}" y="${(y+h/2+fs*.36).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="${tc}">${text}</text>`;
+const SVG = (vb, inner) => `<svg class="ill" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${inner}</svg>`;
+
+const ILL = {
+  /* --- Master kokpit: diyapazon · anahtarlar · kulak · ekolayzır · ritim --- */
+  kokpit(u){
+    return SVG("0 0 640 260", `
+      <defs><linearGradient id="kq${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs>
+      <circle cx="108" cy="112" r="98" fill="#BFDBFE" opacity=".5"/>
+      <circle cx="566" cy="74" r="78" fill="#C7D2FE" opacity=".55"/>
+      <circle cx="330" cy="250" r="120" fill="#E0E7FF" opacity=".6"/>
+      <g class="a-pulse" style="animation-delay:-.3s"><path d="M60 52 Q46 92 60 132" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/><path d="M160 52 Q174 92 160 132" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="a-pulse" style="animation-delay:-1.1s"><path d="M42 40 Q22 92 42 144" fill="none" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/><path d="M178 40 Q198 92 178 144" fill="none" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/></g>
+      <path d="M89 34 V118 Q89 144 110 144 Q131 144 131 118 V34" fill="none" stroke="#1E3A8A" stroke-width="14" stroke-linecap="round"/>
+      <path d="M86 40 V112" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <rect x="103" y="142" width="14" height="52" rx="7" fill="#1E3A8A"/>
+      <circle cx="110" cy="198" r="10" fill="#2563EB"/>
+      ${pill(28,214,44,26,"#2563EB","TA",'#fff',12)}${pill(78,214,22,26,"#60A5FA","Tİ",'#fff',10)}${pill(104,214,22,26,"#60A5FA","Tİ",'#fff',10)}${pill(132,214,44,26,"#2563EB","TA",'#fff',12)}
+      <rect x="198" y="38" width="292" height="150" rx="22" fill="#93C5FD"/>
+      <rect x="198" y="30" width="292" height="150" rx="22" fill="#fff" stroke="#BFDBFE" stroke-width="2"/>
+      ${staff(222,470,72,10,"#94A3B8",1.8)}
+      ${treble(226,72,1.11,"#1E3A8A",3.4)}
+      ${note(290,107,"#2563EB",{d:0})}${note(326,92,"#4F46E5",{d:-.3,flag:true})}${note(362,112,"#2563EB",{d:-.6})}
+      ${note(398,87,"#0D9488",{d:-.9})}${note(434,97,"#4F46E5",{d:-1.2,flag:true})}
+      <line x1="466" y1="72" x2="466" y2="112" stroke="#1E3A8A" stroke-width="3"/>
+      ${pill(232,140,74,26,"#2563EB","SOL ANH.",'#fff',10)}${pill(314,140,70,26,"#7C3AED","FA ANH.",'#fff',10)}${pill(392,140,70,26,"#0D9488","DO ANH.",'#fff',10)}
+      <g class="a-pulse" style="animation-delay:-.2s"><path d="M512 84 Q504 104 512 124" fill="none" stroke="#818CF8" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="a-pulse" style="animation-delay:-.9s"><path d="M500 74 Q488 104 500 134" fill="none" stroke="#A5B4FC" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="translate(520 46)">
+        <path d="M20 44 C20 16 42 0 62 4 C86 9 96 32 88 54 C82 70 68 74 64 88 C60 102 44 112 32 102 C27 97 30 90 36 88" fill="#E0E7FF" stroke="#1E3A8A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M40 46 C40 30 52 22 62 26 C72 30 72 44 64 50 C58 54 56 62 60 66" fill="none" stroke="#3B82F6" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      ${bars(200,30,14,8,252,46,`url(#kq${u})`,{op:.9})}
+    `);
+  },
+  /* --- Koro ses dalgaları --- */
+  koro(u){
+    const singer = (x,y,c,d) => `
+      <path d="M${x-20} 142 Q${x-18} ${y+17} ${x} ${y+14} Q${x+18} ${y+17} ${x+20} 142 Z" fill="${c}"/>
+      <path d="M${x-7} ${y+15} L${x} ${y+27} L${x+7} ${y+15} Z" fill="#fff" opacity=".9"/>
+      <circle cx="${x}" cy="${y}" r="12" fill="#FCD9B8"/>
+      <path d="M${x-12.5} ${y-1} Q${x-13} ${y-15} ${x} ${y-14} Q${x+13} ${y-15} ${x+12.5} ${y-1} Q${x+6} ${y-8} ${x} ${y-8} Q${x-6} ${y-8} ${x-12.5} ${y-1} Z" fill="#3B2A20"/>
+      <circle cx="${x-4.5}" cy="${y-1}" r="1.5" fill="#3B2A20"/><circle cx="${x+4.5}" cy="${y-1}" r="1.5" fill="#3B2A20"/>
+      <ellipse class="a-sing" style="animation-delay:${d}s" cx="${x}" cy="${y+5.5}" rx="3" ry="3.4" fill="#9F1239"/>`;
+    return SVG("0 0 320 140", `
+      <circle cx="262" cy="26" r="64" fill="#DDD6FE" opacity=".7"/>
+      <circle cx="40" cy="120" r="50" fill="#EDE9FE"/>
+      <path d="M160 0 L92 140 H228 Z" fill="#fff" opacity=".6"/>
+      ${[14,25,36].map((r,i)=>`<path class="a-pulse" style="animation-delay:-${(i*.55).toFixed(2)}s" d="M${160-r} 36 A${r} ${r} 0 0 1 ${160+r} 36" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>`).join("")}
+      ${singer(115,62,"#6D28D9",-.1)}${singer(205,62,"#6D28D9",-.25)}
+      ${singer(70,80,"#8B5CF6",0)}${singer(160,80,"#7C3AED",-.15)}${singer(250,80,"#8B5CF6",-.3)}
+      ${note(32,50,"#7C3AED",{d:0,flag:true})}${note(288,58,"#A78BFA",{d:-.5})}
+    `);
+  },
+  /* --- Dört renk, dört tür: kemerler --- */
+  turler(u){
+    const arch = (x,c,icon,i) => {
+      const cx = x+29;
+      return `<path d="M${x} 134 V64 Q${x} 40 ${cx} 26 Q${x+58} 40 ${x+58} 64 V134 Z" fill="${c}"/>
+        <path d="M${x+9} 134 V68 Q${x+9} 50 ${cx} 39 Q${x+49} 50 ${x+49} 68 V134 Z" fill="#fff" opacity=".93"/>
+        <circle cx="${cx}" cy="20" r="3.6" fill="${c}"/>
+        <g class="a-bob" style="animation-delay:-${i*.3}s">${icon(cx,78,c)}</g>
+        ${bars(x+16,3,10,6,130,20,c,{ph:i})}`;
+    };
+    const baglama = (cx,cy,c)=>`<g transform="rotate(28 ${cx} ${cy})"><rect x="${cx-1.8}" y="${cy-26}" width="3.6" height="30" rx="1.8" fill="${c}"/><ellipse cx="${cx}" cy="${cy+10}" rx="9" ry="12" fill="${c}"/><circle cx="${cx}" cy="${cy+9}" r="2.4" fill="#fff"/></g>`;
+    const ud = (cx,cy,c)=>`<g transform="rotate(-30 ${cx} ${cy})"><rect x="${cx+9}" y="${cy-2}" width="16" height="5" rx="2" fill="${c}"/><circle cx="${cx}" cy="${cy}" r="13" fill="${c}"/><circle cx="${cx-2}" cy="${cy}" r="3.6" fill="#fff"/></g>`;
+    const ney = (cx,cy,c)=>`<g transform="rotate(-35 ${cx} ${cy})"><rect x="${cx-2.6}" y="${cy-24}" width="5.2" height="48" rx="2.6" fill="${c}"/>${[0,7,14].map(k=>`<circle cx="${cx}" cy="${cy+2+k}" r="1.2" fill="#fff"/>`).join("")}</g>`;
+    const davul = (cx,cy,c)=>`<rect x="${cx-14}" y="${cy-8}" width="28" height="22" fill="${c}" opacity=".85"/><ellipse cx="${cx}" cy="${cy+14}" rx="14" ry="4.6" fill="${c}"/><ellipse cx="${cx}" cy="${cy-8}" rx="14" ry="4.6" fill="${c}"/><path d="M${cx-13} ${cy-5} L${cx-6.5} ${cy+11} L${cx} ${cy-5} L${cx+6.5} ${cy+11} L${cx+13} ${cy-5}" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="${cx-4}" y1="${cy-12}" x2="${cx-16}" y2="${cy-24}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><line x1="${cx+4}" y1="${cy-12}" x2="${cx+16}" y2="${cy-24}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
+    return SVG("0 0 320 140", `
+      <path d="M0 18 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#FDBA74" stroke-width="2" opacity=".6"/>
+      ${arch(20,"#F97316",baglama,0)}${arch(94,"#4338CA",ud,1)}${arch(168,"#0D9488",ney,2)}${arch(242,"#EAB308",davul,3)}
+    `);
+  },
+  /* --- Bağlama · ud · ney kompozisyonu --- */
+  calgilar(u){
+    return SVG("0 0 320 140", `
+      <defs>
+        <radialGradient id="ud${u}" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#92400E"/></radialGradient>
+        <linearGradient id="bg${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D97706"/><stop offset="1" stop-color="#78350F"/></linearGradient>
+      </defs>
+      <circle cx="70" cy="118" r="74" fill="#FDE68A" opacity=".55"/>
+      <circle cx="280" cy="20" r="48" fill="#FEF3C7"/>
+      <g class="a-pulse"><path d="M26 16 Q20 24 26 32" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/></g>
+      <g class="a-pulse" style="animation-delay:-.8s"><path d="M18 11 Q8 24 18 37" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/></g>
+      <rect x="36" y="20" width="250" height="8" rx="4" fill="#A16207"/>
+      <rect x="34" y="18.5" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#A16207" stroke-width="1.6"/>
+      ${[110,190,250].map(x=>`<rect x="${x}" y="19.5" width="2.4" height="9" fill="#713F12"/>`).join("")}
+      ${[160,176,192,208,224,240].map(x=>`<circle cx="${x+40}" cy="24" r="1.9" fill="#422006"/>`).join("")}
+      <g transform="rotate(-26 96 92)">
+        <ellipse cx="96" cy="92" rx="44" ry="39" fill="url(#ud${u})"/>
+        <ellipse cx="96" cy="92" rx="44" ry="39" fill="none" stroke="#78350F" stroke-width="2"/>
+        <circle cx="96" cy="88" r="10" fill="#451A03"/>
+        <circle cx="96" cy="88" r="14" fill="none" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="2 2.6"/>
+        <rect x="70" y="80" width="5" height="22" rx="2" fill="#451A03"/>
+        <rect x="136" y="85" width="44" height="14" rx="3" fill="#78350F"/>
+        <rect x="176" y="80" width="24" height="12" rx="3" fill="#451A03" transform="rotate(-28 176 86)"/>
+        ${[87.5,91,94.5,98].map((y,i)=>`<line class="a-vib" style="animation-delay:-${i*.02}s" x1="72" y1="${y}" x2="182" y2="${y}" stroke="#FEF3C7" stroke-width="1"/>`).join("")}
+      </g>
+      <g transform="rotate(32 252 96)">
+        <rect x="247" y="-8" width="10" height="80" rx="3" fill="#78350F"/>
+        ${[6,16,26,36,46,56].map(y=>`<line x1="247" x2="257" y1="${y}" y2="${y}" stroke="#FDE68A" stroke-width="1.2"/>`).join("")}
+        <rect x="244" y="-16" width="16" height="10" rx="3" fill="#451A03"/>
+        <path d="M252 64 C276 64 284 96 276 116 C270 132 234 132 228 116 C220 96 228 64 252 64 Z" fill="url(#bg${u})"/>
+        <circle cx="252" cy="92" r="3.6" fill="#451A03"/>
+        <rect x="244" y="112" width="16" height="3.6" rx="1.5" fill="#451A03"/>
+        ${[249.5,252,254.5].map((x,i)=>`<line class="a-vib" style="animation-delay:-${i*.03}s" x1="${x}" y1="-6" x2="${x}" y2="114" stroke="#FEF3C7" stroke-width=".9"/>`).join("")}
+      </g>
+    `);
+  },
+  /* --- Ek çizgili dizek ve çoğaltma noktası --- */
+  ekcizgi(u){
+    const A="#0891B2", D="#0E7490";
+    return SVG("0 0 320 140", `
+      <circle cx="292" cy="120" r="56" fill="#A5F3FC" opacity=".45"/>
+      <circle cx="24" cy="10" r="40" fill="#CFFAFE"/>
+      ${staff(24,300,50,10,"#94A3B8",1.7)}
+      ${treble(28,50,1.11,D,3.2)}
+      <line x1="298" y1="50" x2="298" y2="90" stroke="${D}" stroke-width="3"/><line x1="292" y1="50" x2="292" y2="90" stroke="${D}" stroke-width="1.6"/>
+      <g class="a-glow"><line x1="86" x2="114" y1="40" y2="40" stroke="${A}" stroke-width="3.2" stroke-linecap="round"/><line x1="86" x2="114" y1="30" y2="30" stroke="${A}" stroke-width="3.2" stroke-linecap="round"/></g>
+      ${note(100,30,D,{down:true,d:0})}
+      ${pill(112,6,44,18,A,"İNCE",'#fff',9.5)}
+      ${note(142,65,"#334155",{d:-.4})}
+      <g class="a-glow" style="animation-delay:-.7s"><line x1="166" x2="194" y1="100" y2="100" stroke="${A}" stroke-width="3.2" stroke-linecap="round"/><line x1="166" x2="194" y1="110" y2="110" stroke="${A}" stroke-width="3.2" stroke-linecap="round"/></g>
+      ${note(180,110,D,{d:-.8})}
+      ${pill(198,112,50,18,A,"KALIN",'#fff',9.5)}
+      ${note(226,75,"#334155",{hollow:true,d:-1.1})}
+      <circle class="a-glow" style="animation-delay:-.3s" cx="238" cy="72" r="3.4" fill="#F97316"/>
+      <path d="M241 66 Q248 52 256 46" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+      <text x="262" y="45" font-size="14" fill="#EA580C">+½</text>
+      ${note(272,60,"#334155",{d:-1.4})}
+    `);
+  },
+  /* --- Metronom ve 7/8 aksak geometri --- */
+  aksak(u){
+    const A="#E11D48", D="#9F1239";
+    const pos=[176,196,222,242,268,288,308], big=[0,2,4];
+    return SVG("0 0 320 140", `
+      <circle cx="58" cy="128" r="66" fill="#FECDD3" opacity=".6"/>
+      <circle cx="262" cy="14" r="44" fill="#FFE4E6"/>
+      <rect x="30" y="126" width="62" height="8" rx="3" fill="${D}"/>
+      <path d="M38 128 L52 22 H70 L84 128 Z" fill="${A}"/>
+      <path d="M47 116 L56 34 H66 L75 116 Z" fill="#FFF1F2"/>
+      ${[50,62,74,86,98].map(y=>`<line x1="58" x2="64" y1="${y}" y2="${y}" stroke="#FDA4AF" stroke-width="1.6"/>`).join("")}
+      <g class="a-swing" style="transform-origin:61px 112px"><line x1="61" y1="112" x2="61" y2="36" stroke="${D}" stroke-width="3" stroke-linecap="round"/><rect x="55" y="56" width="12" height="9" rx="2" fill="${D}"/></g>
+      <circle cx="61" cy="112" r="4" fill="${D}"/>
+      <text x="128" y="68" text-anchor="middle" font-size="44" fill="${D}">7</text>
+      <text x="128" y="112" text-anchor="middle" font-size="44" fill="${D}">8</text>
+      ${pos.map((x,i)=>`<circle class="a-beat" style="animation-delay:${(i*.18).toFixed(2)}s" cx="${x}" cy="58" r="${big.includes(i)?9:5.6}" fill="${big.includes(i)?A:"#FB7185"}"/>`).join("")}
+      <path d="M170 76 V82 H202 V76" fill="none" stroke="${D}" stroke-width="2" stroke-linecap="round"/><text x="186" y="96" text-anchor="middle" font-size="12" fill="${D}">2</text>
+      <path d="M216 76 V82 H248 V76" fill="none" stroke="${D}" stroke-width="2" stroke-linecap="round"/><text x="232" y="96" text-anchor="middle" font-size="12" fill="${D}">2</text>
+      <path d="M262 76 V82 H314 V76" fill="none" stroke="${D}" stroke-width="2" stroke-linecap="round"/><text x="288" y="96" text-anchor="middle" font-size="12" fill="${D}">3</text>
+      ${[110,118,126].map(y=>`<line x1="170" x2="300" y1="${y}" y2="${y}" stroke="#FDA4AF" stroke-width="1.4"/>`).join("")}
+      <circle cx="292" cy="114" r="2.2" fill="${D}"/><circle cx="292" cy="122" r="2.2" fill="${D}"/>
+      <line x1="298" x2="298" y1="110" y2="126" stroke="${D}" stroke-width="1.6"/><rect x="302" y="110" width="4" height="16" fill="${D}"/>
+      <text x="176" y="106" font-size="10" fill="${D}" font-style="italic">D.C. al Fine</text>
+    `);
+  },
+  /* --- Şehir silüeti ve hece blokları --- */
+  motif(u){
+    const A="#16A34A", D="#15803D";
+    const blocks=[["AN",22,38],["KA",66,38],["RA",110,38],["İZ",168,40],["MİR",214,58],["VAN",280,30]];
+    return SVG("0 0 320 140", `
+      <circle cx="284" cy="20" r="50" fill="#BBF7D0" opacity=".55"/>
+      <g fill="${D}" opacity=".3">
+        <rect x="20" y="34" width="22" height="30" rx="2"/><rect x="46" y="22" width="16" height="42" rx="2"/><rect x="66" y="40" width="26" height="24" rx="2"/>
+        <path d="M96 64 V50 A18 18 0 0 1 132 50 V64 Z"/><rect x="138" y="12" width="6" height="52"/><path d="M136 14 L141 1 L146 14 Z"/>
+        <rect x="152" y="30" width="28" height="34" rx="2"/><rect x="250" y="26" width="20" height="38" rx="2"/><rect x="274" y="38" width="28" height="26" rx="2"/>
+      </g>
+      <path d="M184 64 Q215 26 246 64" fill="none" stroke="${D}" stroke-width="4" opacity=".35"/>
+      ${[194,206,218,230].map(x=>`<line x1="${x}" x2="${x}" y1="${x<215?48-(x-194)*.5:40+(x-218)*.9}" y2="64" stroke="${D}" stroke-width="1.6" opacity=".35"/>`).join("")}
+      <line x1="14" x2="306" y1="66" y2="66" stroke="${D}" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
+      <line x1="158" x2="158" y1="76" y2="116" stroke="#94A3B8" stroke-width="2"/><line x1="276" x2="276" y1="76" y2="116" stroke="#94A3B8" stroke-width="2"/>
+      ${blocks.map(([t,x,w],i)=>`<g class="a-beat" style="animation-delay:${(i*.21).toFixed(2)}s"><rect x="${x}" y="84" width="${w}" height="30" rx="9" fill="#14532D" opacity=".35"/><rect x="${x}" y="80" width="${w}" height="30" rx="9" fill="${i%2?D:A}"/><text x="${x+w/2}" y="${100}" text-anchor="middle" font-size="12.5" fill="#fff">${t}</text></g>`).join("")}
+      ${blocks.map(([t,x,w],i)=>`<circle cx="${x+w/2}" cy="126" r="${w>40?4.5:3}" fill="${A}" opacity=".7"/>`).join("")}
+    `);
+  },
+  /* --- Kuyruklu piyano klavyesi ve nota kâğıdı --- */
+  bestele(u){
+    const A="#4F46E5", D="#3730A3";
+    let keys="", blacks="";
+    for(let i=0;i<14;i++){ keys += `<rect class="${[2,5,9,11].includes(i)?"a-key":""}" style="animation-delay:${([2,5,9,11].indexOf(i)*.3).toFixed(2)}s" x="${20+i*20}" y="94" width="19" height="42" rx="3" fill="#fff" stroke="#C7D2FE" stroke-width="1.5"/>`; }
+    [0,1,3,4,5,7,8,10,11,12].forEach(i => { blacks += `<rect x="${20+i*20+13}" y="94" width="12" height="25" rx="2" fill="#1E1B4B"/>`; });
+    return SVG("0 0 320 140", `
+      <circle cx="60" cy="30" r="56" fill="#C7D2FE" opacity=".55"/>
+      <rect x="14" y="86" width="292" height="54" rx="8" fill="#312E81"/>
+      ${keys}${blacks}
+      <g transform="rotate(-6 214 46)">
+        <rect x="152" y="14" width="132" height="70" rx="8" fill="#A5B4FC"/>
+        <rect x="150" y="8" width="132" height="70" rx="8" fill="#fff" stroke="#C7D2FE" stroke-width="2"/>
+        ${staff(162,272,22,7,"#A5B4FC",1.3)}
+        ${note(176,43,D,{s:.62,d:0})}${note(196,36,A,{s:.62,d:-.3})}${note(216,32,D,{s:.62,d:-.6,flag:true})}${note(236,39,A,{s:.62,d:-.9})}${note(256,46,D,{s:.62,d:-1.2})}
+        <line x1="270" x2="270" y1="22" y2="50" stroke="${D}" stroke-width="2"/>
+        <text x="164" y="70" font-size="9" fill="#6366F1">4/4 · Do dizisi</text>
+      </g>
+      <g class="a-bob" style="animation-delay:-.4s" transform="rotate(38 112 44)">
+        <rect x="70" y="40" width="78" height="9" rx="2" fill="#FACC15"/><rect x="138" y="40" width="10" height="9" fill="#F472B6"/>
+        <path d="M70 40 L58 44.5 L70 49 Z" fill="#FDE68A"/><path d="M62 43 L58 44.5 L62 46 Z" fill="#1E1B4B"/>
+      </g>
+      <g class="a-bob" style="animation-delay:-.9s">
+        <ellipse cx="32" cy="62" rx="7" ry="5" transform="rotate(-22 32 62)" fill="${A}"/><ellipse cx="58" cy="56" rx="7" ry="5" transform="rotate(-22 58 56)" fill="${A}"/>
+        <line x1="38" x2="38" y1="61" y2="30" stroke="${A}" stroke-width="2.6"/><line x1="64" x2="64" y1="55" y2="24" stroke="${A}" stroke-width="2.6"/>
+        <path d="M38 30 L64 24 V30 L38 36 Z" fill="${A}"/>
+      </g>
+    `);
+  },
+  /* --- Koma mikroskobu --- */
+  makam(u){
+    const P="#6B21A8", K="#DB2777";
+    const x0=36, step=242/13, X=k=>x0+k*step;
+    let ticks=""; for(let k=0;k<=13;k++) ticks += `<line x1="${X(k).toFixed(1)}" x2="${X(k).toFixed(1)}" y1="${[0,4.42,8.83,13].some(v=>Math.abs(v-k)<.01)?62:66}" y2="78" stroke="#E9A8D7" stroke-width="2"/>`;
+    return SVG("0 0 320 140", `
+      <circle cx="40" cy="20" r="48" fill="#F5D0FE" opacity=".55"/>
+      <circle cx="300" cy="126" r="54" fill="#FBCFE8" opacity=".5"/>
+      <path class="a-flow" d="M14 24 Q30 8 46 24 T78 24 T110 24 T142 24 T174 24 T206 24 T238 24 T270 24 T302 24" fill="none" stroke="#F472B6" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="${x0-10}" x2="${X(13)+10}" y1="72" y2="72" stroke="#F0ABFC" stroke-width="5" stroke-linecap="round"/>
+      ${ticks}
+      ${[[0,"La"],[4.42,"Si♭"],[8.83,"Si"],[13,"Do"]].map(([k,t])=>`<circle cx="${X(k).toFixed(1)}" cy="72" r="6" fill="${P}" stroke="#fff" stroke-width="2.4"/>${pill(X(k)-16,36,32,18,"#fff",t,P,10)}`).join("")}
+            <circle class="a-glow" cx="${X(8).toFixed(1)}" cy="72" r="6" fill="${K}" stroke="#fff" stroke-width="2.4"/>
+      <path d="M${(X(8)-22).toFixed(1)} 99 Q${(X(8)-6).toFixed(1)} 99 ${X(8).toFixed(1)} 79" fill="none" stroke="${K}" stroke-width="1.8" stroke-dasharray="3 3"/>${pill(X(8)-74,90,52,18,K,"SEGÂH",'#fff',9.5)}
+      <g class="a-scan">
+        <circle cx="${(X(8)+6).toFixed(1)}" cy="72" r="22" fill="#fff" fill-opacity=".28" stroke="${P}" stroke-width="5"/>
+        <line x1="${(X(8)+22).toFixed(1)}" y1="88" x2="${(X(8)+40).toFixed(1)}" y2="108" stroke="${P}" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      ${bars(20,22,6.2,3.6,134,16,"#E879F9",{op:.8})}
+      <text x="300" y="132" text-anchor="end" font-size="10" fill="${P}">1 koma ≈ 22,6 sent</text>
+    `);
+  },
+  /* --- Altı insan sesi aralığı --- */
+  insansesi(u){
+    const ranges=[["S",16,70,"#EC4899"],["MS",26,80,"#D946EF"],["A",36,90,"#A855F7"],["T",50,104,"#6366F1"],["Bar",60,114,"#3B82F6"],["B",70,124,"#0369A1"]];
+    return SVG("0 0 320 140", `
+      <circle cx="44" cy="118" r="60" fill="#BAE6FD" opacity=".55"/>
+      <circle cx="300" cy="12" r="40" fill="#E0F2FE"/>
+      <rect x="28" y="22" width="28" height="48" rx="14" fill="#0369A1"/>
+      ${[32,40,48,56].map(y=>`<line x1="32" x2="52" y1="${y}" y2="${y}" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>`).join("")}
+      <path d="M20 54 Q20 84 42 84 Q64 84 64 54" fill="none" stroke="#0C4A6E" stroke-width="3.4" stroke-linecap="round"/>
+      <line x1="42" x2="42" y1="84" y2="116" stroke="#0C4A6E" stroke-width="3.4"/><rect x="28" y="114" width="28" height="6" rx="3" fill="#0C4A6E"/>
+      ${[0,1,2].map(i=>`<path class="a-pulse" style="animation-delay:-${(i*.5).toFixed(1)}s" d="M${70+i*7} 30 Q${78+i*9} 46 ${70+i*7} 62" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>`).join("")}
+      ${staff(96,306,24,0.001,"#fff",0)}
+      ${[30,50,70,90,110].map(y=>`<line x1="96" x2="306" y1="${y}" y2="${y}" stroke="#BAE6FD" stroke-width="1.2" stroke-dasharray="2 4"/>`).join("")}
+      ${ranges.map(([t,y1,y2,c],i)=>`<rect class="a-glow" style="animation-delay:-${(i*.25).toFixed(2)}s" x="${104+i*34}" y="${y1}" width="22" height="${y2-y1}" rx="11" fill="${c}"/><circle cx="${115+i*34}" cy="${y1+11}" r="5" fill="#fff" opacity=".9"/><text x="${115+i*34}" y="136" text-anchor="middle" font-size="10" fill="#0C4A6E">${t}</text>`).join("")}
+    `);
+  },
+  /* --- Orkestra sahne yerleşimi --- */
+  orkestra(u){
+    const cx=160, cy=138;
+    const row=(r,a1,a2,n,c,s)=>{ let o=""; for(let i=0;i<n;i++){ const a=(a1+(a2-a1)*i/(n-1))*Math.PI/180; o+=`<circle class="a-beat" style="animation-delay:${((i*.09+r*.003)%1.26).toFixed(2)}s" cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="${s}" fill="${c}"/>`; } return o; };
+    return SVG("0 0 320 140", `
+      <circle cx="40" cy="20" r="50" fill="#99F6E4" opacity=".45"/>
+      <path d="M8 140 Q160 4 312 140 Z" fill="#fff" opacity=".7"/>
+      <path d="M8 140 Q160 4 312 140" fill="none" stroke="#5EEAD4" stroke-width="2.4"/>
+      ${row(40,200,340,7,"#0D9488",5)}
+      ${row(70,196,344,11,"#14B8A6",4.8)}
+      ${row(98,200,340,11,"#F59E0B",4.8)}
+      ${row(122,214,326,9,"#E11D48",4.8)}
+      <ellipse cx="128" cy="24" rx="9" ry="5" fill="#6366F1"/><ellipse cx="192" cy="24" rx="9" ry="5" fill="#6366F1"/>
+      <rect x="148" y="126" width="24" height="10" rx="3" fill="#134E4A"/>
+      <circle cx="160" cy="112" r="6" fill="#134E4A"/><path d="M152 126 Q160 114 168 126 Z" fill="#134E4A"/>
+      <g class="a-swing" style="transform-origin:165px 120px"><line x1="165" y1="120" x2="186" y2="104" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/></g>
+      ${note(286,46,"#0D9488",{d:-.2,flag:true,s:.8})}${note(30,74,"#14B8A6",{d:-.7,s:.8})}
+    `);
+  },
+  /* --- Dünya müzikleri haritası ve Batı dönemleri --- */
+  dunya(u){
+    const A="#65A30D", D="#3F6212";
+    const pins=[[62,52],[98,48],[78,72],[110,78],[64,92],[92,100],[118,60],[72,38],[104,92]];
+    return SVG("0 0 320 140", `
+      <circle cx="300" cy="120" r="56" fill="#D9F99D" opacity=".55"/>
+      <g class="a-spin" style="transform-origin:86px 70px"><g transform="translate(86 4)">${note(0,10,"#84CC16",{cls:"",s:.6})}</g><circle cx="86" cy="134" r="4" fill="#A3E635"/></g>
+      <circle cx="86" cy="70" r="52" fill="#F7FEE7" stroke="${D}" stroke-width="3"/>
+      <path d="M52 44 Q64 32 80 38 Q90 44 84 56 Q74 62 64 58 Q50 56 52 44Z M92 62 Q108 56 122 66 Q128 82 116 92 Q104 104 96 92 Q88 80 92 62Z M58 82 Q70 78 76 90 Q74 104 62 102 Q52 94 58 82Z" fill="${A}" opacity=".55"/>
+      <g class="a-turn"><ellipse cx="86" cy="70" rx="24" ry="52" fill="none" stroke="${D}" stroke-width="1.6" opacity=".6"/></g>
+      <g class="a-turn" style="animation-delay:-1.5s"><ellipse cx="86" cy="70" rx="42" ry="52" fill="none" stroke="${D}" stroke-width="1.2" opacity=".45"/></g>
+      <line x1="34" x2="138" y1="70" y2="70" stroke="${D}" stroke-width="1.3" opacity=".5"/>
+      <path d="M40 46 Q86 54 132 46 M40 94 Q86 86 132 94" fill="none" stroke="${D}" stroke-width="1.1" opacity=".45"/>
+      ${pins.map(([x,y],i)=>`<circle class="a-beat" style="animation-delay:${(i*.14).toFixed(2)}s" cx="${x}" cy="${y}" r="3.6" fill="#F97316" stroke="#fff" stroke-width="1.6"/>`).join("")}
+      ${pill(170,18,52,20,"#0F172A","CAZ",'#FDE68A',10)}${pill(230,18,52,20,"#DB2777","POP",'#fff',10)}
+      <line x1="166" x2="306" y1="96" y2="96" stroke="${D}" stroke-width="3" stroke-linecap="round"/>
+      ${[0,1,2,3,4].map(i=>{const x=176+i*30, h=[18,30,24,36,28][i]; return `<rect x="${x-6}" y="${90-h}" width="12" height="${h}" rx="3" fill="${["#84CC16","#65A30D","#4D7C0F","#3F6212","#365314"][i]}" opacity=".85"/><circle class="a-beat" style="animation-delay:${(i*.25).toFixed(2)}s" cx="${x}" cy="96" r="6" fill="#fff" stroke="${D}" stroke-width="3"/>`;}).join("")}
+      <text x="236" y="122" text-anchor="middle" font-size="10" fill="${D}">5 Batı dönemi · 9 kültür</text>
+    `);
+  },
+  /* --- 5. sınıf: filizlenen notalar --- */
+  soon(){
+    return `<svg class="soon-ill" viewBox="0 0 150 110" aria-hidden="true">
+      <circle cx="75" cy="60" r="46" fill="#FFEDD5"/>
+      <path d="M75 100 V58" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M75 72 Q56 70 50 54 Q68 52 75 66Z" fill="#22C55E"/><path d="M75 62 Q94 58 100 42 Q82 40 75 56Z" fill="#4ADE80"/>
+      <ellipse cx="66" cy="34" rx="7" ry="5" transform="rotate(-22 66 34)" fill="#EA580C"/><line x1="72" x2="72" y1="33" y2="10" stroke="#EA580C" stroke-width="2.6"/>
+      <ellipse cx="92" cy="24" rx="6" ry="4.4" transform="rotate(-22 92 24)" fill="#FB923C"/><line x1="97" x2="97" y1="23" y2="4" stroke="#FB923C" stroke-width="2.4"/>
+      <rect x="44" y="98" width="62" height="10" rx="5" fill="#FDBA74"/>
+    </svg>`;
+  }
+};
+
+/* ==========================================================
+   4) AKUSTİK STÜDYO · Web Audio API (harici dosya yok)
+   ========================================================== */
+const Sound = (() => {
+  let ctx=null, master=null, wet=null, noiseBuf=null;
+  let enabled = store.get("ds.sound", true);
+  let volume  = store.get("ds.volume", 60);
+  function ensure(){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!ctx){
+      ctx = new AC();
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.ratio.value = 3;
+      master = ctx.createGain(); master.gain.value = (volume/100)*.9;
+      master.connect(comp); comp.connect(ctx.destination);
+      const conv = ctx.createConvolver();
+      const len = Math.floor(ctx.sampleRate*2.2), ir = ctx.createBuffer(2,len,ctx.sampleRate);
+      for(let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3); }
+      conv.buffer = ir;
+      wet = ctx.createGain(); wet.gain.value = .3;
+      wet.connect(conv); conv.connect(comp);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate);
+      const nd = noiseBuf.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+    }
+    if(ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function out(node){ node.connect(master); node.connect(wet); }
+  /* Arp / piyano benzeri yumuşak dokunuş */
+  function pluck(f, delay=0, vel=.22, dur=1.7){
+    const c = ensure(); if(!c) return;
+    const t = c.currentTime + .01 + delay;
+    const g = c.createGain();
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vel,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    const lp = c.createBiquadFilter(); lp.type="lowpass";
+    lp.frequency.setValueAtTime(Math.min(10000,f*9),t); lp.frequency.exponentialRampToValueAtTime(Math.max(500,f*1.6),t+dur*.7);
+    [[1,"triangle",1],[2,"sine",.32],[3,"sine",.1],[4.01,"sine",.05]].forEach(([m,type,a]) => {
+      const o=c.createOscillator(), og=c.createGain(); o.type=type; o.frequency.value=f*m; og.gain.value=a;
+      o.connect(og); og.connect(lp); o.start(t); o.stop(t+dur+.05);
+    });
+    lp.connect(g); out(g);
+  }
+  /* Referans La: saf sinüs + hafif oktav */
+  function la(){
+    const c = ensure(); if(!c) return 0;
+    const t=c.currentTime+.02, dur=2.6, g=c.createGain();
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.32,t+.09); g.gain.setValueAtTime(.32,t+dur-.7); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    [[440,1],[880,.06]].forEach(([f,a])=>{ const o=c.createOscillator(), og=c.createGain(); o.type="sine"; o.frequency.value=f; og.gain.value=a; o.connect(og); og.connect(g); o.start(t); o.stop(t+dur+.05); });
+    g.connect(master);
+    return dur*1000;
+  }
+  /* Ney benzeri tını: sinüs + nefes gürültüsü + vibrato */
+  function ney(f, delay, dur){
+    const c = ensure(); if(!c) return;
+    const t=c.currentTime+.02+delay, g=c.createGain();
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.2,t+.12); g.gain.setValueAtTime(.2,t+dur-.12); g.gain.exponentialRampToValueAtTime(.0001,t+dur+.18);
+    const lfo=c.createOscillator(), lg=c.createGain(); lfo.frequency.value=5.2; lg.gain.value=f*.005; lfo.connect(lg);
+    [[1,"sine",1],[2,"sine",.12],[3,"triangle",.04]].forEach(([m,type,a])=>{ const o=c.createOscillator(), og=c.createGain(); o.type=type; o.frequency.value=f*m; lg.connect(o.frequency); og.gain.value=a; o.connect(og); og.connect(g); o.start(t); o.stop(t+dur+.25); });
+    const n=c.createBufferSource(); n.buffer=noiseBuf; n.loop=true;
+    const bp=c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=f*2; bp.Q.value=1.2;
+    const ng=c.createGain(); ng.gain.value=.05; n.connect(bp); bp.connect(ng); ng.connect(g); n.start(t); n.stop(t+dur+.25);
+    lfo.start(t); lfo.stop(t+dur+.25);
+    out(g);
+  }
+  /* Uşşak dörtlüsü: Dügâh 0 · Segâh 8 koma · Çargâh 13 koma · Neva 22 koma (1 koma ≈ 22,64 sent) */
+  function ussak(){
+    const K=22.64, base=440, cents=[0,8,13,22,13,8,13,8,0].map(k=>k*K), durs=[.5,.5,.5,.8,.45,.45,.5,.5,1.3];
+    let t=0; cents.forEach((cc,i)=>{ ney(base*Math.pow(2,cc/1200), t, durs[i]); t+=durs[i]; });
+    return t*1000+300;
+  }
+  function chord(root=261.63){
+    [1,1.25,1.5,2].forEach((r,i)=>pluck(root*r, i*.11, .2, 2.4));
+    [1,1.25,1.5,2].forEach(r=>pluck(root*r, .62, .12, 2.6));
+    return 2400;
+  }
+  function arp(f){ [1,1.5,2].forEach((r,i)=>pluck(f*r, i*.05, .16, 1.6)); }
+  return {
+    get enabled(){ return enabled; }, get volume(){ return volume; }, ready(){ return !!ctx && ctx.state==="running"; },
+    setEnabled(v){ enabled=v; store.set("ds.sound",v); },
+    setVolume(v){ volume=v; store.set("ds.volume",v); if(master) master.gain.setTargetAtTime((v/100)*.9, ctx.currentTime, .05); },
+    unlock: ensure, pluck, la, ussak, chord, arp
+  };
+})();
+
+/* ==========================================================
+   5) ARAYÜZÜ OLUŞTUR
+   ========================================================== */
+const state = { filter:"all", q:"" };
+const grid = $("#grid");
+const byId = Object.fromEntries(APPS.map((a,i)=>[a.id,{...a, index:i}]));
+
+function countFor(key){ return key==="all" ? APPS.length : APPS.filter(a=>a.grade===key).length; }
+function tabSub(f){
+  const n = countFor(f.key);
+  if(f.key==="genel") return n ? "günlük çalışma" : "yakında";
+  if(f.key==="all") return `${n} uygulama`;
+  return n ? `${n} uygulama` : "hazırlanıyor";
+}
+function renderTabs(){
+  $("#tabs").innerHTML = FILTERS.map(f => `
+    <button class="tab" type="button" data-filter="${f.key}" aria-pressed="false" style="--c:${f.c[0]};--cd:${f.c[1]};--ct:${f.c[2]}">
+      <span class="ti">${f.num ? f.num : IC[f.icon]}</span>
+      <span><b>${f.name}</b><small>${tabSub(f)}</small></span>
+    </button>`).join("");
+}
+function cardHTML(a, i){
+  const g = GRADES[a.grade];
+  return `
+  <article class="card${a.featured?" featured live":""}" data-id="${a.id}" style="${themeVars(a.theme)}">
+    ${a.featured ? `<span class="ribbon feat-flag">${IC.star} MASTER KOKPİT</span>` : ""}
+    <div class="banner"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${ILL[a.ill](a.id+"-c")}</div>
+    <div class="cbody">
+      <div class="meta"><span class="badge" style="--g:${g.c};--gd:${g.d}">${g.label}</span><span class="no" aria-hidden="true">${String(i+1).padStart(2,"0")}</span></div>
+      <h3 class="ttl">${esc(a.title)}</h3>
+      <p>${esc(a.short)}</p>
+      ${a.modules ? `<ul class="modules" aria-label="Kokpit modülleri">${a.modules.map((m,k)=>`<li><span>${k+1}</span>${esc(m)}</li>`).join("")}</ul>` : ""}
+      <ul class="skills" aria-label="Kazanılan beceriler">${a.skills.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="actions">
+        <a class="btn3d" href="${esc(a.file)}" data-launch="${a.id}">Uygulamayı Başlat ${IC.arrow}</a>
+        <button class="btn-eye" type="button" data-preview="${a.id}" title="Odak modu · büyük önizleme" aria-label="${esc(a.title)}: odak modunda önizle">${IC.eye}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function soonHTML(){
+  return `<article class="card soon" id="soonCard" style="${themeVars(["#EA580C","#C2410C","#FFEDD5"])}">
+    ${ILL.soon()}
+    <span class="badge" style="--g:${GRADES["5"].c};--gd:${GRADES["5"].d};margin-top:10px">5. SINIF</span>
+    <h3>Yeni modüller filizleniyor</h3>
+    <p>5. sınıf etkinlikleri hazırlandıkça bu sahneye eklenecek.</p>
+  </article>`;
+}
+function renderGrid(){
+  grid.innerHTML = APPS.map(cardHTML).join("") + soonHTML();
+}
+
+/* --- Filtreleme ve arama --- */
+function haystack(a){ return norm([a.title,a.short,a.long,a.skills.join(" "),a.keys||"",GRADES[a.grade].label,a.file].join(" ")); }
+const HAY = Object.fromEntries(APPS.map(a=>[a.id,haystack(a)]));
+
+function apply(animate=true){
+  const tokens = norm(state.q.trim()).split(/\s+/).filter(Boolean);
+  let shown = 0, vi = 0;
+  grid.querySelectorAll(".card[data-id]").forEach(el => {
+    const a = byId[el.dataset.id];
+    const okF = state.filter==="all" || a.grade===state.filter;
+    const okQ = tokens.every(t => HAY[a.id].includes(t));
+    const vis = okF && okQ;
+    el.hidden = !vis;
+    el.querySelector(".ttl").innerHTML = highlight(a.title, tokens);
+    if(vis){
+      shown++;
+      if(animate){ el.classList.remove("enter"); void el.offsetWidth; el.style.setProperty("--i", vi++); el.classList.add("enter"); }
+    }
+  });
+  const soon = $("#soonCard");
+  const has5 = APPS.some(a=>a.grade==="5");
+  soon.hidden = has5 || tokens.length>0 || !(state.filter==="all" || state.filter==="5");
+  if(!soon.hidden && animate){ soon.classList.remove("enter"); void soon.offsetWidth; soon.style.setProperty("--i", vi); soon.classList.add("enter"); }
+
+  const emp = $("#empty");
+  emp.classList.toggle("show", shown===0 && soon.hidden);
+  $("#emptyMsg").textContent = state.q ? `“${state.q}” ile eşleşen bir uygulama bulunamadı.` : "Bu kategoride henüz uygulama yok.";
+
+  const f = FILTERS.find(x=>x.key===state.filter);
+  $("#secTitle").innerHTML = state.filter==="all" ? 'Sahnedeki <span>tüm uygulamalar</span>' : `<span>${esc(f.name)}</span> modülleri`;
+  $("#countPill").innerHTML = `${IC.notes}${state.q ? `“${esc(state.q)}” için ${shown} sonuç` : `${shown} uygulama gösteriliyor`}`;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.filter===state.filter)));
+  $("#searchBox").classList.toggle("has", !!state.q);
+}
+function setFilter(key, fromHash=false){
+  if(!FILTERS.some(f=>f.key===key)) key="all";
+  state.filter = key;
+  if(!fromHash){
+    const h = FILTERS.find(f=>f.key===key).hash;
+    try{ history.replaceState(null, "", h ? "#"+h : location.pathname + location.search); }catch(e){}
+  }
+  apply(true);
+}
+function filterFromHash(){
+  const h = decodeURIComponent(location.hash.replace("#",""));
+  const f = FILTERS.find(x=>x.hash && x.hash===h);
+  return f ? f.key : "all";
+}
+
+/* --- Odak modu --- */
+let modalId = null, lastFocus = null;
+function visibleIds(){ return [...grid.querySelectorAll(".card[data-id]:not([hidden])")].map(e=>e.dataset.id); }
+function openModal(id){
+  const a = byId[id]; if(!a) return;
+  modalId = id;
+  const sheet = $("#sheet");
+  sheet.setAttribute("style", themeVars(a.theme));
+  $("#mBanner").innerHTML = ILL[a.ill](a.id+"-m");
+  const g = GRADES[a.grade];
+  const b = $("#mBadge"); b.textContent = g.label; b.style.cssText = `--g:${g.c};--gd:${g.d}`;
+  $("#mTitle").textContent = a.title;
+  $("#mDesc").textContent = a.long;
+  $("#mSkills").innerHTML = a.skills.map(s=>`<li>${esc(s)}</li>`).join("");
+  $("#mPath").innerHTML = `${IC.folder}<span>${esc(a.file)}</span>`;
+  const go = $("#mGo"); go.href = a.file; go.dataset.launch = a.id; go.innerHTML = `Uygulamayı Başlat ${IC.arrow}`;
+  const ids = visibleIds().length ? visibleIds() : APPS.map(x=>x.id);
+  $("#mPrev").disabled = ids.length<2; $("#mNext").disabled = ids.length<2;
+  if($("#overlay").hidden){ lastFocus = document.activeElement; $("#overlay").hidden = false; document.body.style.overflow="hidden"; }
+  go.focus({preventScroll:true});
+  if(Sound.enabled) Sound.arp(NOTES[a.index % NOTES.length]);
+}
+function closeModal(){
+  if($("#overlay").hidden) return;
+  $("#overlay").hidden = true; document.body.style.overflow=""; modalId = null;
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+function stepModal(dir){
+  const ids = visibleIds().length ? visibleIds() : APPS.map(x=>x.id);
+  const i = ids.indexOf(modalId);
+  openModal(ids[(i + dir + ids.length) % ids.length]);
+}
+
+/* --- Ses kontrolleri --- */
+function syncSoundUI(){
+  const btn = $("#soundBtn");
+  btn.innerHTML = Sound.enabled ? IC.spkOn : IC.spkOff;
+  btn.classList.toggle("on", Sound.enabled);
+  btn.setAttribute("aria-label", "Akustik Stüdyo — dokunuş sesleri " + (Sound.enabled ? "açık" : "kapalı"));
+  $("#sndToggle").checked = Sound.enabled;
+  $("#vol").value = Sound.volume;
+}
+function playing(el, ms){ el.classList.add("playing"); clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove("playing"), ms); }
+
+/* ==========================================================
+   6) OLAYLAR
+   ========================================================== */
+function boot(){
+  renderTabs(); renderGrid(); syncSoundUI();
+  state.filter = filterFromHash();
+  apply(true);
+
+  /* Başlık ekolayzır dokusu */
+  let eq = "";
+  for(let i=0;i<110;i++){
+    const env = Math.pow(Math.sin(Math.PI*i/110),1.4);
+    const h = 18 + env*170*(.35+.65*Math.abs(Math.sin(i*1.7)*Math.cos(i*.33)));
+    eq += `<rect x="${i*9.1}" y="${(110-h/2).toFixed(1)}" width="4.4" height="${h.toFixed(1)}" rx="2.2" fill="#93C5FD" style="animation-delay:-${((i*.173)%2.6).toFixed(2)}s"/>`;
+  }
+  $("#eqbg").innerHTML = eq;
+
+  /* Dinamik uygulama sayacı */
+  const N = APPS.length, el = $("#appCount"), t0 = performance.now();
+  (function tick(now){ const p = Math.min(1,(now-t0)/1100), e = 1-Math.pow(1-p,3); el.textContent = Math.round(N*e); if(p<1) requestAnimationFrame(tick); })(t0);
+
+  $("#tabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if(!b) return;
+    setFilter(b.dataset.filter);
+    if(Sound.enabled){ const i = FILTERS.findIndex(f=>f.key===b.dataset.filter); Sound.pluck(NOTES[i*2] , 0, .16, 1.2); }
+  });
+
+  const q = $("#q");
+  q.addEventListener("input", () => { state.q = q.value; apply(false); });
+  $("#clearQ").addEventListener("click", () => { q.value=""; state.q=""; apply(true); q.focus(); });
+  $("#emptyReset").addEventListener("click", () => { q.value=""; state.q=""; setFilter("all"); });
+
+  /* Kart dokunuş sesleri */
+  let lastHover = {id:null,t:0};
+  grid.addEventListener("pointerover", e => {
+    const card = e.target.closest(".card[data-id]");
+    if(!card || card.contains(e.relatedTarget)) return;
+    if(!Sound.enabled || !Sound.ready()) return;
+    const now = performance.now();
+    if(lastHover.id===card.dataset.id && now-lastHover.t<600) return;
+    if(now-lastHover.t<90) return;
+    lastHover = {id:card.dataset.id, t:now};
+    Sound.pluck(NOTES[byId[card.dataset.id].index % NOTES.length], 0, .13, 1.4);
+  });
+
+  /* Başlat: kısa akor, sonra uygulamaya geçiş */
+  document.addEventListener("click", e => {
+    const go = e.target.closest("[data-launch]");
+    if(go && Sound.enabled && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button===0){
+      e.preventDefault();
+      const a = byId[go.dataset.launch];
+      Sound.arp(NOTES[a.index % NOTES.length]);
+      setTimeout(()=>{ location.href = go.getAttribute("href"); }, 260);
+      return;
+    }
+    const pv = e.target.closest("[data-preview]");
+    if(pv){ Sound.unlock(); openModal(pv.dataset.preview); }
+  });
+
+  /* Odak modu */
+  $("#mClose").addEventListener("click", closeModal);
+  $("#overlay").addEventListener("click", e => { if(e.target.id==="overlay") closeModal(); });
+  $("#mPrev").addEventListener("click", ()=>stepModal(-1));
+  $("#mNext").addEventListener("click", ()=>stepModal(1));
+
+  /* Akustik Stüdyo paneli */
+  const studio = $("#studio"), sb = $("#soundBtn");
+  const openStudio = v => { studio.hidden = !v; sb.setAttribute("aria-expanded", String(v)); };
+  sb.addEventListener("click", e => { e.stopPropagation(); Sound.unlock(); openStudio(studio.hidden); });
+  document.addEventListener("click", e => { if(!studio.hidden && !e.target.closest(".studio-wrap")) openStudio(false); });
+  $("#sndToggle").addEventListener("change", e => { Sound.setEnabled(e.target.checked); syncSoundUI(); if(e.target.checked) Sound.arp(440); });
+  $("#vol").addEventListener("input", e => Sound.setVolume(+e.target.value));
+  studio.addEventListener("click", e => {
+    const b = e.target.closest("[data-snd]"); if(!b) return;
+    const ms = b.dataset.snd==="la" ? Sound.la() : b.dataset.snd==="chord" ? Sound.chord() : Sound.ussak();
+    playing(b, ms);
+  });
+  $("#laBtn").addEventListener("click", e => {
+    const b = e.currentTarget, ms = Sound.la();
+    b.classList.add("ring"); clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("ring"), ms);
+  });
+  $("#logoTile").addEventListener("click", () => Sound.chord());
+
+  /* Tam ekran */
+  $("#fsBtn").addEventListener("click", () => {
+    const d = document;
+    if(!d.fullscreenElement){ (d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||function(){}).call(d.documentElement); }
+    else { (d.exitFullscreen||d.webkitExitFullscreen||function(){}).call(d); }
+  });
+
+  /* İlk dokunuşta ses motorunu hazırla (tarayıcı otomatik oynatma kuralı) */
+  const unlockOnce = () => { if(Sound.enabled) Sound.unlock(); window.removeEventListener("pointerdown", unlockOnce); window.removeEventListener("keydown", unlockOnce); };
+  window.addEventListener("pointerdown", unlockOnce); window.addEventListener("keydown", unlockOnce);
+
+  /* Klavye kısayolları */
+  document.addEventListener("keydown", e => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if(!$("#overlay").hidden){
+      if(e.key==="Escape"){ closeModal(); }
+      else if(e.key==="ArrowRight"){ stepModal(1); }
+      else if(e.key==="ArrowLeft"){ stepModal(-1); }
+      else if(e.key==="Tab"){ // odak sayfa içinde kalsın
+        const f=[...$("#sheet").querySelectorAll("button:not([disabled]),a[href]")]; const first=f[0], last=f[f.length-1];
+        if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    if(e.key==="/" && !typing){ e.preventDefault(); q.focus(); q.select(); }
+    else if(e.key==="Escape"){
+      if(!studio.hidden){ openStudio(false); sb.focus(); }
+      else if(state.q){ q.value=""; state.q=""; apply(true); }
+    }
+  });
+  window.addEventListener("hashchange", () => setFilter(filterFromHash(), true));
+}
+boot();
+</script>
+</body>
+</html>
