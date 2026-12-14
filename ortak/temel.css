@@ -354,4 +354,18 @@ svg text{font-family:var(--font);font-weight:900}
   to   { opacity: 1; }
 }
 .yatay-btn-ana svg { width: 18px; height: 18px; flex-shrink: 0; }
+/* Mobil yatay modda (kısa ekran yüksekliği) kart içi taşmaları önle */
+@media (max-height: 500px) and (orientation: landscape) {
+  .topbar { padding: 4px 12px; min-height: 42px; }
+  .steps { padding: 4px 12px; gap: 6px; }
+  .step { padding: 4px 10px; }
+  .banner { padding: 6px 12px; margin-bottom: 6px; }
+  .card { padding: 8px 12px; }
+  .card h3 { margin-bottom: 4px; font-size: 14.5px; }
+  .card p { margin-bottom: 6px; font-size: 12px; }
+  .card canvas, .card svg, .card [class*="balon"], .card [class*="balloon"] {
+    max-height: 95px !important;
+  }
+}
+
 
