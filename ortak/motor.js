@@ -738,26 +738,42 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{ if(e.code==='Space') e.preventDefault(); });
 
-/* ---------- Tam ekran / yatay görünüm uyarısı ----------
-   Ders sayfalarında tam ekran kapalıyken (ya da telefon dikey tutulurken) üstte açık renkli,
-   kapatılabilir bir bant gösterir. Tam ekran düğmesi telefon simgesidir: tam ekrana geçer ve
-   destekleyen cihazlarda ekranı yataya kilitler. Kapatılan bant o oturumda yeniden açılmaz. */
-const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="2.6"/><path d="M18.5 10.5v3"/><path d="M8 3.2a8 8 0 0 1 8 0M16 20.8a8 8 0 0 1-8 0"/></svg>';
+/* ---------- Tam ekran / yatay görünüm uyarısı ---------- */
+const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/><path d="M3.2 8a8 8 0 0 0 0 8M20.8 16a8 8 0 0 0 0-8"/></svg>';
 (function fullscreenHint(){
   const fsBtn=$('#fsBtn'); if(!fsBtn) return;
   fsBtn.innerHTML=ICON_PHONE; fsBtn.title='Tam ekran ve yatay görünüm (F)'; fsBtn.setAttribute('aria-label','Tam ekran ve yatay görünüm');
   let dismissed=false; try{ dismissed=sessionStorage.getItem('fsHintClosed')==='1'; }catch(e){}
-  const bar=el('div','fs-hint',`<span class="ic">${ICON_PHONE}</span>
-    <span class="tx">Yukarıdaki telefon sembolüne tıklayarak tam ekran-yatay görünüme geçiniz.</span>
-    <button class="go" type="button">Tam Ekran</button><button class="x" type="button" aria-label="Uyarıyı kapat">✕</button>`);
-  bar.setAttribute('role','status'); document.body.appendChild(bar);
+
+  const overlay=document.createElement('div');
+  overlay.id='yatay-uyari';
+  overlay.setAttribute('role','dialog');
+  overlay.innerHTML=`
+    <div class="yatay-kart">
+      <div class="telefon-ikon-kutu">${ICON_PHONE}</div>
+      <h3 class="yatay-baslik">Tam Ekran Moduna Geçmeniz Gerekiyor</h3>
+      <p class="yatay-aciklama">Etkinliği en iyi şekilde kullanmak için aşağıdaki düğmeye veya sağ üstteki <strong>telefon işaretine</strong> tıklayın.</p>
+      <div class="yatay-aksiyonlar">
+        <button type="button" class="yatay-btn-ana" id="yatayTamEkranBtn">${ICON_PHONE} Tam Ekrana Geç</button>
+        <button type="button" class="yatay-btn-kapat" id="yatayKapatBtn">Şimdilik devam et</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+
   const portrait=()=>window.matchMedia && matchMedia('(orientation:portrait)').matches;
-  const sync=()=>{ const need=!isFullscreen() || portrait(); const show=need && !dismissed;
-    bar.classList.toggle('show',show); fsBtn.classList.toggle('fs-call',show); };
-  bar.querySelector('.go').onclick=()=>toggleFullscreen();
-  bar.querySelector('.x').onclick=()=>{ dismissed=true; try{ sessionStorage.setItem('fsHintClosed','1'); }catch(e){} sync(); };
+  const sync=()=>{
+    const isMobileOrTablet = window.innerWidth <= 1024 || portrait();
+    const need = isMobileOrTablet && (!isFullscreen() || portrait());
+    const show = need && !dismissed;
+    overlay.classList.toggle('show', show);
+    fsBtn.classList.toggle('fs-call', show);
+  };
+
+  $('#yatayTamEkranBtn').onclick=()=>toggleFullscreen();
+  $('#yatayKapatBtn').onclick=()=>{ dismissed=true; try{ sessionStorage.setItem('fsHintClosed','1'); }catch(e){} sync(); };
   ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,sync));
   window.addEventListener('resize',sync);
-  setTimeout(sync, 600);
+  setTimeout(sync, 400);
 })();
+
 
