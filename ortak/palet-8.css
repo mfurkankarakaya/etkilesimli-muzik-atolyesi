@@ -1,0 +1,32 @@
+/* =====================================================================
+   MÜZİK ATÖLYESİ — 8. SINIF PALETİ · "Sıcak Kehribar & Safran Altın"
+   Sıcak, aydınlık, kitap sayfası hissi. Koyu/karanlık rozet kullanılmaz.
+   Kullanım: <link rel="stylesheet" href="../ortak/temel.css"> + bu dosya
+   Değişken adları temel.css (Master Template v4) ile birebir aynıdır.
+   ===================================================================== */
+:root{
+  --bg:#FFFDF7;
+  --ink:#3A1F0B; --ink-2:#7A5232; --ink-3:#B8977A;
+  --card:#FFFFFF; --cream:#FFFAF0; --edge:#F6E3C0; --edge-d:#E8CB98;
+  --plum:#D97706;  --plum-d:#B45309;  --plum-s:#FFFBEB;  --plum-e:#FDE68A;
+  --rose:#C2410C;  --rose-d:#9A3412;  --rose-s:#FFF7ED;  --rose-e:#FED7AA;
+  --green:#15803D; --green-d:#166534; --green-s:#DCFCE7; --green-e:#86EFAC;
+  --gold:#CA8A04;  --gold-d:#854D0E;  --gold-s:#FEF9C3;  --gold-e:#FDE047;
+  --err:#DC2626;   --err-d:#991B1B;   --err-s:#FEE2E2;
+
+  /* Türetilmiş tonlar (temel.css bunları kullanır) */
+  --bg-a:#FEF3C7; --bg-b:#FFEDD5; --bg-c:#FDE68A;
+  --pat-a:#D97706; --pat-a-o:.07; --pat-b:#B45309; --pat-b-o:.08;
+  --eq-a:#FDE68A; --eq-b:#FDBA74;
+  --sub-accent:var(--plum);
+  --fab-bg:linear-gradient(120deg,var(--plum) 0%,#E8890C 50%,var(--rose) 100%);
+  --fab-sh:var(--plum-d); --fab-glow:rgba(217,119,6,.6);
+  --fab-open-bg:linear-gradient(120deg,var(--rose),var(--gold)); --fab-open-sh:var(--rose-d);
+  --card-glow:rgba(180,83,9,.30);
+  --plum-sh:#FCD34D; --rose-sh:#FDBA74; --green-sh:#6EE7B7; --gold-sh:#FDE047;
+  --sw-off:#E7D5BA; --sw-on-sh:#6EE7B7;
+  --sheet-bg:linear-gradient(#E8890C,#B45309); --sheet-line:var(--rose);
+  --wk-edge:#F3D9A8; --wk-face:#FFF8EA; --wk-in:#F6E3C0; --wk-nm:#3A1F0B; --wk-oc:#7A5232; --wk-down:#FDBA74; --wk-lit:#FCD34D;
+  --bk-a:#5B3A1E; --bk-b:#2B1807; --bk-out:#4A2A0F; --bk-in:#1B0F04; --bk-down:#F59E0B; --bk-lit:#B45309;
+  --spark-a:#FDE68A; --spark-b:#FDBA74;
+}

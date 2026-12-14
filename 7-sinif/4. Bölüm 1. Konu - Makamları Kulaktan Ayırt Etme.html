@@ -4,210 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makam Dedektifleri</title>
+<link rel="stylesheet" href="../ortak/temel.css">
+<link rel="stylesheet" href="../ortak/palet-7.css">
 <style>
-/* =====================================================================
-   MÜZİK ATÖLYESİ — 7. SINIF ANA TASARIM ŞABLONU (Master Template v4)
-   "Pudra Gül & Mürdüm Stüdyo"
-   ===================================================================== */
-:root{
-  --bg:#FDF4F5;
-  --ink:#3B0A3F; --ink-2:#6E4A70; --ink-3:#A88AA9;
-  --card:#FFFFFF; --cream:#FFF8F9; --edge:#F2D8E0; --edge-d:#E2B9C7;
-  --plum:#701A75;  --plum-d:#4A0E4E;  --plum-s:#F7EAF7;  --plum-e:#DDB5E0;
-  --rose:#DB2777;  --rose-d:#9D174D;  --rose-s:#FCE7F3;  --rose-e:#F5A9CF;
-  --green:#059669; --green-d:#046C4C; --green-s:#D7F6E8; --green-e:#8EDDBF;
-  --gold:#D97706;  --gold-d:#9A5304;  --gold-s:#FEF1D6;  --gold-e:#F3C979;
-  --err:#BE123C;   --err-d:#881337;   --err-s:#FFE4E8;
-  --r:18px; --r-sm:13px;
-  --font:"Nunito","Baloo 2","Fredoka","Noto Sans","Ubuntu","Cantarell","DejaVu Sans",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{font-size:clamp(9px,min(.94vw,1.66vh),21px)}
-html,body{height:100%;overflow:hidden}
-body{font-family:var(--font);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23701A75' stroke-opacity='.07' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 60h120M20 72h120M20 84h120M20 96h120M20 108h120'/%3E%3Cpath d='M60 128h26M60 140h26'/%3E%3Cpath d='M220 210v-44'/%3E%3C/g%3E%3Cg fill='%23DB2777' fill-opacity='.08'%3E%3Cellipse cx='73' cy='140' rx='10' ry='7' transform='rotate(-18 73 140)'/%3E%3Cellipse cx='211' cy='212' rx='11' ry='8' transform='rotate(-18 211 212)'/%3E%3Ccircle cx='228' cy='205' r='3'/%3E%3Ccircle cx='150' cy='250' r='4'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(circle at 4% 10%,#FBE3EC 0,transparent 30%),
-    radial-gradient(circle at 97% 6%,#F3E3F4 0,transparent 30%),
-    radial-gradient(circle at 85% 98%,#FEF0DC 0,transparent 28%),
-    var(--bg);}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
-svg{display:block}
-
-.app{height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
-
-/* ---------- Üst bar ---------- */
-.topbar{display:flex;align-items:center;gap:1.1rem;padding:.75rem 1.4rem .3rem;min-width:0}
-.badge{display:flex;align-items:center;gap:.65rem;background:var(--plum);color:#fff;border-radius:16px;padding:.55rem .85rem .55rem .7rem;box-shadow:0 5px 0 var(--plum-d);flex:none}
-.badge .logo{width:2.3rem;height:2.3rem;border-radius:11px;background:rgba(255,255,255,.16);display:grid;place-items:center}
-.badge .logo svg{width:70%;height:70%}
-.badge .bt{font-weight:900;letter-spacing:.14em;font-size:.86rem;line-height:1.1;white-space:nowrap}
-.eq{display:flex;align-items:flex-end;gap:.17rem;height:2.1rem;width:2.5rem;padding:.15rem;border-radius:8px;background:rgba(255,255,255,.12)}
-.eq i{flex:1;height:16%;border-radius:3px;background:linear-gradient(#FDE68A,#F9A8D4);transition:height .07s linear}
-.titles{flex:1;min-width:0}
-.titles h1{font-size:1.85rem;font-weight:900;line-height:1.08;color:var(--plum);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.titles .subtitle{font-size:1.02rem;color:var(--ink-2);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.titles .subtitle b{color:var(--rose)}
-.tools{display:flex;gap:.6rem;align-items:center;flex:none}
-.chip-btn{height:3.3rem;min-width:3.3rem;padding:0 .95rem;border-radius:15px;background:#fff;border:2px solid var(--edge);box-shadow:0 5px 0 var(--edge-d);
-  display:flex;align-items:center;justify-content:center;gap:.45rem;font-weight:900;font-size:.98rem;transition:transform .08s,box-shadow .08s}
-.chip-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge-d)}
-.chip-btn svg{width:1.4rem;height:1.4rem}
-.stop-all{background:var(--err);color:#fff;border-color:var(--err);box-shadow:0 5px 0 var(--err-d);display:none;animation:pulse 1.2s ease-in-out infinite}
-.stop-all.show{display:flex}
-.stop-all:active{box-shadow:0 1px 0 var(--err-d)}
-@keyframes pulse{50%{filter:brightness(1.12)}}
-.piano-fab{height:3.6rem;padding:0 1.1rem 0 .6rem;border-radius:17px;color:#fff;display:flex;align-items:center;gap:.55rem;
-  background:linear-gradient(120deg,var(--plum) 0%,#A0287F 50%,var(--rose) 100%);box-shadow:0 5px 0 var(--plum-d),0 12px 22px -12px rgba(112,26,117,.7);
-  font-weight:900;font-size:1.05rem;transition:transform .08s,box-shadow .08s}
-.piano-fab:active{transform:translateY(5px);box-shadow:0 1px 0 var(--plum-d)}
-.piano-fab .pk{width:2.7rem;height:2.2rem;border-radius:9px;background:#fff;display:flex;gap:2px;padding:3px;position:relative}
-.piano-fab .pk i{flex:1;border-radius:0 0 4px 4px;display:block;background:var(--rose-s)}
-.piano-fab .pk b{position:absolute;top:3px;width:12%;height:55%;background:var(--ink);border-radius:0 0 3px 3px}
-.piano-fab.open{background:linear-gradient(120deg,var(--rose),var(--gold));box-shadow:0 5px 0 var(--rose-d)}
-
-/* ---------- Ders akışı ---------- */
-.steps{display:flex;gap:.75rem;padding:.6rem 1.4rem .85rem;min-width:0}
-.step{--c:var(--plum);--cd:var(--plum-d);--cs:var(--plum-s);
-  flex:1;min-width:0;display:flex;align-items:center;gap:.65rem;padding:.4rem .8rem .4rem .45rem;border-radius:16px;
-  background:#fff;border:2px solid var(--edge);box-shadow:0 5px 0 var(--edge-d);min-height:3.9rem;text-align:left;transition:transform .1s,box-shadow .1s,background .2s}
-.step:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge-d)}
-.step .n{width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;background:var(--cs);color:var(--c);flex:none}
-.step .n svg{width:1.5rem;height:1.5rem}
-.step .tx{min-width:0}
-.step .l{font-weight:900;font-size:1.1rem;line-height:1.1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.step .m{font-size:.84rem;font-weight:800;color:var(--ink-2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.step.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 5px 0 var(--cd);transform:translateY(-2px);text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.step.on .n{background:#fff} .step.on .m{color:#fff;opacity:.92}
-.s-rose{--c:var(--rose);--cd:var(--rose-d);--cs:var(--rose-s)} .s-green{--c:var(--green);--cd:var(--green-d);--cs:var(--green-s)}
-.s-gold{--c:var(--gold);--cd:var(--gold-d);--cs:var(--gold-s)}
-
-/* ---------- Sahne ---------- */
-.stage{position:relative;overflow:hidden;min-height:0}
-.scene{position:absolute;inset:0;padding:.1rem 1.4rem .8rem;display:none;animation:rise .3s ease;overflow:hidden}
-.scene.on{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.grid{display:grid;gap:1.1rem;height:100%;min-height:0}
-.grid>*{min-height:0;min-width:0}
-
-/* Bento kart */
-.card{--cb:var(--edge);--cs:var(--edge-d);
-  background:var(--card);border-radius:var(--r);border:2px solid var(--cb);box-shadow:0 6px 0 var(--cs),0 18px 30px -22px rgba(112,26,117,.45);
-  padding:.95rem 1.15rem;position:relative;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:.6rem}
-.c-plum{--cb:var(--plum-e);--cs:#C892CC} .c-rose{--cb:var(--rose-e);--cs:#EE86B8} .c-green{--cb:var(--green-e);--cs:#5FCBA3} .c-gold{--cb:var(--gold-e);--cs:#E4AD4C}
-.inset{background:var(--cream);border:2px dashed var(--edge);border-radius:var(--r-sm)}
-.kicker{white-space:nowrap;display:inline-flex;align-self:flex-start;align-items:center;gap:.4rem;font-size:.8rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#fff;
-  background:var(--k,var(--plum));padding:.24rem .7rem;border-radius:999px;margin-bottom:.35rem;box-shadow:0 3px 0 var(--kd,var(--plum-d))}
-.k-rose{--k:var(--rose);--kd:var(--rose-d)} .k-green{--k:var(--green);--kd:var(--green-d)} .k-gold{--k:var(--gold);--kd:var(--gold-d)}
-h2{font-size:1.42rem;font-weight:900;line-height:1.15;color:var(--plum)}
-h3{font-size:1.18rem;font-weight:900}
-.sub{font-size:1rem;line-height:1.35;color:var(--ink-2);font-weight:700}
-p{font-size:1.05rem;line-height:1.4;color:var(--ink-2);font-weight:700}
-.rowhead{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex:none}
-.rowhead>div:first-child{min-width:0}
-.rowfoot{display:flex;align-items:center;gap:.8rem;flex:none}
-.svgbox{flex:1;min-height:0;position:relative}
-.svgbox>svg{position:absolute;inset:0;width:100%;height:100%}
-.say{flex:1;min-width:0;font-weight:900;font-size:1.2rem;color:var(--ink);line-height:1.2}
-.say small{display:block;font-size:.92rem;color:var(--ink-2);font-weight:800}
-.say b{color:var(--rose)}
-svg text{font-family:var(--font);font-weight:900}
-
-/* Butonlar */
-.btn{--b:var(--plum);--bd:var(--plum-d);--bt:#fff;
-  min-height:3.7rem;padding:0 1.35rem;border-radius:16px;font-weight:900;font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;white-space:nowrap;
-  background:var(--b);color:var(--bt);box-shadow:0 5px 0 var(--bd);transition:transform .07s,box-shadow .07s,background .2s;position:relative;flex:none}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--bd)}
-.btn svg{width:1.35rem;height:1.35rem}
-.btn.ghost{--b:#fff;--bd:var(--edge-d);--bt:var(--ink);border:2px solid var(--edge)}
-.btn.rose{--b:var(--rose);--bd:var(--rose-d)} .btn.green{--b:var(--green);--bd:var(--green-d)} .btn.gold{--b:var(--gold);--bd:var(--gold-d)}
-.btn.is-playing{--b:var(--err);--bd:var(--err-d);--bt:#fff;border-color:var(--err)}
-.btn.xl{min-height:4.6rem;padding:0 1.8rem;font-size:1.35rem;border-radius:18px}
-.btn.xl svg{width:1.9rem;height:1.9rem}
-.btn[disabled]{opacity:.45;pointer-events:none}
-.seg{display:flex;background:var(--cream);border:2px solid var(--edge);border-radius:15px;padding:.25rem;gap:.25rem;flex:none}
-.seg button{flex:1;min-height:3rem;border-radius:11px;font-weight:900;font-size:.95rem;padding:0 .75rem;color:var(--ink-2);transition:all .12s;white-space:nowrap}
-.seg button.on{background:var(--plum);color:#fff;box-shadow:0 3px 0 var(--plum-d)}
-.seg button:active{transform:translateY(2px)}
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:3.2rem;padding:.3rem .7rem;border-radius:var(--r-sm);
-  background:var(--cream);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge-d);font-weight:900;font-size:.9rem;width:100%;text-align:left;line-height:1.1}
-.toggle:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge-d)}
-.toggle .sw{width:2.9rem;height:1.7rem;border-radius:999px;background:#E3CFD6;position:relative;transition:background .2s;flex:none}
-.toggle .sw::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .2s}
-.toggle.on{background:var(--green-s);border-color:var(--green-e);box-shadow:0 3px 0 #6FD0AB}
-.toggle.on .sw{background:var(--green)} .toggle.on .sw::after{transform:translateX(1.2rem)}
-.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .8rem;border-radius:999px;font-size:.98rem;font-weight:900;background:var(--plum-s);color:var(--plum);border:2px solid var(--plum-e);white-space:nowrap}
-.pill.rose{background:var(--rose-s);color:var(--rose-d);border-color:var(--rose-e)}
-.pill.green{background:var(--green-s);color:var(--green-d);border-color:var(--green-e)}
-.pill.gold{background:var(--gold-s);color:var(--gold-d);border-color:var(--gold-e)}
-.pill svg{width:1.1rem;height:1.1rem}
-
-/* Takımlar */
-.teams{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;padding:0 .5rem}
-.team{--t:var(--plum);--td:var(--plum-d);
-  border-radius:var(--r);padding:.5rem .8rem .5rem .55rem;background:var(--t);color:#fff;box-shadow:0 5px 0 var(--td);
-  display:flex;align-items:center;gap:.7rem;transition:transform .2s;position:relative;text-align:left;cursor:pointer}
-.team .mascot{width:3rem;height:3rem;border-radius:13px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-.team .mascot svg{width:2rem;height:2rem}
-.team .nm{font-weight:900;font-size:1.15rem;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.12)}
-.team .nm small{display:block;font-size:.78rem;opacity:.85;letter-spacing:.08em}
-.team .tag{font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--td);padding:.1rem .45rem;border-radius:999px;display:inline-block;margin-bottom:.15rem;visibility:hidden}
-.team .sc{margin-left:auto;font-size:2.1rem;font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 3px 0 rgba(0,0,0,.15)}
-.team .adj{display:flex;flex-direction:column;gap:.2rem}
-.team .adj button{width:2rem;height:1.55rem;border-radius:8px;background:rgba(255,255,255,.25);font-weight:900;color:#fff}
-.team.turn{transform:translateY(-4px) scale(1.02);box-shadow:0 5px 0 var(--td),0 0 0 4px #fff,0 0 0 8px var(--t)}
-.team.turn .tag{visibility:visible;animation:bob 1s ease-in-out infinite}
-.team.turn .mascot{animation:bob 1s ease-in-out infinite}
-.team.pop .sc{animation:pop .5s ease}
-@keyframes bob{50%{transform:translateY(-3px)}}
-@keyframes pop{40%{transform:scale(1.6)}}
-
-/* Geri bildirim */
-.toast{position:fixed;left:50%;top:18%;transform:translate(-50%,-12px) scale(.85);opacity:0;pointer-events:none;z-index:60;
-  padding:.9rem 2rem;border-radius:999px;font-size:1.55rem;font-weight:900;color:#fff;transition:all .25s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
-.toast.ok{background:var(--green);box-shadow:0 6px 0 var(--green-d)} .toast.no{background:var(--err);box-shadow:0 6px 0 var(--err-d)}
-.toast.info{background:var(--plum);box-shadow:0 6px 0 var(--plum-d)}
-.spark{position:fixed;z-index:70;pointer-events:none;width:26px;height:26px;margin:-13px 0 0 -13px;animation:spark .9s ease-out forwards}
-.spark svg{width:100%;height:100%}
-@keyframes spark{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(160deg);opacity:0}}
-.shake{animation:shake .45s}
-@keyframes shake{20%{transform:translateX(-8px) rotate(-1deg)}40%{transform:translateX(7px) rotate(1deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
-
-.footer{text-align:center;font-size:.8rem;font-weight:800;color:var(--ink-2);opacity:.75;padding:.1rem 1rem .45rem;letter-spacing:.02em}
-
-/* Sabit piyano */
-.piano-sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(#86278B,#3B0A3F);padding:.8rem 1.2rem 1.1rem;border-radius:26px 26px 0 0;
-  box-shadow:0 -6px 0 var(--rose),0 -24px 50px -20px rgba(0,0,0,.5);transform:translateY(110%);transition:transform .34s cubic-bezier(.2,.9,.2,1)}
-.piano-sheet.open{transform:none}
-.piano-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;color:#fff}
-.piano-head .lbl{font-weight:900;letter-spacing:.12em;font-size:.92rem;text-transform:uppercase;margin-right:auto;display:flex;align-items:center;gap:.5rem}
-.piano-head .lbl i{width:.7rem;height:.7rem;border-radius:50%;display:block}
-.piano-head button{height:3rem;min-width:3rem;padding:0 1.05rem;border-radius:13px;background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:1rem;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.piano-head button:active{transform:translateY(3px);box-shadow:none}
-.piano-head button.on{background:#fff;color:var(--ink)}
-.piano-head .close{background:var(--err);box-shadow:0 4px 0 var(--err-d)}
-.piano-head .oct{font-weight:900;min-width:5.5rem;text-align:center;font-size:.92rem}
-.keys{position:relative;height:min(30vh,17rem);display:flex;touch-action:none}
-.wkey{flex:1;position:relative;margin:0 3px;border:2.5px solid #E9C6D6;border-top:0;border-radius:0 0 15px 15px;background:linear-gradient(#fff 82%,#FDF0F4);box-shadow:inset 0 -7px 0 #F2D8E0;
-  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.25rem;padding-bottom:.9rem;transition:background .05s}
-.wkey .nm{font-weight:900;font-size:1.35rem;color:#2A0730}
-.wkey .oc{font-size:.8rem;font-weight:900;color:#7A577C;margin-top:-.25rem}
-.wkey.down{background:linear-gradient(#fff 10%,#F9A8D4);transform:translateY(3px)}
-.wkey.lit{background:linear-gradient(#FFF6DA 30%,#F2B24A)}
-.bkey{position:absolute;top:0;height:58%;border-radius:0 0 10px 10px;background:linear-gradient(#6A3A6D,#2A0730);z-index:2;outline:3px solid #3B0A3F;
-  box-shadow:inset 0 -6px 0 #1A0320,0 4px 8px rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;padding-bottom:.6rem}
-.bkey .nm{font-size:.88rem;font-weight:900;color:#fff}
-.bkey.down{background:linear-gradient(#F9A8D4,var(--rose-d));transform:translateY(2px)}
-.bkey.lit{background:linear-gradient(#FDE68A,#B56A04)}
-.keys.hide-names .nm,.keys.hide-names .oc{visibility:hidden}
-
 /* =====================================================================
    KONUYA ÖZEL — Makam Dedektifleri (Hüzzam · Segâh · Uşşak)
    ===================================================================== */
-.mk-segah{--mc:#E08A0B;--mcd:#9A5304;--ms:var(--gold-s);--me:var(--gold-e)}
-.mk-huzzam{--mc:#8A2B90;--mcd:#4A0E4E;--ms:var(--plum-s);--me:var(--plum-e)}
-.mk-ussak{--mc:#0B9E6E;--mcd:#046C4C;--ms:var(--green-s);--me:var(--green-e)}
+.mk-segah{--mc:#E08A0B;--mcd:var(--gold-d);--ms:var(--gold-s);--me:var(--gold-e)}
+.mk-huzzam{--mc:#8A2B90;--mcd:var(--plum-d);--ms:var(--plum-s);--me:var(--plum-e)}
+.mk-ussak{--mc:#0B9E6E;--mcd:var(--green-d);--ms:var(--green-s);--me:var(--green-e)}
 .btn.plum{--b:var(--plum);--bd:var(--plum-d)}
 .btn.mkb{--b:var(--mc);--bd:var(--mcd)}
 .btn.sm{min-height:3rem;padding:0 1rem;font-size:.95rem;border-radius:13px}
@@ -219,7 +24,7 @@ svg text{font-family:var(--font);font-weight:900}
 .vizbox{flex:1;min-height:3rem;border-radius:var(--r-sm);background:var(--cream);border:2px dashed var(--edge);overflow:hidden;position:relative}
 .viz{position:absolute;inset:0;display:flex;align-items:flex-end;gap:.3rem;padding:.55rem .9rem .5rem}
 .viz i{flex:1;height:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(to top,var(--plum),var(--rose) 60%,#FDE68A);transform-origin:50% 100%;transform:scaleY(.06);transition:transform .07s linear;opacity:.88}
-.vizlbl{position:absolute;left:.9rem;top:.45rem;z-index:1;font-size:.8rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.vizlbl{position:absolute;left:.9rem;top:.45rem;z-index:1;font-size:.8rem;font-weight:900;letter-spacing:.1em;color:var(--ink-3)}
 .trail{display:flex;gap:.3rem;flex:none;min-width:0}
 .tn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:.3rem 0;border-radius:11px;background:#fff;border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge-d);transition:all .12s}
 .tn b{font-size:.74rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -285,7 +90,7 @@ svg text{font-family:var(--font);font-weight:900}
 .mk .kicker{--k:var(--mc);--kd:var(--mcd)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;flex:none}
 .facts div{padding:.28rem .6rem;border-radius:11px;background:var(--ms);border:2px solid var(--me);min-width:0}
-.facts small{display:block;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);opacity:.8}
+.facts small{display:block;font-size:.7rem;font-weight:900;letter-spacing:.1em;color:var(--ink-2);opacity:.8}
 .facts b{display:block;font-size:.98rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stair{flex:1;min-height:0;display:flex;align-items:flex-end;gap:.3rem;padding:1.9rem .5rem .45rem}
 .pd{flex:1;min-width:0;height:var(--h);position:relative;border-radius:11px 11px 6px 6px;background:linear-gradient(var(--mc),var(--mcd));color:#fff;display:flex;flex-direction:column;align-items:center;padding:.35rem 0 .45rem;box-shadow:0 4px 0 rgba(0,0,0,.16);transition:transform .1s,filter .15s}
@@ -307,7 +112,7 @@ svg text{font-family:var(--font);font-weight:900}
 /* Uygulayalım */
 .compose{grid-template-columns:1fr 19.5rem}
 .target{display:flex;flex-direction:column;align-items:flex-end;padding:.35rem 1.1rem .45rem;border-radius:var(--r-sm);background:linear-gradient(110deg,var(--rose),#E8559A);color:#fff;box-shadow:0 4px 0 var(--rose-d);flex:none;min-width:14rem}
-.target small{font-size:.76rem;letter-spacing:.14em;font-weight:900;opacity:.92;text-transform:uppercase}
+.target small{font-size:.76rem;letter-spacing:.14em;font-weight:900;opacity:.92;}
 .target b{font-size:2rem;line-height:1.05;white-space:nowrap}
 .target span{font-size:.92rem;font-weight:800;min-height:1.2rem;color:#FFF3C4;white-space:nowrap}
 .statusrow{display:flex;align-items:center;gap:.6rem;flex:none;min-width:0}
@@ -329,7 +134,7 @@ svg text{font-family:var(--font);font-weight:900}
 .controls{display:flex;flex-direction:column;gap:.5rem;padding:.85rem .95rem}
 .controls .btn{width:100%}
 .controls .btn.xl{padding:0 .8rem;font-size:1.25rem}
-.ctl-lbl{font-size:.8rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:.15rem}
+.ctl-lbl{font-size:.8rem;font-weight:900;letter-spacing:.1em;color:var(--ink-2);margin-top:.15rem}
 .stars{display:flex;gap:.2rem}
 .stars svg{width:1.9rem;height:1.9rem}
 .medal-row{flex:none;display:flex;align-items:center;gap:.8rem;padding:.5rem .8rem;border-radius:var(--r-sm);background:var(--gold-s);border:2px solid var(--gold-e)}
@@ -383,11 +188,11 @@ svg text{font-family:var(--font);font-weight:900}
 
   <!-- ===== ÜST BAR ===== -->
   <header class="topbar">
-    <div class="badge">
+    <a class="badge" href="../index.html" title="Ana sayfaya dön">
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5a2.6 2.6 0 1 1-2.6-2.6A2.6 2.6 0 0 1 9 18.5Zm0 0V5.2l10-2v12.3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.4" cy="15.5" r="2.6" stroke="#fff" stroke-width="2.4"/></svg></span>
-      <span class="bt">MÜZİK<br>ATÖLYESİ</span>
+      <span class="bt">Müzik<br>Atölyesi</span>
       <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-    </div>
+    </a>
     <div class="titles">
       <h1>Makam Dedektifleri</h1>
       <div class="subtitle">Hüzzam, Segâh ve Uşşak Makamlarını Ayırt Et <b>•</b> Tonal ve Makamsal Yapı</div>
@@ -417,7 +222,7 @@ svg text{font-family:var(--font);font-weight:900}
       <div class="grid warm">
         <div class="card c-rose">
           <div class="rowhead">
-            <div><div class="kicker k-rose">Tonal mı, Makamsal mı?</div><h2>Aynı ezgi çekirdeği, iki ayrı ses dünyası</h2></div>
+            <div><div class="kicker k-rose">Tonal mı, Makamsal mı?</div><h2>Aynı Ezgi Çekirdeği, İki Ayrı Ses Dünyası</h2></div>
           </div>
           <div class="seg" id="coreSeg"></div>
           <div class="vs">
@@ -428,7 +233,7 @@ svg text{font-family:var(--font);font-weight:900}
               <button class="btn plum" id="tonBtn"></button>
             </div>
             <div class="side rose" id="sideM">
-              <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20 19 5" stroke-width="3.6"/><path d="M4 20 19 5" stroke="#DB2777" stroke-width="1.2"/><circle cx="8.5" cy="15.5" r=".9" fill="#fff"/><circle cx="11" cy="13" r=".9" fill="#fff"/><circle cx="13.5" cy="10.5" r=".9" fill="#fff"/><path d="M17.5 3.5l3 3"/></svg></span>
+              <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20 19 5" stroke-width="3.6"/><path d="M4 20 19 5" stroke-width="1.2" style="stroke:var(--rose)"/><circle cx="8.5" cy="15.5" r=".9" fill="#fff"/><circle cx="11" cy="13" r=".9" fill="#fff"/><circle cx="13.5" cy="10.5" r=".9" fill="#fff"/><path d="M17.5 3.5l3 3"/></svg></span>
                 <div><b>Makamsal · Türk müziği</b><small>Koma sesleri içeren perde sistemi</small></div></div>
               <ul><li>Bir tam ses yaklaşık 9 komaya bölünür.</li><li>Ney ve ud, perdeler arasındaki ince sesleri çalar.</li></ul>
               <button class="btn rose" id="makBtn"></button>
@@ -444,7 +249,7 @@ svg text{font-family:var(--font);font-weight:900}
 
         <div class="card c-plum">
           <div class="rowhead">
-            <div><div class="kicker">Koma Mikroskobu</div><h2>La ile Do arasında saklı sesler</h2></div>
+            <div><div class="kicker">Koma Mikroskobu</div><h2>La ile Do Arasında Saklı Sesler</h2></div>
             <button class="btn sm plum" id="rulerPlay"></button>
           </div>
           <div class="sub">Üstte piyanonun tampere sesleri, altta makam müziğinin koma sesleri. Dokunun ve karşılaştırın!</div>
@@ -455,7 +260,7 @@ svg text{font-family:var(--font);font-weight:900}
             <span class="pill green" id="duelScore">Doğru 0 / 0</span>
             <div class="say" id="duelSay" style="font-size:1rem"></div>
             <button class="btn" id="duelPlay"></button>
-            <button class="btn ghost" id="duelNext">Yeni soru →</button>
+            <button class="btn ghost" id="duelNext">Yeni Soru →</button>
           </div>
         </div>
       </div>
@@ -465,7 +270,7 @@ svg text{font-family:var(--font);font-weight:900}
     <section class="scene" data-scene="1">
       <div class="grid disc">
         <div class="dhead">
-          <div class="sp"><div class="kicker">Makam Kartları</div><h2>Segâh, Hüzzam ve Uşşak'ın seyir karakteri</h2></div>
+          <div class="sp"><div class="kicker">Makam Kartları</div><h2>Segâh, Hüzzam ve Uşşak'ın Seyir Karakteri</h2></div>
           <div class="ctl-lbl">Tını</div>
           <div class="seg" id="timbreSeg"><button data-t="mix" class="on">Ney + Ud</button><button data-t="ney">Ney</button><button data-t="ud">Ud</button></div>
           <button class="toggle on" id="droneTg">Dem (karar sesi)<span class="sw"></span></button>
@@ -493,7 +298,7 @@ svg text{font-family:var(--font);font-weight:900}
           <div class="pick2" id="pOpts"></div>
           <div class="rowfoot">
             <div class="say" id="pSay"></div>
-            <button class="btn ghost" id="pNext" disabled>Sonraki kesit →</button>
+            <button class="btn ghost" id="pNext" disabled>Sonraki Kesit →</button>
           </div>
         </div>
         <div class="card controls">
@@ -504,7 +309,7 @@ svg text{font-family:var(--font);font-weight:900}
           <div class="ctl-lbl">Yardım</div>
           <button class="toggle on" id="pAuto">Kesiti kendiliğinden çal<span class="sw"></span></button>
           <button class="btn gold" id="pCesni"></button>
-          <button class="btn ghost" id="pNew">Yeni tur</button>
+          <button class="btn ghost" id="pNew">Yeni Tur</button>
           <div class="medal-row"><span class="stars" id="pStars"></span><b id="pMedal">8 kesiti çöz, yıldızları topla!</b></div>
         </div>
       </div>
@@ -516,7 +321,7 @@ svg text{font-family:var(--font);font-weight:900}
         <div style="display:grid;gap:.8rem">
           <div class="game-top">
             <div><div class="kicker k-gold">Takım Yarışması</div><h2>Üçlü Karışık Makam Avı</h2></div>
-            <div class="seg" id="gameSeg"><button data-l="easy" class="on">Kolay · duygu ipuçlu</button><button data-l="hard">Usta · ipucusuz</button></div>
+            <div class="seg" id="gameSeg"><button data-l="easy" class="on">Kolay · duygu ipuçlu</button><button data-l="hard">Usta · İpucusuz</button></div>
           </div>
           <div class="teams" id="teams"></div>
         </div>
@@ -530,7 +335,7 @@ svg text{font-family:var(--font);font-weight:900}
         <div class="card c-plum" id="quizCard"></div>
         <div class="card c-rose">
           <div class="kicker k-rose">Ders Özeti</div>
-          <h2>Üç makam, iki ses dünyası</h2>
+          <h2>Üç Makam, İki Ses Dünyası</h2>
           <div class="sumgrid" id="sumgrid"></div>
           <div class="ftable" id="ftable"></div>
           <div class="medal-row"><span class="stars" id="qStars"></span><div><b id="qMedal">Makam Dedektifi rozeti</b><div class="sub" id="qMedalSub">Testi bitir, yıldızlarını topla!</div></div></div>
@@ -539,7 +344,7 @@ svg text{font-family:var(--font);font-weight:900}
     </section>
   </main>
 
-  <footer class="footer">Mahmut Furkan KARAKAYA tarafından eğitim amaçlı hazırlanmıştır.</footer>
+  <footer class="footer">Mahmut Furkan Karakaya tarafından eğitim amaçlı hazırlanmıştır.</footer>
 </div>
 
 <!-- ===== SABİT PİYANO ===== -->
@@ -547,7 +352,7 @@ svg text{font-family:var(--font);font-weight:900}
   <div class="piano-head">
     <span class="lbl"><i style="background:var(--rose)"></i><i style="background:var(--gold)"></i><i style="background:var(--green)"></i>Sınıf Piyanosu</span>
     <button id="octDown">− Oktav</button><span class="oct" id="octLbl"></span><button id="octUp">+ Oktav</button>
-    <button id="nameTg" class="on">Nota adları</button>
+    <button id="nameTg" class="on">Nota Adları</button>
     <button id="pianoClose" class="close">Kapat ✕</button>
   </div>
   <div class="keys" id="keys"></div>
@@ -557,417 +362,14 @@ svg text{font-family:var(--font);font-weight:900}
 <script>
 /* Konuya özel piyano aralığı: Re4 – La5 (Yegâh–Muhayyer bölgesi) */
 window.PIANO_CONFIG = { start:62, span:19 };
+window.TEAMS_CONFIG = { count:2, teams:[
+    {nm:'Efeler',  no:'1. Takım', ic:'davul', t:'var(--rose)',  td:'var(--rose-d)',  hex:'var(--rose-d)'},
+    {nm:'Ozanlar', no:'2. Takım', ic:'saz',   t:'var(--plum)', td:'var(--plum-d)', hex:'var(--plum)'},
+]};
 </script>
+<script src="../ortak/motor.js"></script>
 <script>
 "use strict";
-/* =====================================================================
-   ORTAK ÇEKİRDEK — tüm seride aynı kalır
-   ===================================================================== */
-const $ = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
-const NOTE_TR = ['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','Si♭','Si'];
-const pc = m => ((m%12)+12)%12;
-const noteName = m => NOTE_TR[pc(m)];
-const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>';
-const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
-const ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="5.5" width="13" height="13" rx="2.8"/></svg>';
-const ICON_STAR = c => `<svg viewBox="0 0 24 24"><path fill="${c}" d="M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6l-6.2 4.1 2-7.2L2 8.9l7.4-.3z"/></svg>`;
-const rnd = n => Math.floor(Math.random()*n);
-const pick = a => a[rnd(a.length)];
-const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
-
-/* ---------- SES MOTORU (Web Audio API) ----------
-   Tekil ses kanalı (Audio Lock): her oynatma bir "oturum"dur. Yeni oturum başlarken
-   önceki oturum anında susturulur. Piyano tuşları ve geri bildirim sesleri ('ui') oturumdan bağımsızdır. */
-const Audio = (() => {
-  let ctx, master, revIn, ui, analyser, spec, noiseBuf, waveCache = {}, cur = null;
-  const levels = { melody:1, acc:.6, fx:1, click:0, seq:1, breath:.8, tick:.35 };
-  function makeImpulse(sec=2.0, decay=3.2){
-    const rate=ctx.sampleRate, len=Math.floor(rate*sec), buf=ctx.createBuffer(2,len,rate);
-    for(let c=0;c<2;c++){ const d=buf.getChannelData(c); let lp=0;
-      for(let i=0;i<len;i++){ const t=i/len; lp += (Math.random()*2-1 - lp)*0.35; d[i]=lp*Math.pow(1-t,decay)*(i<rate*0.012?i/(rate*0.012):1); } }
-    return buf;
-  }
-  function init(){
-    if(ctx){ if(ctx.state==='suspended') ctx.resume(); return ctx; }
-    ctx = new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
-    const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value=-16; comp.knee.value=18; comp.ratio.value=3.2; comp.attack.value=.004; comp.release.value=.22;
-    analyser = ctx.createAnalyser(); analyser.fftSize=128; analyser.smoothingTimeConstant=.6; spec=new Uint8Array(analyser.frequencyBinCount);
-    master = ctx.createGain(); master.gain.value=.85; master.connect(comp); comp.connect(analyser); analyser.connect(ctx.destination);
-    const conv = ctx.createConvolver(); conv.buffer = makeImpulse();
-    const revTone = ctx.createBiquadFilter(); revTone.type='lowpass'; revTone.frequency.value=5200;
-    const wet = ctx.createGain(); wet.gain.value=.22;
-    revIn = ctx.createGain(); revIn.connect(conv); conv.connect(revTone); revTone.connect(wet); wet.connect(master);
-    noiseBuf = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate);
-    const nd=noiseBuf.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
-    ui = ctx.createGain(); ui.connect(master); const us=ctx.createGain(); us.gain.value=.9; ui.connect(us); us.connect(revIn);
-    return ctx;
-  }
-  function mkBus(dest, level){ const g=ctx.createGain(); g.gain.value=level; g.connect(dest); return g; }
-  function begin(onStop){
-    init(); stopAll();
-    const out=ctx.createGain(); out.connect(master);
-    const send=ctx.createGain(); send.gain.value=.9; out.connect(send); send.connect(revIn);
-    cur = { out, send, buses:{}, nodes:[], timers:new Set(), rafs:new Set(), onStop };
-    Bus.emit('transport', true);
-    return cur;
-  }
-  /* MERKEZİ DURDURMA */
-  function stopAll(){
-    if(!cur) return;
-    const s=cur; cur=null;
-    const t=ctx.currentTime;
-    s.out.gain.cancelScheduledValues(t); s.out.gain.setValueAtTime(s.out.gain.value,t); s.out.gain.linearRampToValueAtTime(0,t+.012);
-    s.nodes.forEach(n=>{ try{ n.stop(t+.015); }catch(e){} });
-    s.timers.forEach(id=>clearTimeout(id)); s.rafs.forEach(id=>cancelAnimationFrame(id));
-    setTimeout(()=>{ try{ s.out.disconnect(); s.send.disconnect(); }catch(e){} Object.values(s.buses).forEach(b=>{ try{b.disconnect();}catch(e){} }); }, 40);
-    s.onStop && s.onStop();
-    Bus.emit('transport', false);
-  }
-  function later(fn, ms){ if(!cur) return null; const s=cur; const id=setTimeout(()=>{ s.timers.delete(id); fn(); }, ms); s.timers.add(id); return id; }
-  function frame(fn){ if(!cur) return null; const s=cur; const id=requestAnimationFrame(ts=>{ s.rafs.delete(id); fn(ts); }); s.rafs.add(id); return id; }
-  const wait = ms => new Promise(res=>later(res, ms));
-  function track(busName, ...nodes){ if(cur && busName!=='ui') cur.nodes.push(...nodes); }
-  function bus(name){
-    init();
-    if(name==='ui' || !cur) return ui;
-    return cur.buses[name] || (cur.buses[name] = mkBus(cur.out, levels[name] ?? 1));
-  }
-  function setLevel(name, v){ levels[name]=v; if(cur && cur.buses[name]) cur.buses[name].gain.setTargetAtTime(v, ctx.currentTime, .05); }
-  function pianoWave(m){
-    const key = Math.max(2, Math.min(9, Math.round(m/12)));
-    if(waveCache[key]) return waveCache[key];
-    const N=24, re=new Float32Array(N+1), im=new Float32Array(N+1), bright=1+(key-5)*.12;
-    for(let n=1;n<=N;n++) im[n] = Math.abs(Math.sin(Math.PI*n/7.3)) * Math.pow(n,-(1.05*bright)) * (n===1?1:.9);
-    return waveCache[key] = ctx.createPeriodicWave(re, im);
-  }
-  const hz = m => 440*Math.pow(2,(m-69)/12);
-  function piano(m, when, dur=null, vel=.8, busName='ui'){
-    init();
-    const t = when ?? ctx.currentTime, f = hz(m), out = bus(busName);
-    const g = ctx.createGain(); g.gain.value=0;
-    const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=.6;
-    const o1=ctx.createOscillator(), o2=ctx.createOscillator(), o3=ctx.createOscillator();
-    const w=pianoWave(m); o1.setPeriodicWave(w); o2.setPeriodicWave(w);
-    o1.frequency.value=f; o2.frequency.value=f; o2.detune.value=3.2; o1.detune.value=-1.4;
-    o3.type='sine'; o3.frequency.value=f; const g3=ctx.createGain(); g3.gain.value=.35;
-    o1.connect(lp); o2.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(g); g.connect(out);
-    const peak = .23*vel*(m<48?1.15:1);
-    const sustainLen = Math.max(.8, 4.2*Math.pow(2,-(m-48)/18));
-    lp.frequency.setValueAtTime(Math.min(18000, f*(5+vel*9)), t);
-    lp.frequency.setTargetAtTime(Math.min(9000, f*2.4+200), t+.005, sustainLen*.25);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t+.005);
-    g.gain.setTargetAtTime(peak*.42, t+.01, .09); g.gain.setTargetAtTime(.0001, t+.25, sustainLen);
-    const nz=ctx.createBufferSource(); nz.buffer=noiseBuf;
-    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(5200, Math.max(900, f*4)); bp.Q.value=1.2;
-    const ng=ctx.createGain(); ng.gain.setValueAtTime(.05*vel, t); ng.gain.exponentialRampToValueAtTime(.0001, t+.035);
-    nz.connect(bp); bp.connect(ng); ng.connect(out); nz.start(t, Math.random()); nz.stop(t+.05);
-    [o1,o2,o3].forEach(o=>o.start(t)); track(busName,o1,o2,o3,nz);
-    if(dur!=null){ g.gain.setTargetAtTime(0, t+dur, .07); [o1,o2,o3].forEach(o=>o.stop(t+dur+.6)); return {release(){}}; }
-    let done=false;
-    return { release(){ if(done) return; done=true; const r=ctx.currentTime;
-      try{ g.gain.cancelAndHoldAtTime(r); }catch(e){ g.gain.cancelScheduledValues(r); }
-      g.gain.setTargetAtTime(0, r, .07); [o1,o2,o3].forEach(o=>o.stop(r+.6)); } };
-  }
-  /* Flüt tınısı: temel ses + yumuşak üst kısmi sesler, gecikmeli vibrato ve nefes sesi */
-  function flute(m, when, dur=.6, vel=.8, busName='ui'){
-    init(); const t=when??ctx.currentTime, f=hz(m), out=bus(busName), len=Math.max(.12,dur);
-    const g=ctx.createGain(), lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=Math.min(9000,f*6); lp.Q.value=.4;
-    const o1=ctx.createOscillator(), o2=ctx.createOscillator(), o3=ctx.createOscillator(), g2=ctx.createGain(), g3=ctx.createGain();
-    o1.type='sine'; o2.type='sine'; o3.type='triangle'; o1.frequency.value=f; o2.frequency.value=f*2; o3.frequency.value=f; g2.gain.value=.16; g3.gain.value=.14;
-    const lfo=ctx.createOscillator(), lg=ctx.createGain(), lg2=ctx.createGain(); lfo.frequency.value=5.2;
-    lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(f*.0055,t+Math.min(.35,len*.6)); lg2.gain.setValueAtTime(0,t); lg2.gain.linearRampToValueAtTime(f*.011,t+Math.min(.35,len*.6));
-    lfo.connect(lg); lg.connect(o1.frequency); lfo.connect(lg2); lg2.connect(o2.frequency);
-    o1.connect(lp); o2.connect(g2); g2.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(g); g.connect(out);
-    const pk=.2*vel;
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(pk,t+.045); g.gain.linearRampToValueAtTime(pk*.86,t+.16);
-    g.gain.setValueAtTime(pk*.86,t+Math.max(.17,len-.03)); g.gain.linearRampToValueAtTime(0,t+len+.07);
-    const nz=ctx.createBufferSource(); nz.buffer=noiseBuf; nz.loop=true;
-    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(7000,f*2.2); bp.Q.value=.9;
-    const ng=ctx.createGain(); ng.gain.setValueAtTime(0,t); ng.gain.linearRampToValueAtTime(.05*vel,t+.02); ng.gain.linearRampToValueAtTime(.012*vel,t+.1); ng.gain.setValueAtTime(.012*vel,t+len); ng.gain.linearRampToValueAtTime(0,t+len+.06);
-    nz.connect(bp); bp.connect(ng); ng.connect(out);
-    const end=t+len+.12; [o1,o2,o3,lfo].forEach(o=>{ o.start(t); o.stop(end); }); nz.start(t,Math.random()); nz.stop(end);
-    track(busName,o1,o2,o3,lfo,nz);
-    return { release(){} };
-  }
-  /* Nefes alma sesi (kısa "hhh") */
-  function breath(when, len=.35, busName='breath'){
-    init(); const t=when??ctx.currentTime;
-    const n=ctx.createBufferSource(); n.buffer=noiseBuf;
-    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(900,t); bp.frequency.linearRampToValueAtTime(1600,t+len); bp.Q.value=.8;
-    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.11,t+len*.6); g.gain.linearRampToValueAtTime(0,t+len);
-    n.connect(bp); bp.connect(g); g.connect(bus(busName)); n.start(t,Math.random()); n.stop(t+len+.05); track(busName,n);
-  }
-  function bell(m, t, len=.9, lvl=.12, busName='ui'){
-    init(); t=t??ctx.currentTime; const f=hz(m), out=bus(busName);
-    [[1,1],[2.76,.35],[5.4,.12]].forEach(([r,a])=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=f*r;
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl*a,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+len*(r>2?.4:1));
-      o.connect(g); g.connect(out); o.start(t); o.stop(t+len+.05); track(busName,o); });
-  }
-  function click(when, accent=false, busName='seq'){
-    init(); const t=when??ctx.currentTime;
-    const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=accent?1760:1180;
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(accent?.5:.3,t+.002); g.gain.exponentialRampToValueAtTime(.0001,t+.06);
-    o.connect(g); g.connect(bus(busName)); o.start(t); o.stop(t+.08); track(busName,o);
-  }
-  function hiss(when, len, lvl=.1, busName='seq'){
-    init(); const t=when??ctx.currentTime;
-    const n=ctx.createBufferSource(); n.buffer=noiseBuf; n.loop=true;
-    const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=4200;
-    const g=ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl,t+.25); g.gain.linearRampToValueAtTime(lvl*.7,t+len-.6); g.gain.linearRampToValueAtTime(0,t+len);
-    n.connect(hp); hp.connect(g); g.connect(bus(busName)); n.start(t); n.stop(t+len+.05); track(busName,n);
-  }
-  function pad(midis, when, len, lvl=.07, busName='seq'){
-    init(); const t=when??ctx.currentTime;
-    midis.forEach(m=>{ const o=ctx.createOscillator(), o2=ctx.createOscillator(), lp=ctx.createBiquadFilter(), g=ctx.createGain();
-      o.type='triangle'; o2.type='sine'; o.frequency.value=hz(m); o2.frequency.value=hz(m); o2.detune.value=7; lp.type='lowpass'; lp.frequency.value=1400;
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl,t+Math.min(.25,len*.3)); g.gain.setValueAtTime(lvl,t+len*.7); g.gain.linearRampToValueAtTime(0,t+len);
-      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(bus(busName)); o.start(t); o2.start(t); o.stop(t+len+.05); o2.stop(t+len+.05); track(busName,o,o2); });
-  }
-  /* Yavaşça yükselen/alçalan dolgu (nefes çarkı) */
-  function swell(midis, when, len, lvl=.06, shape='up', busName='seq'){
-    init(); const t=when??ctx.currentTime;
-    midis.forEach(m=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=hz(m);
-      if(shape==='up'){ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl,t+len*.92); g.gain.linearRampToValueAtTime(0,t+len); }
-      else { g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(lvl,t+.3); g.gain.setValueAtTime(lvl,t+len-.3); g.gain.linearRampToValueAtTime(0,t+len); }
-      o.connect(g); g.connect(bus(busName)); o.start(t); o.stop(t+len+.05); track(busName,o); });
-  }
-  function success(){
-    init(); const t=ctx.currentTime+.01;
-    [[72,0],[76,.08],[79,.16],[84,.26]].forEach(([m,d])=>piano(m,t+d,.45,.6,'ui'));
-    bell(91,t+.26,.9,.07); bell(96,t+.36,.8,.05);
-  }
-  function fanfare(){
-    init(); const t=ctx.currentTime+.01;
-    [[67,0,.18],[72,.18,.18],[76,.36,.18],[79,.54,.7]].forEach(([m,d,l])=>{ piano(m,t+d,l,.7,'ui'); piano(m-12,t+d,l,.4,'ui'); });
-    [55,60,64].forEach(m=>piano(m,t+.54,.9,.45,'ui'));
-    bell(91,t+.6,1.1,.06); bell(98,t+.75,1,.04);
-  }
-  function oops(){
-    init(); const t=ctx.currentTime+.01;
-    [[76,0],[71,.13]].forEach(([m,d])=>{ const o=ctx.createOscillator(), g=ctx.createGain();
-      o.type='triangle'; o.frequency.setValueAtTime(hz(m)*1.04,t+d); o.frequency.exponentialRampToValueAtTime(hz(m)*.94,t+d+.18);
-      g.gain.setValueAtTime(0,t+d); g.gain.linearRampToValueAtTime(.16,t+d+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d+.26);
-      o.connect(g); g.connect(ui); o.start(t+d); o.stop(t+d+.3); });
-  }
-  /* Ney tınısı: bol nefesli, yumuşak gövde; perdeye hafifçe kayarak giriş ve gecikmeli vibrato.
-     m kesirli olabilir (koma sesleri için: 70.65 = Si'den 35 sent pes) */
-  function ney(m, when, dur=.6, vel=.8, busName='ui'){
-    init(); const t=when??ctx.currentTime, f=hz(m), out=bus(busName), len=Math.max(.15,dur);
-    const g=ctx.createGain(), lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=Math.min(5200,f*4); lp.Q.value=.3;
-    const lfo=ctx.createOscillator(); lfo.frequency.value=4.6; const vd=Math.min(.45,len*.55), oscs=[];
-    [[1,1,'sine'],[2,.2,'sine'],[3,.07,'sine'],[1,.16,'triangle']].forEach(([r,a,type])=>{
-      const o=ctx.createOscillator(), og=ctx.createGain(), lg=ctx.createGain(); o.type=type;
-      o.frequency.setValueAtTime(f*r*.982,t); o.frequency.exponentialRampToValueAtTime(f*r,t+.11);
-      lg.gain.setValueAtTime(0,t); lg.gain.setValueAtTime(0,t+vd*.5); lg.gain.linearRampToValueAtTime(f*r*.0065,t+vd+.05);
-      lfo.connect(lg); lg.connect(o.frequency); og.gain.value=a; o.connect(og); og.connect(lp); oscs.push(o); });
-    lp.connect(g); g.connect(out);
-    const pk=.2*vel;
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(pk*.75,t+.06); g.gain.linearRampToValueAtTime(pk,t+.2);
-    g.gain.setValueAtTime(pk,t+Math.max(.21,len-.06)); g.gain.linearRampToValueAtTime(0,t+len+.1);
-    const nz=ctx.createBufferSource(); nz.buffer=noiseBuf; nz.loop=true;
-    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(6000,f*1.6); bp.Q.value=.7;
-    const ng=ctx.createGain(); ng.gain.setValueAtTime(0,t); ng.gain.linearRampToValueAtTime(.09*vel,t+.03); ng.gain.linearRampToValueAtTime(.032*vel,t+.18);
-    ng.gain.setValueAtTime(.032*vel,t+len); ng.gain.linearRampToValueAtTime(0,t+len+.08);
-    nz.connect(bp); bp.connect(ng); ng.connect(out);
-    const end=t+len+.15; oscs.forEach(o=>{ o.start(t); o.stop(end); }); lfo.start(t); lfo.stop(end); nz.start(t,Math.random()); nz.stop(end);
-    track(busName,...oscs,lfo,nz);
-    return { release(){} };
-  }
-  /* Ud tınısı: mızrapla çekilmiş çift tel; hızla sönen parlaklık ve sıcak gövde rezonansı */
-  function ud(m, when, dur=.5, vel=.8, busName='ui'){
-    init(); const t=when??ctx.currentTime, f=hz(m), out=bus(busName);
-    const decay=Math.max(.35,1.6*Math.pow(2,-(m-57)/24)), end=t+Math.min(dur+.35,decay*2.2)+.05;
-    const g=ctx.createGain(), lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=2;
-    lp.frequency.setValueAtTime(Math.min(10000,f*10),t); lp.frequency.exponentialRampToValueAtTime(Math.max(380,f*1.8),t+.3);
-    const body=ctx.createBiquadFilter(); body.type='peaking'; body.frequency.value=260; body.Q.value=1.1; body.gain.value=5;
-    const o1=ctx.createOscillator(), o2=ctx.createOscillator(), o3=ctx.createOscillator(), mx=ctx.createGain(), g3=ctx.createGain();
-    o1.type='sawtooth'; o2.type='sawtooth'; o3.type='triangle'; o1.frequency.value=f; o2.frequency.value=f; o3.frequency.value=f; o1.detune.value=-3; o2.detune.value=6;
-    mx.gain.value=.45; g3.gain.value=.6;
-    o1.connect(mx); o2.connect(mx); mx.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(body); body.connect(g); g.connect(out);
-    const pk=.22*vel;
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(pk,t+.003); g.gain.setTargetAtTime(pk*.4,t+.005,.08); g.gain.setTargetAtTime(.0001,t+.12,decay*.5);
-    g.gain.setTargetAtTime(0,t+Math.max(.2,dur)+.03,.05);
-    const nz=ctx.createBufferSource(); nz.buffer=noiseBuf; const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(6000,f*5); bp.Q.value=1.5;
-    const ng=ctx.createGain(); ng.gain.setValueAtTime(.07*vel,t); ng.gain.exponentialRampToValueAtTime(.0001,t+.03);
-    nz.connect(bp); bp.connect(ng); ng.connect(out); nz.start(t,Math.random()); nz.stop(t+.04);
-    [o1,o2,o3].forEach(o=>{ o.start(t); o.stop(end); }); track(busName,o1,o2,o3,nz);
-    return { release(){} };
-  }
-  function spectrum(){ if(!ctx || !analyser) return null; analyser.getByteFrequencyData(spec); return spec; }
-  return { init, begin, end:stopAll, stopAll, later, frame, wait, setLevel, piano, flute, ney, ud, breath, bell, click, hiss, pad, swell, success, fanfare, oops, spectrum,
-    get active(){ return !!cur; }, get now(){ return init().currentTime; } };
-})();
-['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>Audio.init(),{once:true,capture:true}));
-/* Tüm uygulamanın tek durdurma noktası */
-function stopAllAudio(){ Audio.stopAll(); }
-
-/* ---------- Olay yolu ---------- */
-const Bus = (()=>{ const h={}; return { on(n,f){(h[n]=h[n]||[]).push(f);}, emit(n,...a){(h[n]||[]).forEach(f=>f(...a));} }; })();
-Bus.on('transport', on=>$('#stopAll').classList.toggle('show', on));
-$('#stopAll').onclick=()=>stopAllAudio();
-
-/* ---------- Canlı ekolayzır (ses çıkışına bağlı) ---------- */
-(function equalizer(){
-  const bars=$$('#eq i'), bins=[2,4,7,11,16]; let t=0;
-  (function loop(){
-    const d=Audio.spectrum(); t+=.06;
-    bars.forEach((b,i)=>{ let v = d ? d[bins[i]]/255 : 0; v = v>.02 ? .14+v*.86 : .12+.05*Math.sin(t+i); b.style.height=Math.min(100,v*100)+'%'; });
-    requestAnimationFrame(loop);
-  })();
-})();
-
-/* ---------- Çal/Durdur düğmesi yardımcısı ---------- */
-function soundButton(btn, label, start, {stopLabel='Durdur'}={}){
-  const set = on => { btn.classList.toggle('is-playing',on); btn.innerHTML=(on?ICON_STOP+stopLabel:ICON_PLAY+label); };
-  set(false);
-  btn.onclick = () => { if(btn.classList.contains('is-playing')){ stopAllAudio(); return; } set(true); start(()=>set(false)); };
-  return { set };
-}
-
-/* ---------- Geri bildirim ---------- */
-let toastT;
-function toast(msg, kind='info', ms=1300){
-  const t=$('#toast'); t.textContent=msg; t.className='toast show '+kind;
-  clearTimeout(toastT); toastT=setTimeout(()=>t.className='toast '+kind, ms);
-}
-function sparkle(target, n=12){
-  const r = target.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-  const cols=['#D97706','#FDE68A','#FFFFFF','#F9A8D4'];
-  for(let i=0;i<n;i++){
-    const s=el('div','spark',ICON_STAR(cols[i%cols.length])); const a=(Math.PI*2*i)/n + Math.random()*.4, d=60+Math.random()*70;
-    s.style.left=cx+'px'; s.style.top=cy+'px'; s.style.setProperty('--dx',Math.cos(a)*d+'px'); s.style.setProperty('--dy',Math.sin(a)*d+'px');
-    s.style.animationDelay=(Math.random()*.08)+'s'; const sz=16+Math.random()*16; s.style.width=s.style.height=sz+'px';
-    document.body.appendChild(s); setTimeout(()=>s.remove(),1100);
-  }
-}
-function shake(node){ node.classList.remove('shake'); void node.offsetWidth; node.classList.add('shake'); setTimeout(()=>node.classList.remove('shake'),500); }
-function correct(node, msg='Doğru!'){ Audio.success(); sparkle(node); toast(msg,'ok'); }
-function wrong(node, msg='Bir daha deneyelim!'){ Audio.oops(); shake(node); toast(msg,'no',1500); }
-
-/* ---------- Ders akışı ---------- */
-const STEP_ICONS = {
-  ear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 3.5-3 4.5-3.5 7.5A3.5 3.5 0 0 1 8 17"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.6-1.5 2-1.5 3.5"/></svg>',
-  lab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>',
-  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l3.8-1L19 7.8a2.1 2.1 0 0 0-3-3L3.9 17z"/><path d="M14.5 6.3l3 3"/></svg>',
-  game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8l-1-4H9z"/></svg>',
-  done:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.5l-5.4 2.9 1-6.1L3.2 9l6.1-.9z"/></svg>',
-};
-function buildSteps(list, onChange){
-  const nav=$('#steps');
-  list.forEach((s,i)=>{
-    const b=el('button','step s-'+s.color,`<span class="n">${STEP_ICONS[s.icon]}</span><span class="tx"><span class="l">${s.label}</span><span class="m">${s.hint}</span></span>`);
-    b.onclick=()=>go(i); nav.appendChild(b);
-  });
-  let cur=-1;
-  function go(i){
-    if(i===cur) return;
-    $$('.step',nav).forEach((b,j)=>b.classList.toggle('on',j===i));
-    $$('.scene').forEach(s=>s.classList.toggle('on', +s.dataset.scene===i));
-    stopAllAudio();
-    const prev=cur; cur=i; onChange && onChange(i, prev);
-  }
-  return { go, get cur(){return cur;}, count:list.length };
-}
-$('#fsBtn').onclick=()=>{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); };
-document.addEventListener('contextmenu', e=>e.preventDefault());
-
-/* ---------- Takım skor tablosu ---------- */
-const MASCOTS = {
-  davul:c=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="8" ry="3" fill="${c}" fill-opacity=".25"/><path d="M4 10v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V10"/><path d="M4.5 12.5l3.5 6.4M19.5 12.5 16 18.9M12 13v6.5"/><path d="M6 2.5l5 6M18 2.5l-5 6"/></svg>`,
-  saz:c=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 11 21 3"/><path d="M19.5 1.8l2.7 2.7"/><path d="M11.5 8.5c-3-1.5-7.2.5-8.3 4.2-1.2 4 1.8 8.4 5.8 8.1 3.6-.3 5.9-3.8 5.2-7.4-.3-1.8-1.2-3.6-2.7-4.9z" fill="${c}" fill-opacity=".25"/><circle cx="8.6" cy="15.2" r="1.7" fill="${c}"/></svg>`,
-};
-const Teams = (()=>{
-  const DEF=[
-    {nm:'Efeler',  no:'1. TAKIM', ic:'davul', t:'var(--rose)',  td:'var(--rose-d)',  hex:'#9D174D'},
-    {nm:'Ozanlar', no:'2. TAKIM', ic:'saz',   t:'var(--plum)', td:'var(--plum-d)', hex:'#701A75'},
-  ];
-  const n=2; let scores=[0,0], turn=0; const root=$('#teams');
-  function render(){
-    root.innerHTML='';
-    for(let i=0;i<n;i++){
-      const d=DEF[i];
-      const t=el('div','team'+(i===turn?' turn':''),
-        `<div class="mascot">${MASCOTS[d.ic](d.hex)}</div><div><span class="tag">Sıra sizde</span><div class="nm"><small>${d.no}</small>${d.nm}</div></div><div class="sc">${scores[i]}</div><div class="adj"><button data-a="1">+</button><button data-a="-1">−</button></div>`);
-      t.style.setProperty('--t',d.t); t.style.setProperty('--td',d.td);
-      t.querySelectorAll('.adj button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); add(i,+b.dataset.a); });
-      t.onclick=()=>{ turn=i; render(); Bus.emit('turn'); };
-      root.appendChild(t);
-    }
-  }
-  function add(i,v){ scores[i]=Math.max(0,scores[i]+v); render(); if(v>0){ const node=root.children[i]; node.classList.add('pop'); sparkle(node.querySelector('.sc'),8); } }
-  return {
-    render, add, get turn(){return turn;}, get n(){return n;},
-    color:i=>DEF[i].hex, name:i=>DEF[i].nm,
-    award(v=1){ add(turn,v); }, next(){ turn=(turn+1)%n; render(); Bus.emit('turn'); },
-  };
-})();
-
-/* ---------- Sabit piyano ---------- */
-const Piano = (()=>{
-  const cfg = window.PIANO_CONFIG || { start:60, octaves:2 };
-  const span = cfg.span ?? cfg.octaves*12;
-  let base=cfg.start, showNames=true, open=false;
-  const keysEl=$('#keys'), sheet=$('#pianoSheet'), fab=$('#pianoFab');
-  const active=new Map();
-  const isBlack = m => [1,3,6,8,10].includes(pc(m));
-  function build(){
-    keysEl.innerHTML='';
-    const end = base + span;
-    const whites=[]; for(let m=base;m<=end;m++) if(!isBlack(m)) whites.push(m);
-    const ww = 100/whites.length;
-    whites.forEach(m=>{ const k=el('div','wkey',`<span class="nm">${noteName(m)}</span><span class="oc">${Math.floor(m/12)-1}</span>`);
-      k.dataset.m=m; keysEl.appendChild(k); });
-    for(let m=base;m<=end;m++) if(isBlack(m)){
-      const idx = whites.indexOf(m-1);
-      const k=el('div','bkey',`<span class="nm">${noteName(m)}</span>`); k.dataset.m=m;
-      k.style.left=`calc(${(idx+1)*ww}% - ${ww*0.29}%)`; k.style.width=`${ww*0.58}%`;
-      keysEl.appendChild(k);
-    }
-    $('#octLbl').textContent = `${noteName(base)}${Math.floor(base/12)-1} – ${noteName(end)}${Math.floor(end/12)-1}`;
-  }
-  const keyAt=(x,y)=>{ const e=document.elementFromPoint(x,y); const k=e && e.closest('.wkey,.bkey'); return k && keysEl.contains(k) ? k : null; };
-  function press(id,k){ const m=+k.dataset.m; k.classList.add('down'); active.set(id,{m,k,v:Audio.piano(m,null,null,.85,'ui')}); }
-  function lift(id){ const a=active.get(id); if(!a) return; a.v.release(); a.k.classList.remove('down'); active.delete(id); }
-  keysEl.addEventListener('pointerdown',e=>{ e.preventDefault(); Audio.init(); const k=keyAt(e.clientX,e.clientY); if(k) press(e.pointerId,k); keysEl.setPointerCapture(e.pointerId); });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>keysEl.addEventListener(ev,e=>lift(e.pointerId)));
-  function toggle(v){ open = v ?? !open; if(!open) [...active.keys()].forEach(lift); sheet.classList.toggle('open',open); fab.classList.toggle('open',open); }
-  fab.onclick=()=>toggle(); $('#pianoClose').onclick=()=>toggle(false);
-  $('#octDown').onclick=()=>{ if(base>36){ base-=12; build(); } };
-  $('#octUp').onclick=()=>{ if(base<72){ base+=12; build(); } };
-  $('#nameTg').onclick=e=>{ showNames=!showNames; e.currentTarget.classList.toggle('on',showNames); keysEl.classList.toggle('hide-names',!showNames); };
-  Bus.on('note', m=>{ $$('.lit',keysEl).forEach(k=>k.classList.remove('lit')); if(m!=null){ const k=keysEl.querySelector(`[data-m="${m}"]`); k && k.classList.add('lit'); } });
-  Bus.on('transport', on=>{ if(!on) $$('.lit',keysEl).forEach(k=>k.classList.remove('lit')); });
-  build();
-  return { toggle, get isOpen(){ return open; } };
-})();
-
-/* ---------- Klavye kısayolları (öğretmen) ----------
-   Boşluk: aktif sesi durdurur; ses yoksa sahnenin ana sesini başlatır (data-primary).
-   ← / → : aşamalar arası geçiş.  P: piyano  F: tam ekran  Esc: sesi durdur / piyanoyu kapat. */
-window.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey) return;
-  const k=e.key;
-  if(k==='p'||k==='P'){ Piano.toggle(); return; }
-  if(k==='f'||k==='F'){ $('#fsBtn').click(); return; }
-  if(k==='Escape'){ if(Audio.active) stopAllAudio(); else if(Piano.isOpen) Piano.toggle(false); return; }
-  if(e.code==='Space'||k==='ArrowRight'||k==='ArrowLeft'){
-    e.preventDefault();
-    if(Piano.isOpen || e.repeat) return;
-    const F=window.LessonFlow; if(!F) return;
-    if(e.code==='Space'){
-      if(Audio.active){ stopAllAudio(); return; }
-      const pb=$('.scene.on [data-primary]'); pb && pb.click();
-    }
-    if(k==='ArrowRight') F.go(Math.min(F.count-1,F.cur+1));
-    if(k==='ArrowLeft')  F.go(Math.max(0,F.cur-1));
-  }
-});
-window.addEventListener('keyup',e=>{ if(e.code==='Space') e.preventDefault(); });
-
 /* =====================================================================
    KONUYA ÖZEL BÖLÜM — Makam Dedektifleri (Hüzzam · Segâh · Uşşak)
    ===================================================================== */
@@ -1103,7 +505,7 @@ const Viz = (()=>{
 function trailFill(box, ph, reveal=true){
   box.innerHTML=''; const last=ph.n.length-1;
   ph.n.forEach(([k],i)=>{ const p=PER[k];
-    box.appendChild(reveal ? el('div','tn'+(p.k?' k':'')+(i===last?' kr':''),`<b>${p.n}</b><small>${i===last?'KARAR':plabel(p)}</small>`)
+    box.appendChild(reveal ? el('div','tn'+(p.k?' k':'')+(i===last?' kr':''),`<b>${p.n}</b><small>${i===last?'Karar':plabel(p)}</small>`)
                            : el('div','tn','<b>?</b><small>&nbsp;</small>')); });
 }
 const trailLit = (box,i) => $$('.tn',box).forEach((x,j)=>x.classList.toggle('on',j===i));
@@ -1132,9 +534,9 @@ function explain(ph){
   const makTxt = () => `<b>Makamsal çalınış</b> — ney ve ud, koma sesleri<small>Pembe perdeler piyanodaki karşılığından biraz daha pes: işte makamın rengi!</small>`;
   const tonOpts = extra => ({pitch:'tempered', timbre:'piano', drone:false, ...extra});
   function session(done){ Audio.begin(()=>{ trailLit(trail,-1); sideOn(null); Bus.emit('note',null); done(); }); }
-  soundButton($('#tonBtn'),'Piyanoyla dinle', d=>{ session(d); sideOn('ton'); say.innerHTML=tonTxt(); playPhrase(CORES[ci].ph, tonOpts({onNote:i=>trailLit(trail,i)})); });
-  soundButton($('#makBtn'),'Ney & ud ile dinle', d=>{ session(d); sideOn('mak'); say.innerHTML=makTxt(); playPhrase(CORES[ci].ph, {onNote:i=>trailLit(trail,i)}); });
-  soundButton($('#bothBtn'),'Arka arkaya dinle', d=>{
+  soundButton($('#tonBtn'),'Piyanoyla Dinle', d=>{ session(d); sideOn('ton'); say.innerHTML=tonTxt(); playPhrase(CORES[ci].ph, tonOpts({onNote:i=>trailLit(trail,i)})); });
+  soundButton($('#makBtn'),'Ney & Ud ile Dinle', d=>{ session(d); sideOn('mak'); say.innerHTML=makTxt(); playPhrase(CORES[ci].ph, {onNote:i=>trailLit(trail,i)}); });
+  soundButton($('#bothBtn'),'Arka Arkaya Dinle', d=>{
     session(d); sideOn('ton'); say.innerHTML=tonTxt();
     const e1=playPhrase(CORES[ci].ph, tonOpts({keep:true, onNote:i=>trailLit(trail,i)}));
     Audio.later(()=>{ trailLit(trail,-1); sideOn('mak'); say.innerHTML=makTxt(); }, msTo(e1+.5));
@@ -1160,7 +562,7 @@ function explain(ph){
   const rSay=k=>{ $('#duelSay').innerHTML = k.cls[0]==='c' ? `<b>${k.n}</b>: Si’den ${400-k.c} sent pes · piyanoda yok!` : `<b>${k.n}</b> (${k.s}) · piyano tuşu`; };
   ruler.addEventListener('pointerdown',e=>{ const b=e.target.closest('.rm'); if(!b) return; const k=MARKS[+b.dataset.i];
     Audio.ney(k.m,null,1.1,.85,'ui'); Bus.emit('note',Math.round(k.m)); rLit(+b.dataset.i); rSay(k); setTimeout(()=>{ if(!Audio.active){ rLit(-1); Bus.emit('note',null); } },1100); });
-  soundButton($('#rulerPlay'),'Sırayla dinle', d=>{
+  soundButton($('#rulerPlay'),'Sırayla Dinle', d=>{
     Audio.begin(()=>{ rLit(-1); Bus.emit('note',null); d(); });
     const t0=Audio.now+.15, sp=.95;
     MARKS.forEach((k,i)=>{ const t=t0+i*sp; Audio.ney(k.m,t,sp*.92,.85,'melody'); Audio.later(()=>{ rLit(i); rSay(k); Bus.emit('note',Math.round(k.m)); }, msTo(t)); });
@@ -1186,7 +588,7 @@ function explain(ph){
     $('#duelScore').textContent=`Doğru ${ok} / ${tot}`;
     dsay.innerHTML=`${q.mak+1}. çalışta Segâh perdesi Si’den daha pesti.`;
   }
-  soundButton($('#duelPlay'),'İki çalışı dinle', d=>{
+  soundButton($('#duelPlay'),'İki Çalışı Dinle', d=>{
     if(!q) newQ(); const tiles=$$('.ear',duel);
     Audio.begin(()=>{ tiles.forEach(x=>x.classList.remove('play')); Bus.emit('note',null); d(); });
     const pm = k => k===q.mak ? 'makam' : 'tempered';
@@ -1212,9 +614,9 @@ function explain(ph){
     const st=$('.stair',c), say=$('.mksay',c), cs=mk.steps.map(k=>PER[k].c), lo=Math.min(...cs), hi=Math.max(...cs);
     const idle=()=>say.innerHTML=`Basamaklara dokun, örnek kesitleri dinle.<small>${mk.ozet}</small>`;
     mk.steps.forEach(k=>{
-      if(id==='huzzam' && k==='evic') st.appendChild(el('span','aug','Artık ikili'));
+      if(id==='huzzam' && k==='evic') st.appendChild(el('span','aug','Artık İkili'));
       const p=PER[k], h=36+(p.c-lo)/(hi-lo)*60;
-      const tag = k===mk.karar ? '<span class="tg">KARAR</span>' : k===mk.guclu ? '<span class="tg g">GÜÇLÜ</span>' : p.pes ? '<span class="tg p">PES</span>' : '';
+      const tag = k===mk.karar ? '<span class="tg">Karar</span>' : k===mk.guclu ? '<span class="tg g">Güçlü</span>' : p.pes ? '<span class="tg p">Pes</span>' : '';
       const b=el('button','pd'+(p.k?' k':'')+(k===mk.karar?' kar':''),`${tag}<span class="pw">${p.b}</span><span class="pn">${p.n}</span>`);
       b.style.setProperty('--h',h+'%'); b.dataset.k=k;
       b.onclick=()=>{ stopAllAudio(); playOne(k,1); light(k);
@@ -1277,9 +679,9 @@ const Practice = (()=>{
   function newRound(){ stopAllAudio(); items=makeItems(); idx=0; first=0; res=[]; done=false; stars(0);
     $('#pScore').textContent='İlk denemede: 0'; $('#pMedal').textContent='8 kesiti çöz, yıldızları topla!'; $('#pMode').textContent= mode==='seq'?'Sırayla: bir Segâh, bir Hüzzam':'Karışık sıra'; show(); }
   const lit=i=>trailLit(trail,i);
-  soundButton($('#pListen'),'Kesiti dinle', d=>{ if(done){ d(); return; } quickPlay(items[idx], {onNote:i=>lit(i)}, ()=>{ lit(-1); d(); }); });
-  soundButton($('#pSlow'),'Yavaş dinle', d=>{ if(done){ d(); return; } const ph=items[idx]; quickPlay(ph, {bpm:ph.bpm*.7, onNote:i=>lit(i)}, ()=>{ lit(-1); d(); }); });
-  soundButton($('#pCesni'),'Çeşnileri karşılaştır', d=>{
+  soundButton($('#pListen'),'Kesiti Dinle', d=>{ if(done){ d(); return; } quickPlay(items[idx], {onNote:i=>lit(i)}, ()=>{ lit(-1); d(); }); });
+  soundButton($('#pSlow'),'Yavaş Dinle', d=>{ if(done){ d(); return; } const ph=items[idx]; quickPlay(ph, {bpm:ph.bpm*.7, onNote:i=>lit(i)}, ()=>{ lit(-1); d(); }); });
+  soundButton($('#pCesni'),'Çeşnileri Karşılaştır', d=>{
     if(!answered && !done) hintUsed=true;
     const S={karar:'segah', bpm:96, n:[['neva',.5],['huseyni',.5],['evic',.5],['gerdaniye',1],['evic',.5],['huseyni',.5],['neva',1.5]]};
     const H={karar:'segah', bpm:96, n:[['neva',.5],['hisar',.5],['evic',.5],['gerdaniye',1],['evic',.5],['hisar',.5],['neva',1.5]]};
@@ -1306,7 +708,7 @@ const Game = (()=>{
   const turnTxt = () => `Sıra: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b>`;
   Bus.on('turn',()=>{ const t=$('#gTurn'); if(t) t.innerHTML=turnTxt()+(t.dataset.x||''); });
   function header(label, extra=' · ilk denemede +2, ipucuyla ya da sonra +1'){ return el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="pill gold">${label}</span><span class="found" id="gTurn" data-x="${extra}">${turnTxt()}${extra}</span>`); }
-  const nextBtn = () => { const b=el('button','btn ghost','Yeni soru →'); b.onclick=()=>{ Teams.next(); next(); }; return b; };
+  const nextBtn = () => { const b=el('button','btn ghost','Yeni Soru →'); b.onclick=()=>{ Teams.next(); next(); }; return b; };
   function next(){
     stopAllAudio(); qn++;
     const mk=pick(MK_IDS); let ph; do{ ph=pick(POOL[mk]); }while(ph===lastPh); lastPh=ph;
@@ -1323,10 +725,10 @@ const Game = (()=>{
       else { tries++; b.classList.add('bad'); Teams.next(); wrong(b,'Diğer takım denesin!'); } }; opts.appendChild(b); });
     const lit=i=>trailLit(trail,i);
     const snd=el('button','btn rose'); snd.dataset.primary='';
-    soundButton(snd,'Kesiti dinle', d=>quickPlay(ph,{onNote:i=>lit(i)},()=>{ lit(-1); d(); }));
+    soundButton(snd,'Kesiti Dinle', d=>quickPlay(ph,{onNote:i=>lit(i)},()=>{ lit(-1); d(); }));
     const slow=el('button','btn ghost');
-    soundButton(slow,'Yavaş dinle', d=>quickPlay(ph,{bpm:ph.bpm*.7, onNote:i=>lit(i)},()=>{ lit(-1); d(); }));
-    const kb=el('button','btn gold','İpucu: karar sesi');
+    soundButton(slow,'Yavaş Dinle', d=>quickPlay(ph,{bpm:ph.bpm*.7, onNote:i=>lit(i)},()=>{ lit(-1); d(); }));
+    const kb=el('button','btn gold','İpucu: Karar Sesi');
     kb.onclick=()=>{ stopAllAudio(); if(!done) hint=true; const k=ph.karar; makamNote(k,null,1.6,{busName:'ui'}); Audio.pad([PER[k].m-12],null,1.8,.05,'ui'); Bus.emit('note',PER[k].w);
       toast(done?`Karar: ${PER[k].n}`:'Kararı dinle! (ipucu: en fazla +1)','info',1500); };
     const row=el('div','center-row'); row.append(snd, slow, kb, nextBtn());
@@ -1371,7 +773,7 @@ const Game = (()=>{
     const hd=el('div','rowhead',`<div><div class="kicker">Çıkış Testi</div><h2>Soru ${i+1} / ${LEN}</h2></div>`); hd.append(pr);
     const vis=el('div','svgbox inset'); const big=el('div','qbig'); vis.append(big);
     const nb=el('button','btn rose', i<LEN-1?'Sonraki soru →':'Sonucu gör ★'); nb.disabled=true;
-    if(q.ph){ const b=el('button','btn xl rose'); b.dataset.primary=''; soundButton(b,'Kesiti dinle', d=>quickPlay(q.ph,{},d)); big.append(b); }
+    if(q.ph){ const b=el('button','btn xl rose'); b.dataset.primary=''; soundButton(b,'Kesiti Dinle', d=>quickPlay(q.ph,{},d)); big.append(b); }
     else { nb.dataset.primary=''; big.innerHTML = MKQ.includes(q.a) ? '<span style="font-size:3.4rem">Hangi makam?</span>' : '?'; }
     const o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
@@ -1389,7 +791,7 @@ const Game = (()=>{
     $('#qMedal').textContent=['','Makam Çırağı','Makam Dedektifi','Altın Kulak'][n]+' rozeti kazanıldı!'; $('#qMedalSub').textContent=`${okN} / ${LEN} doğru · ${n} yıldız`;
     card.innerHTML='';
     const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2rem">${okN} / ${LEN} doğru!</h2><p>Tonal ve makamsal yapının farkını duyduk;<br>Segâh’ın ferahlığını, Hüzzam’ın içliliğini, Uşşak’ın sıcaklığını kulaktan tanıdık.</p>`);
-    const again=el('button','btn','Yeni sorularla çöz'); again.onclick=start; ban.append(again); card.append(ban);
+    const again=el('button','btn','Yeni Sorularla Çöz'); again.onclick=start; ban.append(again); card.append(ban);
     Audio.fanfare(); setTimeout(()=>sparkle(ban.querySelector('.medal'),18),50);
   }
   /* Ders özeti */
@@ -1415,11 +817,11 @@ const Game = (()=>{
 
 /* ---------- Ders akışını başlat (süre içermez; aşamalar serbestçe geçilir) ---------- */
 const Flow = buildSteps([
-  {label:'Isınma',      hint:'Tonal mı, makamsal mı?',  color:'rose',  icon:'ear'},
-  {label:'Keşfet',      hint:'Üç makamın seyri',        color:'plum',  icon:'lab'},
+  {label:'Isınma',      hint:'Tonal mı, Makamsal mı?',  color:'rose',  icon:'ear'},
+  {label:'Keşfet',      hint:'Üç Makamın Seyri',        color:'plum',  icon:'lab'},
   {label:'Uygulayalım', hint:'Hüzzam mı, Segâh mı?',    color:'green', icon:'pen'},
   {label:'Oyun',        hint:'Üçlü Makam Avı',          color:'gold',  icon:'game'},
-  {label:'Pekiştir',    hint:'Makam kartları testi',    color:'rose',  icon:'done'},
+  {label:'Pekiştir',    hint:'Makam Kartları Testi',    color:'rose',  icon:'done'},
 ], i=>{
   if(i===2) Practice.enter();
   if(i===3 && !Game.started){ Game.started=true; Game.start(); }

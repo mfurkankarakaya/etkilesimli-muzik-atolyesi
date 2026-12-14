@@ -1,0 +1,39 @@
+/* =====================================================================
+   MÜZİK ATÖLYESİ — GENEL KOKPİT PALETİ · "Canlı Kobalt & Elektrik Turkuaz"
+   Aydınlık, enerjik, profesyonel stüdyo hissi. Koyu/karanlık rozet kullanılmaz.
+   Kullanım: <link rel="stylesheet" href="../ortak/temel.css"> + bu dosya
+   Değişken adları temel.css (Master Template v4) ile birebir aynıdır.
+   ===================================================================== */
+:root{
+  --bg:#F5F9FF;
+  --ink:#0F172A; --ink-2:#475569; --ink-3:#94A3B8;
+  --card:#FFFFFF; --cream:#F8FAFC; --edge:#D6E2F0; --edge-d:#B4C6DC;
+  --plum:#2563EB;  --plum-d:#1D4ED8;  --plum-s:#EFF6FF;  --plum-e:#BFDBFE;
+  --rose:#0EA5E9;  --rose-d:#0284C7;  --rose-s:#F0F9FF;  --rose-e:#BAE6FD;
+  --green:#059669; --green-d:#046C4C; --green-s:#D1FAE5; --green-e:#6EE7B7;
+  --gold:#D97706;  --gold-d:#92400E;  --gold-s:#FEF3C7;  --gold-e:#FCD34D;
+  --err:#DC2626;   --err-d:#991B1B;   --err-s:#FEE2E2;
+
+  /* Kokpite özgü ek aileler (istasyon renkleri, diyapazon, metronom) */
+  --blue:var(--plum);  --blue-d:var(--plum-d);  --blue-s:var(--plum-s);  --blue-e:var(--plum-e);
+  --cyan:#0891B2;   --cyan-d:#0E7490;   --cyan-s:#CFFAFE;   --cyan-e:#67E8F9;
+  --violet:#7C3AED; --violet-d:#5B21B6; --violet-s:#EDE9FE; --violet-e:#C4B5FD;
+  --orange:#EA580C; --orange-d:#9A3412; --orange-s:#FFEDD5; --orange-e:#FDBA74;
+  --sky:var(--rose);   --sky-d:var(--rose-d);   --sky-s:var(--rose-s);   --sky-e:var(--rose-e);   --sky-sh:#7DD3FC;
+
+  /* Türetilmiş tonlar (temel.css bunları kullanır) */
+  --bg-a:#DBEAFE; --bg-b:#E0F2FE; --bg-c:#EDE9FE;
+  --pat-a:#2563EB; --pat-a-o:.06; --pat-b:#0EA5E9; --pat-b-o:.08;
+  --eq-a:#67E8F9; --eq-b:#BFDBFE;
+  --sub-accent:var(--plum);
+  --fab-bg:linear-gradient(120deg,var(--plum) 0%,#3B82F6 50%,var(--rose) 100%);
+  --fab-sh:var(--plum-d); --fab-glow:rgba(37,99,235,.6);
+  --fab-open-bg:linear-gradient(120deg,var(--orange),var(--gold)); --fab-open-sh:var(--orange-d);
+  --card-glow:rgba(37,99,235,.28);
+  --plum-sh:#93C5FD; --rose-sh:#7DD3FC; --green-sh:#6EE7B7; --gold-sh:#FCD34D;
+  --sw-off:#CBD5E1; --sw-on-sh:#6EE7B7;
+  --sheet-bg:linear-gradient(#3B82F6,#1D4ED8); --sheet-line:var(--rose);
+  --wk-edge:#BFDBFE; --wk-face:#EFF6FF; --wk-in:#DBEAFE; --wk-nm:#0F172A; --wk-oc:#475569; --wk-down:#7DD3FC; --wk-lit:#FCD34D;
+  --bk-a:#334155; --bk-b:#0F172A; --bk-out:#1D4ED8; --bk-in:#020617; --bk-down:#0EA5E9; --bk-lit:#D97706;
+  --spark-a:#67E8F9; --spark-b:#C4B5FD;
+}

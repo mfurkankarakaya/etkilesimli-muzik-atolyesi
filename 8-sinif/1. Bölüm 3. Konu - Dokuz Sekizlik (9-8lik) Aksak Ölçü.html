@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokuz Sekizlik (9/8'lik) Aksak Ölçü</title>
+<link rel="stylesheet" href="../ortak/temel.css">
+<link rel="stylesheet" href="../ortak/palet-8.css">
+<style>
+/* =====================================================================
+   KONUYA ÖZEL — Dokuz Sekizlik (9/8'lik) Aksak Ölçü
+   ===================================================================== */
+/* Ölçü şeridi (SVG): grup çerçeveleri, vuruş okları, nota blokları */
+.gf{fill:var(--plum-s);stroke:var(--plum-e);stroke-width:2.5;transition:fill .08s}
+.gf.g1{fill:var(--rose-s);stroke:var(--rose-e)}
+.gf.lit{fill:var(--gold-e);stroke:var(--gold)}
+.gn{font-size:34px;fill:var(--ink);pointer-events:none}
+.ar{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .08s}
+.ar.d{stroke:var(--rose)} .ar.u{stroke:var(--plum)} .ar.r{stroke:var(--green)}
+.ar.lit{stroke:var(--gold-d);stroke-width:11}
+.al{font-size:17px;fill:var(--ink-2);text-anchor:middle}
+.cnt{font-size:26px;fill:var(--ink-3);text-anchor:middle} .cnt.s{fill:var(--plum-d)} .cnt.lit{fill:var(--gold-d)}
+.ev{fill:var(--plum-e);stroke:var(--plum);stroke-width:3;transition:fill .08s}
+.ev.soft{fill:var(--plum-s)} .ev.lit{fill:var(--gold-e);stroke:var(--gold-d)}
+.ev.ok{fill:var(--green-e);stroke:var(--green)}
+.rest{fill:none;stroke:var(--ink-3);stroke-width:2.5;stroke-dasharray:8 7}
+.rtx{font-size:22px;fill:var(--ink-3);text-anchor:middle}
+.gl{fill:var(--ink);stroke:var(--ink)} .glf{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.miss{fill:var(--gold-s);stroke:var(--gold);stroke-width:3.5;stroke-dasharray:9 7}
+.missq{font-size:44px;fill:var(--gold-d);text-anchor:middle}
+.rn{fill:var(--plum);stroke:var(--plum-d);stroke-width:2}
+.rbar{stroke:var(--ink-2);stroke-width:3}
+.rgrp{stroke:var(--edge-d);stroke-width:2;stroke-dasharray:5 7}
+.rl{font-size:19px;fill:var(--ink-3);text-anchor:middle}
+/* Isınma */
+.warm{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)}
+/* Keşfet */
+.discover{grid-template-columns:1.3fr 1fr}
+.rcol{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.05fr);gap:1.1rem;min-height:0}
+.bigtap{min-height:4.6rem;border-radius:var(--r);background:var(--rose);color:#fff;box-shadow:0 6px 0 var(--rose-d);font-weight:900;font-size:1.35rem;padding:0 1.4rem;transition:transform .06s,box-shadow .06s;flex:none}
+.bigtap:active{transform:translateY(5px);box-shadow:0 1px 0 var(--rose-d)}
+.reg{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;flex:none}
+.regb{min-height:3.6rem;border-radius:var(--r-sm);background:#fff;border:2px solid var(--plum-e);box-shadow:0 4px 0 var(--plum-e);font-weight:900;font-size:1.05rem;transition:transform .08s,box-shadow .08s}
+.regb.on{background:var(--plum);border-color:var(--plum);box-shadow:0 4px 0 var(--plum-d);color:#fff}
+.regb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--plum-e)}
+.note-s{font-size:.9rem;font-weight:800;color:var(--ink-2);line-height:1.3}
+/* Uygulayalım: kalıp seçici */
+.compose{grid-template-columns:1.5fr 1fr}
+.kal{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;flex:none}
+.kb{min-height:3.4rem;border-radius:var(--r-sm);background:#fff;border:2px solid var(--plum-e);box-shadow:0 4px 0 var(--plum-e);font-weight:900;font-size:1rem;transition:transform .08s,box-shadow .08s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;line-height:1.1}
+.kb small{font-size:.74rem;color:var(--ink-2);font-weight:800}
+.kb.on{background:var(--plum);border-color:var(--plum);box-shadow:0 4px 0 var(--plum-d);color:#fff} .kb.on small{color:#fff}
+.kb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--plum-e)}
+/* Uygulayalım */
+.compose{grid-template-columns:1.5fr 1fr}
+.prog{display:flex;gap:.45rem;padding:.35rem .6rem;border-radius:999px;background:var(--cream);border:2px solid var(--edge)}
+.prog i{width:1.25rem;height:1.25rem;border-radius:50%;background:var(--edge);transition:all .15s}
+.prog i.cur{background:var(--rose);transform:scale(1.25)} .prog i.ok{background:var(--green)}
+.statusrow{display:flex;align-items:center;gap:.6rem;flex:none;flex-wrap:wrap}
+.pads{display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:.6rem;flex:1;min-height:0}
+.pad{--pc:var(--plum);--pd:var(--plum-d);--ps:var(--plum-s);display:flex;align-items:center;gap:.9rem;padding:.4rem 1rem;border-radius:var(--r);background:var(--ps);border:2px solid var(--pc);box-shadow:0 6px 0 var(--pd);text-align:left;min-height:0;transition:transform .06s,box-shadow .06s,background .1s}
+.pad.p1{--pc:var(--rose);--pd:var(--rose-d);--ps:var(--rose-s)} .pad.p2{--pc:var(--green);--pd:var(--green-d);--ps:var(--green-s)}
+.pad:active,.pad.hit{transform:translateY(5px) scale(.98);box-shadow:0 1px 0 var(--pd);background:var(--pc)}
+.pad.hit b,.pad.hit span{color:#fff}
+.pad .pic{width:3.4rem;height:3.4rem;border-radius:50%;background:var(--pc);display:grid;place-items:center;flex:none;box-shadow:0 3px 0 var(--pd)}
+.pad .pic svg{width:2rem;height:2rem}
+.pad b{display:block;font-size:1.3rem} .pad span{font-size:.92rem;font-weight:800;color:var(--ink-2)}
+.pad.bad{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ctl-lbl{font-size:.8rem;font-weight:900;letter-spacing:.1em;color:var(--ink-2)}
+.stars{display:flex;gap:.2rem} .stars svg{width:1.9rem;height:1.9rem}
+.medal-row{flex:none;display:flex;align-items:center;gap:.8rem;padding:.5rem .8rem;border-radius:var(--r-sm);background:var(--gold-s);border:2px solid var(--gold-e)}
+.medal-row b{font-size:1.05rem}
+.btnrow{display:flex;gap:.6rem;flex:none;flex-wrap:wrap;align-items:center}
+/* Oyun */
+.game{grid-template-rows:auto minmax(0,1fr);gap:.9rem}
+.game-top{display:flex;gap:1rem;align-items:center}
+.arena{gap:.65rem}
+.round-info{display:flex;align-items:center;gap:.7rem;flex:none}
+.found{font-weight:900;color:var(--ink-2);font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gq{font-size:1.4rem;font-weight:900;line-height:1.3;color:var(--ink);flex:none} .gq b{color:var(--rose)}
+.center-row{display:flex;gap:.8rem;justify-content:center;align-items:center;flex:none;flex-wrap:wrap}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;flex:none}
+.opt{min-height:4.3rem;border-radius:var(--r);background:#fff;border:2px solid var(--edge);box-shadow:0 5px 0 var(--edge-d);padding:.5rem 1rem;text-align:left;display:flex;gap:.9rem;align-items:center;transition:transform .08s,box-shadow .08s,background .2s}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge-d)}
+.opt .no{width:2.7rem;height:2.7rem;border-radius:13px;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem;flex:none;box-shadow:0 3px 0 var(--plum-d)}
+.opt:nth-child(2) .no{background:var(--rose);box-shadow:0 3px 0 var(--rose-d)} .opt:nth-child(3) .no{background:var(--green);box-shadow:0 3px 0 var(--green-d)}
+.opt:nth-child(4) .no{background:var(--gold);box-shadow:0 3px 0 var(--gold-d)}
+.opt .tx{font-weight:900;font-size:1.18rem;line-height:1.25}
+.opt.ok{background:var(--green-s);border-color:var(--green);box-shadow:0 5px 0 var(--green-d)} .opt.ok .no{background:var(--green)}
+.opt.bad{background:var(--err-s);border-color:var(--err);box-shadow:0 5px 0 var(--err-d)} .opt.bad .no{background:var(--err)}
+.why{flex:none;text-align:center;font-weight:900;font-size:1.05rem;color:var(--green-d);min-height:1.4rem}
+/* Pekiştir */
+.review{grid-template-columns:1.35fr 1fr}
+.qprog{display:flex;gap:.35rem;align-items:center}
+.qprog i{width:1.1rem;height:1.1rem;border-radius:50%;background:var(--edge)}
+.qprog i.cur{background:var(--rose);transform:scale(1.2)} .qprog i.ok{background:var(--green)} .qprog i.no{background:var(--err)}
+.qbig{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:4.4rem;font-weight:900;color:var(--plum-e)}
+.sumgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.6rem}
+.sumt{--sc:var(--plum);--ss:var(--plum-s);border-radius:var(--r-sm);background:var(--ss);border:2px solid var(--sc);padding:.5rem .75rem;display:flex;flex-direction:column;gap:.2rem;min-height:0;overflow:hidden;text-align:left;cursor:pointer}
+.sumt .ic{width:2.3rem;height:2.3rem;border-radius:11px;background:var(--sc);display:grid;place-items:center;flex:none;color:#fff;font-weight:900;font-size:.9rem}
+.sumt b{font-size:1.12rem} .sumt span.d{font-size:.98rem;font-weight:800;color:var(--ink-2);line-height:1.25}
+.sm-rose{--sc:var(--rose);--ss:var(--rose-s)} .sm-green{--sc:var(--green);--ss:var(--green-s)} .sm-gold{--sc:var(--gold);--ss:var(--gold-s)}
+.ftable{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.ftable div{padding:.4rem .7rem;border-radius:var(--r-sm);background:var(--cream);border:2px solid var(--edge);font-weight:800;font-size:.92rem;color:var(--ink-2);line-height:1.2;cursor:pointer}
+.ftable b{display:block;color:var(--ink);font-size:1rem}
+.done-banner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6rem}
+.done-banner .medal{width:6rem;height:6rem;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 6px 0 var(--gold-d)}
+.done-banner .medal svg{width:3.6rem;height:3.6rem}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== ÜST BAR ===== -->
+  <header class="topbar">
+    <a class="badge" href="../index.html" title="Ana sayfaya dön">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5a2.6 2.6 0 1 1-2.6-2.6A2.6 2.6 0 0 1 9 18.5Zm0 0V5.2l10-2v12.3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.4" cy="15.5" r="2.6" stroke="#fff" stroke-width="2.4"/></svg></span>
+      <span class="bt">Müzik<br>Atölyesi</span>
+      <span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </a>
+    <div class="titles">
+      <h1>Dokuz Sekizlik (9/8'lik) Aksak Ölçü</h1>
+      <div class="subtitle">2 + 2 + 2 + 3 Gruplarını Vur, Aksak Ritmi Yakala! <b>•</b> Vuruş Okları, Yöre Ritimleri ve Ezgiler</div>
+    </div>
+    <div class="tools">
+      <button class="chip-btn stop-all" id="stopAll" title="Çalan sesi durdur (Esc)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>Durdur
+      </button>
+      <button class="chip-btn" id="fsBtn" title="Tam ekran (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+      <button class="piano-fab" id="pianoFab" title="Piyano (P)" aria-label="Piyano">
+        <span class="pk"><i></i><i></i><i></i><i></i><i></i><b style="left:22%"></b><b style="left:41%"></b><b style="left:79%"></b></span>
+        <span>Piyano</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== DERS AKIŞI ===== -->
+  <nav class="steps" id="steps"></nav>
+
+  <!-- ===== SAHNELER ===== -->
+  <main class="stage" id="stage">
+    <!-- 1. ISINMA -->
+    <section class="scene" data-scene="0">
+      <div class="grid warm">
+        <div class="card think band">
+          <div class="tk-l">
+            <div class="kicker k-gold">Düşünelim – Bulalım</div>
+            <h2>7/8'i Hatırla, 9/8'i Keşfet!</h2>
+            <p>7/8'lik ölçüyü yenisiyle karşılaştıralım.</p>
+          </div>
+          <div class="qs">
+            <div class="qbox"><span class="qm">?</span><div class="big-q">7/8'lik ölçüde sekizlikler hangi gruplara ayrılıyordu?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">9 sekizliği hangi 2'li ve 3'lü gruplarla vurabiliriz?</div></div>
+          </div>
+        </div>
+        <div class="card c-rose">
+          <div class="rowhead"><div><div class="kicker k-rose">Hatırlayalım</div><h2>7/8'lik Ölçü: 2 + 2 + 3</h2></div><span class="pill rose">7 sekizlik</span></div>
+          <div class="svgbox inset" id="w7"></div>
+          <div class="rowfoot"><div class="say" id="w7s" style="font-size:1.08rem">İki tane 2'li, bir tane 3'lü grup var.</div><button class="btn rose" id="w7b" data-primary></button></div>
+        </div>
+        <div class="card c-plum">
+          <div class="rowhead"><div><div class="kicker">Yeni Ölçü</div><h2>9/8'lik Ölçü: 2 + 2 + 2 + 3</h2></div><span class="pill gold">9 sekizlik</span></div>
+          <div class="svgbox inset" id="w9"></div>
+          <div class="rowfoot"><div class="say" id="w9s" style="font-size:1.08rem">Üç tane 2'li, bir tane 3'lü grup var.</div><button class="btn ghost" id="wAB"></button><button class="btn" id="w9b"></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KEŞFET -->
+    <section class="scene" data-scene="1">
+      <div class="grid discover">
+        <div class="card c-plum">
+          <div class="rowhead">
+            <div><div class="kicker">Vuruş Okları</div><h2>2 + 2 + 2 + 3 Oklarını Vur!</h2></div>
+            <span class="pill rose" id="kDir">Aşağı</span>
+          </div>
+          <div class="sub">2'li grup: <b>Aşağı – Yukarı</b> · 3'lü grup: <b>Aşağı – Sağa – Yukarı</b>. Her grubun ilk vuruşu güçlüdür.</div>
+          <div class="svgbox inset" id="kBox"></div>
+          <div class="rowfoot">
+            <div class="say" id="kSay" style="font-size:1.08rem">Dinle ya da büyük düğmeyle sen vur!</div>
+            <button class="bigtap" id="kTap">Vur: Aşağı</button>
+            <button class="btn rose" id="kPlay" data-primary></button>
+          </div>
+        </div>
+        <div class="rcol">
+          <div class="card c-rose">
+            <div class="rowhead"><div><div class="kicker k-rose">Yöre Ritim Dokusu</div><h2>Marmara, Ege ve Akdeniz</h2></div></div>
+            <div class="reg" id="reg"></div>
+            <div class="note-s" id="regNote">9/8'lik eserlere çoğunlukla bu üç bölgemizde rastlanır. Bir bölgeye dokun, örnek ritim dokusunu dinle.</div>
+            <div class="svgbox inset" id="regBox"></div>
+          </div>
+          <div class="card c-gold">
+            <div class="rowhead"><div><div class="kicker k-gold">Ezgi Kesiti</div><h2>9/8'lik Ezgiler</h2></div>
+              <div class="seg" id="melSeg"><button data-m="dere" class="on">Dere Geliyor Dere</button><button data-m="hayat">Hayat Uyanıyor</button></div></div>
+            <div class="svgbox inset" id="melBox"></div>
+            <div class="rowfoot"><div class="say" id="melSay" style="font-size:1rem"></div><button class="btn gold" id="melPlay"></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. UYGULAYALIM -->
+    <section class="scene" data-scene="2">
+      <div class="grid compose">
+        <div class="card c-green">
+          <div class="rowhead">
+            <div><div class="kicker k-green">Altı Ritim Kalıbı</div><h2>Kalıbı Seç, Davul ve Kaşıkla Çaldır!</h2></div>
+            <div class="seg" id="tSeg"><button data-t="davul" class="on">Davul</button><button data-t="kasik">Kaşık</button><button data-t="both">İkisi Birlikte</button></div>
+          </div>
+          <div class="kal" id="kal"></div>
+          <div class="svgbox inset" id="tBox"></div>
+          <div class="rowfoot">
+            <div class="say" id="tSay" style="font-size:1.08rem"></div>
+            <button class="btn green" id="tPlay" data-primary></button>
+          </div>
+        </div>
+        <div class="card c-gold">
+          <div><div class="kicker k-gold">Eşlik Et</div><h2>Pedlerle Kalıba Eşlik Et</h2></div>
+          <div class="pads">
+            <button class="pad p0" data-p="0"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/></svg></span><div><b>Davul</b><span>Güçlü vuruş için</span></div></button>
+            <button class="pad p1" data-p="1"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 11 8a3 3 0 1 1 5 3L9 21"/><path d="M15 15l4 4"/></svg></span><div><b>Kaşık</b><span>Hafif vuruş için</span></div></button>
+            <button class="pad p2" data-p="2"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l5 4M20 8l-5 4M9 12l3 8 3-8"/><path d="M12 3v3"/></svg></span><div><b>Alkış</b><span>Ellerini çırp</span></div></button>
+          </div>
+          <div class="btnrow"><button class="btn xl" id="tRun" style="flex:1" data-primary2></button></div>
+          <div class="seg" id="tTempo"><button data-s=".3">Yavaş</button><button data-s=".24" class="on">Orta</button></div>
+          <div class="medal-row"><span class="stars" id="tStars"></span><b id="tMedal">Kalıbı çal, yıldız topla!</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OYUN -->
+    <section class="scene" data-scene="3">
+      <div class="grid game">
+        <div style="display:grid;gap:.8rem">
+          <div class="game-top">
+            <div><div class="kicker k-gold">Takım Yarışması</div><h2 id="gameTitle">Aksak Ritim Dedektifi</h2></div>
+            <div class="seg" id="gameSeg" style="margin-left:auto"><button data-g="mix" class="on">Karışık Tur</button><button data-g="ear">Ölçüyü Kulaktan Bul</button><button data-g="fill">Tartımı Tamamla</button></div>
+          </div>
+          <div class="teams" id="teams"></div>
+        </div>
+        <div class="card arena c-gold" id="arena"></div>
+      </div>
+    </section>
+
+    <!-- 5. PEKİŞTİR -->
+    <section class="scene" data-scene="4">
+      <div class="grid review">
+        <div class="card c-plum" id="quizCard"></div>
+        <div class="card c-rose">
+          <div class="kicker k-rose">Ders Özeti</div>
+          <h2>Dokuz Sekizlik Aksak Ölçü</h2>
+          <div class="sumgrid" id="sumgrid"></div>
+          <div class="ftable" id="ftable"></div>
+          <div class="medal-row"><span class="stars" id="qStars"></span><div><b id="qMedal">Aksak Ritim Dedektifi rozeti</b><div class="sub" id="qMedalSub">Testi bitir, yıldızlarını topla!</div></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">Mahmut Furkan Karakaya tarafından eğitim amaçlı hazırlanmıştır.</footer>
+</div>
+
+<!-- ===== SABİT PİYANO ===== -->
+<div class="piano-sheet" id="pianoSheet">
+  <div class="piano-head">
+    <span class="lbl"><i style="background:var(--rose)"></i><i style="background:var(--gold)"></i><i style="background:var(--green)"></i>Sınıf Piyanosu</span>
+    <button id="octDown">− Oktav</button><span class="oct" id="octLbl"></span><button id="octUp">+ Oktav</button>
+    <button id="nameTg" class="on">Nota Adları</button>
+    <button id="pianoClose" class="close">Kapat ✕</button>
+  </div>
+  <div class="keys" id="keys"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+window.PIANO_CONFIG = { start:60, span:19 };
+window.TEAMS_CONFIG = { count:2, teams:[
+    {nm:'Efeler',  no:'1. Takım', ic:'davul', t:'var(--rose)', td:'var(--rose-d)', hex:'var(--rose-d)'},
+    {nm:'Ozanlar', no:'2. Takım', ic:'saz',   t:'var(--plum)', td:'var(--plum-d)', hex:'var(--plum)'},
+]};
+</script>
+<script src="../ortak/motor.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   KONUYA ÖZEL BÖLÜM — Dokuz Sekizlik (9/8'lik) Aksak Ölçü
+   Zaman birimi: sekizlik "dilim". 9/8 = 2+2+2+3 · 7/8 = 2+2+3 · 4/4 = 2+2+2+2
+   ===================================================================== */
+Audio.setLevel('metro',.5);
+const W=760, G4=[2,2,2,2], G7=[2,2,3], G9=[2,2,2,3];
+const tot=G=>G.reduce((a,b)=>a+b,0);
+const starts=G=>{ let s=0; return G.map(g=>{ const a=s; s+=g; return a; }); };
+const allEighths=n=>[...Array(n)].map((_,k)=>[k,1]);
+const DIRN={d:'Aşağı',u:'Yukarı',r:'Sağa'};
+function dirOf(G,k){ const gs=starts(G); for(let gi=0;gi<G.length;gi++){ const a=gs[gi],g=G[gi]; if(k>=a&&k<a+g){ const j=k-a; return j===0?'d':j===g-1?'u':'r'; } } return 'd'; }
+/* Kitaptaki altı 9/8'lik ritim kalıbı: [başlangıç dilimi, uzunluk] */
+const R={
+  k1:{nm:'Kalıp 1', sub:'Dörtlükler', ev:[[0,2],[2,2],[4,2],[6,3]], say:'Üç dörtlük ve sonda noktalı dörtlük: 2 + 2 + 2 + 3.'},
+  k2:{nm:'Kalıp 2', sub:'Dörtlük + Sekizlik', ev:[[0,2],[2,1],[3,1],[4,2],[6,1],[7,1],[8,1]], say:'Dörtlükler arasında sekizlik çiftleri ve üçlü sekizlik var.'},
+  k3:{nm:'Kalıp 3', sub:'Sekizlik Çiftleri', ev:[[0,1],[1,1],[2,2],[4,1],[5,1],[6,3]], say:'Sekizlik çiftleri, dörtlük ve sonda noktalı dörtlük.'},
+  k4:{nm:'Kalıp 4', sub:'Dörtlük + Sus', ev:[[0,2],[4,2]], say:'Dörtlük sesler ve aralarda dörtlük suslar: sus da sayılır!'},
+  k5:{nm:'Kalıp 5', sub:'Sus + Sekizlik', ev:[[2,1],[3,1],[6,1],[7,2]], say:'Ölçü susla başlar; sekizlikler ve dörtlük susların arasında girer.'},
+  k6:{nm:'Kalıp 6', sub:'Noktalı Dörtlük', ev:[[0,3],[3,1],[4,2],[6,3]], say:'Noktalı dörtlükler 3 sekizlik uzunluğundadır.'},
+};
+const EAR={ m4:[[[0,2],[2,2],[4,2],[6,2]],[[0,2],[2,1],[3,1],[4,2],[6,2]],[[0,1],[1,1],[2,2],[4,2],[6,2]],[[0,2],[2,2],[4,1],[5,1],[6,2]]],
+  m7:[[[0,2],[2,2],[4,3]],[[0,2],[2,1],[3,1],[4,1],[5,1],[6,1]],[[0,1],[1,1],[2,2],[4,3]],[[0,2],[2,2],[4,1],[5,1],[6,1]]],
+  m9:[R.k1.ev,R.k2.ev,R.k3.ev,R.k6.ev] };
+const MET={ m4:{G:G4,nm:'4/4 Düz'}, m7:{G:G7,nm:'7/8 Aksak (2+2+3)'}, m9:{G:G9,nm:'9/8 Aksak (2+2+2+3)'} };
+/* Ezgi kesitleri: [midi (0=sus), uzunluk (sekizlik)] */
+const MEL={
+  dere:{nm:'Dere Geliyor Dere', src:'Lüleburgaz türküsü · ilk 4 ölçü', bars:[
+    [[74,1],[76,1],[76,1],[76,1],[76,2],[72,1],[72,2]],
+    [[76,1],[74,1],[74,2],[72,1],[74,1],[71,1],[69,2]],
+    [[69,1],[71,1],[72,1],[74,1],[74,2],[71,1],[72,2]],
+    [[71,1],[69,1],[69,2],[69,5]]]},
+  hayat:{nm:'Hayat Uyanıyor', src:'9/8\'lik ezgi · ilk 3 ölçü', bars:[
+    [[0,1],[69,2],[69,1],[72,1],[71,1],[69,1],[69,1],[69,1]],
+    [[74,1],[74,1],[74,1],[72,1],[71,1.5],[72,.5],[74,1],[71,1],[74,1]],
+    [[72,4],[0,2],[0,3]]]},
+};
+const msTo=t=>Math.max(0,(t-Audio.now)*1000);
+const endAt=te=>Audio.later(()=>Audio.stopAll(),msTo(te)+350);
+
+/* ---------- Ölçü şeridi: grup çerçeveleri + vuruş okları + nota blokları + sayış ---------- */
+function meter(box,G,ev,o={}){
+  const N=tot(G), U=W/N, gs=starts(G), dy=o.compact?-176:0; let s='';
+  if(o.hide){ box.innerHTML='<svg viewBox="0 0 760 200"><text class="rtx" style="font-size:34px" x="380" y="110">Dinle, say ve karar ver</text></svg>'; return {slot(){},evl(){},evok(){},clear(){}}; }
+  if(!o.compact){
+    G.forEach((g,gi)=>{ s+=`<g data-g="${gi}"><rect class="gf g${gi%2}" x="${gs[gi]*U+3}" y="4" width="${g*U-6}" height="56" rx="14"/><text class="gn" x="${(gs[gi]+g/2)*U}" y="44" text-anchor="middle">${g}</text></g>`; });
+    for(let k=0;k<N;k++){ const d=dirOf(G,k), cx=(k+.5)*U;
+      const p=d==='d'?`M${cx} 78V144M${cx-17} 124L${cx} 146L${cx+17} 124`:d==='u'?`M${cx} 146V80M${cx-17} 100L${cx} 78L${cx+17} 100`:`M${cx-26} 112H${cx+26}M${cx+8} 94L${cx+28} 112L${cx+8} 130`;
+      s+=`<path class="ar ${d}" data-k="${k}" d="${p}"/><text class="al" x="${cx}" y="170">${DIRN[d]}</text>`; } }
+  const cov=new Set(); ev.forEach(([a,l])=>{ for(let k=a;k<a+l;k++) cov.add(k); });
+  for(let k=0;k<N;){ if(cov.has(k)){ k++; continue; } let e=k; while(e<N&&!cov.has(e)) e++;
+    s+=`<rect class="rest" x="${k*U+4}" y="${184+dy}" width="${(e-k)*U-8}" height="72" rx="18"/><text class="rtx" x="${(k+e)/2*U}" y="${229+dy}">sus</text>`; k=e; }
+  const beam=new Set();
+  G.forEach((g,gi)=>{ const ids=ev.map((e,i)=>[e,i]).filter(([e])=>e[1]===1&&e[0]>=gs[gi]&&e[0]<gs[gi]+g); if(ids.length>=2){ ids.forEach(([e,i])=>beam.add(i)); const x1=(ids[0][0][0]+.5)*U+13, x2=(ids[ids.length-1][0][0]+.5)*U+13;
+    s+=`<rect class="gl" x="${x1-2}" y="${194+dy}" width="${x2-x1+4}" height="9" rx="3"/>`; } });
+  ev.forEach(([a,l],i)=>{ const cx=(a+.5)*U, acc=gs.includes(a);
+    s+=`<g data-i="${i}"><rect class="ev${acc?'':' soft'}" x="${a*U+4}" y="${184+dy}" width="${l*U-8}" height="72" rx="18"/><ellipse class="gl" cx="${cx}" cy="${238+dy}" rx="15" ry="11" transform="rotate(-20 ${cx} ${238+dy})"/><line class="gl" x1="${cx+13}" x2="${cx+13}" y1="${234+dy}" y2="${196+dy}" stroke-width="4"/>`+
+      (l===1&&!beam.has(i)?`<path class="glf" d="M${cx+13} ${196+dy}q20 8 14 26"/>`:'')+(l===3?`<circle class="gl" cx="${cx+31}" cy="${238+dy}" r="4.5"/>`:'')+'</g>'; });
+  gs.forEach((a,gi)=>{ for(let j=0;j<G[gi];j++) s+=`<text class="cnt${j===0?' s':''}" data-k="${a+j}" x="${(a+j+.5)*U}" y="${296+dy}">${j+1}</text>`; });
+  box.innerHTML=`<svg viewBox="0 0 760 ${o.compact?136:312}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+  const svg=box.firstChild; let last=-1;
+  const q=sel=>svg.querySelectorAll(sel);
+  return {
+    slot(k){ q('.lit.sl').forEach(n=>n.classList.remove('lit','sl')); if(k<0) return; last=k; q(`.ar[data-k="${k}"],.cnt[data-k="${k}"]`).forEach(n=>n.classList.add('lit','sl'));
+      let gi=0; gs.forEach((a,j)=>{ if(k>=a) gi=j; }); q(`[data-g="${gi}"] .gf`).forEach(n=>n.classList.add('lit','sl')); },
+    evl(i,on=true){ q(`[data-i="${i}"] .ev`).forEach(n=>n.classList.toggle('lit',on)); },
+    evok(i,c='ok'){ q(`[data-i="${i}"] .ev`).forEach(n=>n.classList.add(c)); },
+    clear(){ q('.lit').forEach(n=>n.classList.remove('lit','sl')); q('.ev.ok').forEach(n=>n.classList.remove('ok')); },
+  };
+}
+/* ---------- Çalma yardımcıları ---------- */
+function hit(kind,acc,t,v=1){
+  if(kind==='davul'){ acc?Audio.davul(t,.95*v,'perc'):Audio.darbuka('tek',t,.7*v,'perc'); }
+  else if(kind==='kasik') Audio.vurmali('kasik',t,(acc?1:.6)*v,'perc');
+  else { acc?Audio.davul(t,.95*v,'perc'):Audio.vurmali('kasik',t,.75*v,'perc'); } }
+function playM(G,ev,o={}){
+  const N=tot(G), gs=starts(G), sp=o.sp||.24, L=o.loops||2, t0=o.t0||Audio.now+.2;
+  for(let l=0;l<L;l++){ const bt=t0+l*N*sp;
+    if(o.pulse!==false) gs.forEach((a,gi)=>Audio.wood(bt+a*sp,a===0,'metro'));
+    if(o.m||o.onSlot) for(let k=0;k<N;k++) Audio.later(()=>{ o.m&&o.m.slot(k); o.onSlot&&o.onSlot(k); },msTo(bt+k*sp));
+    ev.forEach(([a,len],i)=>{ const t=bt+a*sp; if(o.sound!==false) hit(o.kind||'davul',gs.includes(a),t,o.vol||1);
+      Audio.later(()=>{ if(o.m){ o.m.evl(i,true); Audio.later(()=>o.m.evl(i,false),Math.max(120,len*sp*800)); } o.hit&&o.hit(i,l); },msTo(t)); }); }
+  return t0+L*N*sp;
+}
+/* ---------- Ezgi kesiti: piyano rulosu ---------- */
+function roll(box,mel,G,o={}){
+  const N=tot(G), gs=starts(G), T=N*mel.length, U=W/T; let s='', pos=0;
+  const mids=mel.flat().map(e=>e[0]).filter(Boolean), hi=Math.max(...mids), lo=Math.min(...mids), step=Math.min(22,120/Math.max(1,hi-lo)), H=o.h||230;
+  const y=m=>30+(hi-m)*step;
+  mel.forEach((bar,b)=>{ const x0=b*N*U;
+    gs.forEach((a,gi)=>{ if(gi>0) s+=`<line class="rgrp" x1="${x0+a*U}" x2="${x0+a*U}" y1="18" y2="${H-50}"/>`; });
+    s+=`<line class="rbar" x1="${x0}" x2="${x0}" y1="14" y2="${H-48}"/><text class="rl" x="${x0+8}" y="${H-12}" style="text-anchor:start">${b+1}. ölçü</text>`;
+    G.forEach((g,gi)=>{ s+=`<text class="rl" x="${x0+(gs[gi]+g/2)*U}" y="${H-30}">${o.hide&&o.hide.b===b&&o.hide.g===gi?'?':g}</text>`; });
+    let p=0; bar.forEach(([m,l],n)=>{ const a=p; p+=l; if(!m) return;
+      const gi=gs.reduce((r,v,j)=>a>=v?j:r,0);
+      if(o.hide&&o.hide.b===b&&o.hide.g===gi) return;
+      s+=`<rect class="rn" data-b="${b}" data-n="${n}" x="${x0+a*U+2}" y="${y(m)}" width="${Math.max(6,l*U-4)}" height="${Math.min(20,step-2)}" rx="6"/>`; });
+    if(o.hide&&o.hide.b===b){ const a=gs[o.hide.g], g=G[o.hide.g]; s+=`<rect class="miss" x="${x0+a*U+3}" y="16" width="${g*U-6}" height="${H-66}" rx="14"/><text class="missq" x="${x0+(a+g/2)*U}" y="${H/2-10}">?</text>`; }
+  });
+  s+=`<line class="rbar" x1="${W-1}" x2="${W-1}" y1="14" y2="${H-48}"/>`;
+  box.innerHTML=`<svg viewBox="0 0 760 ${H}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+  const svg=box.firstChild;
+  return { lit(b,n,on=true){ svg.querySelectorAll(`.rn[data-b="${b}"][data-n="${n}"]`).forEach(e=>e.classList.toggle('lit',on)); }, clear(){ svg.querySelectorAll('.rn.lit').forEach(e=>e.classList.remove('lit')); } };
+}
+function playMel(mel,G,o={}){
+  const N=tot(G), gs=starts(G), sp=o.sp||.26, t0=o.t0||Audio.now+.2; let t=t0;
+  mel.forEach((bar,b)=>{ const bt=t0+b*N*sp; let p=0;
+    if(o.under!==false) gs.forEach(a=>Audio.darbuka(a===0?'dum':'tek',bt+a*sp,a===0?.5:.3,'perc'));
+    bar.forEach(([m,l],n)=>{ const at=bt+p*sp; p+=l;
+      if(m && !(o.skip&&o.skip(b,n,p-l))){ Audio.piano(m,at,l*sp*.95,.8,'melody'); if(o.r){ Audio.later(()=>{ o.r.lit(b,n,true); Audio.later(()=>o.r.lit(b,n,false),Math.max(120,l*sp*900)); },msTo(at)); } } }); });
+  return t0+mel.length*N*sp;
+}
+
+/* ---------- 1) ISINMA: 7/8 ile 9/8'i karşılaştır ---------- */
+(function warm(){
+  const m7=meter($('#w7'),G7,allEighths(7),{}), m9=meter($('#w9'),G9,allEighths(9),{});
+  const tick=(m,i)=>{ m.evl(i,true); Audio.later(()=>m.evl(i,false),170); };
+  soundButton($('#w7b'),'7/8 Dinle',d=>{ Audio.begin(()=>{ m7.clear(); d(); }); endAt(playM(G7,allEighths(7),{m:m7,loops:3,sp:.28,hit:i=>{ } })); });
+  soundButton($('#w9b'),'9/8 Dinle',d=>{ Audio.begin(()=>{ m9.clear(); d(); }); endAt(playM(G9,allEighths(9),{m:m9,loops:3,sp:.28})); });
+  soundButton($('#wAB'),'Art Arda Dinle',d=>{ Audio.begin(()=>{ m7.clear(); m9.clear(); $('#w9s').textContent='Üç tane 2\'li, bir tane 3\'lü grup var.'; d(); });
+    $('#w7s').textContent='Önce 7/8: 2 + 2 + 3'; const t1=playM(G7,allEighths(7),{m:m7,loops:2,sp:.28});
+    Audio.later(()=>{ m7.clear(); $('#w9s').textContent='Şimdi 9/8: 2 + 2 + 2 + 3 — bir 2\'li grup daha!'; },msTo(t1));
+    endAt(playM(G9,allEighths(9),{m:m9,loops:2,sp:.28,t0:t1+.15})); });
+})();
+
+/* ---------- 2) KEŞFET: vuruş okları, yöre dokusu, ezgi kesitleri ---------- */
+(function discover(){
+  const N=9, evs=allEighths(N), mk=meter($('#kBox'),G9,evs,{}), say=$('#kSay'), dirP=$('#kDir'), tapB=$('#kTap');
+  const dtxt=k=>DIRN[dirOf(G9,k)];
+  soundButton($('#kPlay'),'Okları Dinle',d=>{ Audio.begin(()=>{ mk.clear(); d(); });
+    endAt(playM(G9,evs,{m:mk,loops:3,sp:.3,onSlot:k=>{ dirP.textContent=dtxt(k); say.textContent=k===6?'3\'lü grup: Aşağı – Sağa – Yukarı':k===0?'Ölçü başı: güçlü vuruş!':''; }})); });
+  let tk=0, rt=null; const lbl=()=>tapB.textContent='Vur: '+dtxt(tk);
+  tapB.onclick=()=>{ if(Audio.active) Audio.stopAll(); clearTimeout(rt); const k=tk; mk.slot(k); dirP.textContent=dtxt(k); hit('davul',starts(G9).includes(k),Audio.now); tk=(tk+1)%N; lbl();
+    if(tk===0){ say.textContent='Ölçü tamam: 2 + 2 + 2 + 3!'; sparkle(tapB,10); Audio.bell(84,null,.5,.08); rt=setTimeout(()=>mk.slot(-1),700); } else say.textContent='Sıradaki ok: '+dtxt(tk); };
+  lbl();
+  /* Yöre ritim dokusu */
+  const REG=[['Marmara','k2','davul'],['Ege','k6','kasik'],['Akdeniz','k3','both']]; let cur=REG[0], mr;
+  const reg=$('#reg');
+  const show=r=>{ cur=r; mr=meter($('#regBox'),G9,R[r[1]].ev,{compact:true}); $$('.regb',reg).forEach(b=>b.classList.toggle('on',b.dataset.r===r[0]));
+    $('#regNote').textContent=`${r[0]} için örnek ritim dokusu: ${R[r[1]].nm} — ${R[r[1]].sub}. Yörelerde 9/8 farklı biçimlerde çalınır.`; };
+  REG.forEach(r=>{ const b=el('button','regb',r[0]); b.dataset.r=r[0]; b.onclick=()=>{ show(r); if(Audio.active) Audio.stopAll(); Audio.begin(()=>mr.clear()); endAt(playM(G9,R[r[1]].ev,{m:mr,kind:r[2],loops:3,sp:.24})); }; reg.appendChild(b); });
+  show(REG[0]);
+  /* Ezgi kesitleri */
+  let key='dere', rl; const melSay=$('#melSay');
+  const drawMel=()=>{ rl=roll($('#melBox'),MEL[key].bars,G9,{}); melSay.textContent=MEL[key].nm+' · '+MEL[key].src; };
+  $$('#melSeg button').forEach(b=>b.onclick=()=>{ Audio.stopAll(); key=b.dataset.m; $$('#melSeg button').forEach(x=>x.classList.toggle('on',x===b)); drawMel(); });
+  soundButton($('#melPlay'),'Ezgiyi Dinle',d=>{ Audio.begin(()=>{ rl.clear(); d(); }); endAt(playMel(MEL[key].bars,G9,{r:rl})); });
+  drawMel();
+})();
+
+/* ---------- 3) UYGULAYALIM: altı kalıbı çaldır, pedlerle eşlik et ---------- */
+const Apply=(function apply(){
+  let cur='k1', kind='davul', sp=.24, m, run=null;
+  const say=$('#tSay'), box=$('#tBox'), padEls=$$('.pad'), stars=n=>$('#tStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#CA8A04':'#EEDDBB')).join('');
+  const draw=()=>{ m=meter(box,G9,R[cur].ev,{}); say.textContent=R[cur].nm+': '+R[cur].say; $$('.kb',$('#kal')).forEach(b=>b.classList.toggle('on',b.dataset.k===cur)); stars(0); $('#tMedal').textContent='Kalıbı çal, yıldız topla!'; };
+  Object.keys(R).forEach(k=>{ const b=el('button','kb',`${R[k].nm}<small>${R[k].sub}</small>`); b.dataset.k=k; b.onclick=()=>{ stopAllAudio(); cur=k; draw(); }; $('#kal').appendChild(b); });
+  $$('#tSeg button').forEach(b=>b.onclick=()=>{ $$('#tSeg button').forEach(x=>x.classList.toggle('on',x===b)); kind=b.dataset.t; });
+  $$('#tTempo button').forEach(b=>b.onclick=()=>{ $$('#tTempo button').forEach(x=>x.classList.toggle('on',x===b)); sp=+b.dataset.s; });
+  soundButton($('#tPlay'),'Kalıbı Çaldır',d=>{ Audio.begin(()=>{ m.clear(); d(); }); endAt(playM(G9,R[cur].ev,{m,kind,loops:3,sp})); });
+  const PS=[t=>Audio.davul(t,.95,'perc'),t=>Audio.vurmali('kasik',t,.9,'perc'),t=>Audio.perc('clap',t,.95,'perc')];
+  function tap(pi){ const pe=padEls[pi]; pe.classList.add('hit'); setTimeout(()=>pe.classList.remove('hit'),130); PS[pi](Audio.now);
+    if(!run||!Audio.active) return; const rel=(Audio.now-run.t0)/sp; let b=null;
+    R[cur].ev.forEach(([a],i)=>{ for(let l=0;l<run.L;l++){ if(run.res[l][i]!=null) continue; const d=Math.abs(rel-(l*9+a)); if(d<=.9&&(!b||d<b.d)) b={l,i,d}; } });
+    if(b){ run.res[b.l][b.i]=true; m.evok(b.i); } }
+  padEls.forEach((pe,k)=>pe.addEventListener('pointerdown',e=>{ e.preventDefault(); tap(k); }));
+  soundButton($('#tRun'),'Eşlikle Vur',d=>{
+    const ev=R[cur].ev, L=2, tc=Audio.now+.2, t0=tc+9*sp; Audio.begin(()=>{ run=null; d(); }); m.clear();
+    for(let k=0;k<9;k++){ const gsx=starts(G9); Audio.wood(tc+k*sp,gsx.includes(k)&&k===0,'metro'); if(gsx.includes(k)) Audio.wood(tc+k*sp,k===0,'metro'); }
+    Audio.later(()=>say.textContent='Sayıyoruz: 1-2 | 1-2 | 1-2 | 1-2-3',msTo(tc));
+    Audio.later(()=>say.textContent='Şimdi vur! İstediğin pedi kullan.',msTo(t0));
+    run={t0,L,res:[0,1].map(()=>[])};
+    const te=playM(G9,ev,{loops:L,sp,t0,vol:.4,pulse:true,hit:(i,l)=>{ if(i===0&&l>0) m.clear(); }});
+    Audio.later(()=>{ const ok=run.res.flat().filter(Boolean).length, tot2=L*ev.length, n=ok/tot2>=.85?3:ok/tot2>=.55?2:ok>0?1:0;
+      stars(n); $('#tMedal').textContent=`${ok} / ${tot2} vuruş yerinde`; say.textContent=n===3?'Harika! Aksak ritmi tam zamanında vurdun.':'Bir daha dene: 2-2-2-3 gruplarını say!'; if(n===3){ Audio.fanfare(); sparkle($('#tStars'),14); }
+      Audio.stopAll(); },msTo(te)+250); });
+  draw();
+  return { get run(){ return run; }, get cur(){ return cur; }, get sp(){ return sp; }, padEls };
+})();
+
+/* ---------- 4) OYUN: Aksak Ritim Dedektifi ---------- */
+const Game=(()=>{
+  const arena=$('#arena'); let qn=0, mode='mix', lastK=null, curRight=null;
+  Teams.render();
+  const turnTxt=()=>`Sıra: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b>`;
+  Bus.on('turn',()=>{ const t=$('#gTurn'); if(t) t.innerHTML=turnTxt()+(t.dataset.x||''); });
+  $$('#gameSeg button').forEach(b=>b.onclick=()=>{ $$('#gameSeg button').forEach(x=>x.classList.toggle('on',x===b)); mode=b.dataset.g; qn=0; next(); });
+  const header=(label)=>el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="pill gold">${label}</span><span class="found" id="gTurn" data-x=" · ilk denemede +2, sonra +1">${turnTxt()} · ilk denemede +2, sonra +1</span>`);
+  function choices(opts,right,onRight){
+    curRight=right; let tries=0, done=false; const o=el('div','opts'); const st={fin:false};
+    opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
+      b.onclick=()=>{ if(done||b.classList.contains('bad')) return;
+        if(t===right){ done=true; b.classList.add('ok'); Teams.award(tries===0?2:1); correct(b,tries===0?'Süper! +2':'Doğru! +1'); onRight&&onRight(); st.fin=true; setTimeout(()=>Teams.next(),900); }
+        else { tries++; b.classList.add('bad'); Teams.next(); wrong(b,'Diğer takım denesin!'); } };
+      o.appendChild(b); });
+    return {o,st};
+  }
+  function next(){ stopAllAudio(); qn++; const kind=mode==='mix'?(Math.random()<.6?'ear':'fill'):mode; $('#gameTitle').textContent=kind==='ear'?'Ölçüyü Kulaktan Bul':'Tartımı Tamamla'; kind==='ear'?earQ():fillQ(); }
+  function nextBtn(st){ const b=el('button','btn ghost','Yeni Soru →'); b.onclick=()=>{ if(!st.fin) Teams.next(); next(); }; return b; }
+  /* a) ölçüyü kulaktan bul */
+  function earQ(){
+    let mk; do{ mk=pick(['m4','m7','m9','m9']); }while(mk===lastK&&Math.random()<.7); lastK=mk;
+    const ev=pick(EAR[mk]), {G,nm}=MET[mk]; arena.innerHTML='';
+    const box=el('div','svgbox inset'), why=el('div','why',''); let m=meter(box,G,ev,{hide:true});
+    const snd=el('button','btn rose'); snd.dataset.primary='';
+    soundButton(snd,'Ritmi Dinle',d=>{ Audio.begin(()=>{ m.clear(); d(); }); endAt(playM(G,ev,{m,loops:3,sp:.26,kind:'both',pulse:false})); });
+    const ch=choices(Object.values(MET).map(x=>x.nm),nm,()=>{ stopAllAudio(); m=meter(box,G,ev,{}); why.textContent=`Gruplar: ${G.join(' + ')} = ${tot(G)} sekizlik`; });
+    ch.o.style.gridTemplateColumns='repeat(3,1fr)';
+    const row=el('div','center-row'); row.append(snd,nextBtn(ch.st));
+    arena.append(header('Ölçüyü Kulaktan Bul'),el('div','gq','Güçlü vuruşları say: bu ritim <b>hangi ölçüde</b>?'),box,ch.o,why,row);
+    setTimeout(()=>{ if(Flow.cur===3&&!Audio.active&&snd.isConnected) snd.click(); },450);
+  }
+  /* b) Dere Geliyor Dere tartımını tamamla */
+  const POOLF=[['dere',0],['dere',1],['dere',2],['hayat',1]];
+  function fillQ(){
+    const [key,b]=pick(POOLF), g=rnd(4), bar=MEL[key].bars[b]; arena.innerHTML='';
+    const box=el('div','svgbox inset'), why=el('div','why','');
+    let r=roll(box,[bar],G9,{hide:{b:0,g}});
+    const gs=starts(G9), skip=(bb,n,p)=>p>=gs[g]&&p<gs[g]+G9[g];
+    const snd=el('button','btn rose'); snd.dataset.primary='';
+    soundButton(snd,'Ezgiyi Dinle',d=>{ Audio.begin(()=>{ r.clear(); d(); }); endAt(playMel([bar],G9,{skip,r,sp:.3})); });
+    const right=G9[g]+' sekizlik';
+    const ch=choices(['2 sekizlik','3 sekizlik','4 sekizlik'],right,()=>{ stopAllAudio(); r=roll(box,[bar],G9,{}); why.textContent=`Boşluk ${G9[g]} sekizliktir: 2 + 2 + 2 + 3 = 9`; Audio.begin(()=>{}); endAt(playMel([bar],G9,{r,sp:.3})); });
+    ch.o.style.gridTemplateColumns='repeat(3,1fr)';
+    const row=el('div','center-row'); row.append(snd,nextBtn(ch.st));
+    arena.append(header('Tartımı Tamamla'),el('div','gq',`<b>${MEL[key].nm}</b> ezgisinin ${b+1}. ölçüsünde <b>boş kalan grup</b> kaç sekizliktir?`),box,ch.o,why,row);
+  }
+  return { start(){ qn=0; next(); }, started:false, get right(){ return curRight; } };
+})();
+
+/* ---------- 5) PEKİŞTİR: çıkış testi ve özet ---------- */
+const Review=(function review(){
+  const POOL=[
+    {q:'9/8\'lik ölçüde bir ölçüde kaç sekizlik değerinde nota veya sus bulunur?', a:'9', o:['7','8','6']},
+    {q:'9/8\'lik aksak ölçü hangi gruplardan oluşur?', a:'2 + 2 + 2 + 3', o:['2 + 2 + 3','3 + 3 + 3 + 3','4 + 5']},
+    {q:'3\'lü grupta el vuruşu hangi yönlerdedir?', a:'Aşağı – Sağa – Yukarı', o:['Aşağı – Yukarı','Yukarı – Aşağı – Sağa','Sağa – Sola – Aşağı']},
+    {q:'9/8\'lik eserlere çoğunlukla Türkiye\'nin hangi kesimlerinde rastlanır?', a:'Marmara, Ege ve Akdeniz', o:['Doğu Anadolu ve Karadeniz','Yalnızca İç Anadolu','Güneydoğu Anadolu ve Karadeniz']},
+    {q:'7/8\'lik ölçü ile 9/8\'lik ölçü arasındaki fark hangisidir?', a:'9/8\'de bir tane daha 2\'li grup vardır', o:['9/8\'de 3\'lü grup yoktur','7/8\'de dört grup vardır','İkisi de aynı gruplardan oluşur']},
+    {q:'Hangi dizilim 9/8\'lik ölçüye aittir?', a:'2 + 2 + 2 + 3', o:['2 + 2 + 3','2 + 2 + 2 + 2','3 + 4']},
+    {q:'Noktalı dörtlük nota 9/8\'lik ölçüde kaç sekizlik uzunluğundadır?', a:'3 sekizlik', o:['2 sekizlik','4 sekizlik','1 sekizlik']},
+    {q:'"Dere Geliyor Dere" türküsü hangi yöremize aittir?', a:'Lüleburgaz', o:['Isparta','Kayseri','Çankırı']},
+    {q:'Dinlediğiniz ritim hangi ölçüdedir?', ear:'m9', a:'9/8 aksak (2+2+2+3)', o:['7/8 aksak (2+2+3)','4/4 düz']},
+    {q:'Dinlediğiniz ritim hangi ölçüdedir?', ear:'m7', a:'7/8 aksak (2+2+3)', o:['9/8 aksak (2+2+2+3)','4/4 düz']},
+    {q:'Dinlediğiniz ritim hangi ölçüdedir?', ear:'m4', a:'4/4 düz', o:['7/8 aksak (2+2+3)','9/8 aksak (2+2+2+3)']},
+  ];
+  const card=$('#quizCard'), LEN=8; let qs,i,okN,res;
+  const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#CA8A04':'#EEDDBB')).join('');
+  const demo=(G,ev,loops=2)=>{ if(Audio.active){ stopAllAudio(); return; } Audio.begin(()=>{}); endAt(playM(G,ev,{loops,sp:.26,kind:'both'})); };
+  function start(){ qs=shuffle(POOL).slice(0,LEN).map(q=>({...q,opts:shuffle([q.a,...q.o])})); i=0; okN=0; res=[]; stars(0);
+    $('#qMedal').textContent='Aksak Ritim Dedektifi rozeti'; $('#qMedalSub').textContent='Testi bitir, yıldızlarını topla!'; draw(); }
+  function draw(){
+    const q=qs[i]; card.innerHTML='';
+    const pr=el('div','qprog'); for(let k=0;k<LEN;k++) pr.appendChild(el('i',k===i?'cur':res[k]===1?'ok':res[k]===0?'no':''));
+    const hd=el('div','rowhead',`<div><div class="kicker">Çıkış Testi</div><h2>Soru ${i+1} / ${LEN}</h2></div>`); hd.append(pr);
+    const vis=el('div','svgbox inset'); card.append(hd,el('div','gq',q.q),vis);
+    if(q.ear){ vis.innerHTML=`<div class="qbig" style="cursor:pointer"><span style="display:inline-flex;align-items:center;gap:1rem"><span style="width:4rem;height:4rem;display:inline-block">${ICON_PLAY}</span>Ritmi Dinle</span></div>`;
+      vis.onclick=()=>demo(MET[q.ear].G,pick(EAR[q.ear]),3); }
+    else vis.innerHTML='<div class="qbig">?</div>';
+    const why=el('div','why',''), o=el('div','opts');
+    q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
+      b.onclick=()=>{ if(res[i]!=null) return; const ok=t===q.a; res[i]=ok?1:0;
+        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu: '+q.a); }
+        nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
+      o.appendChild(b); });
+    if(q.opts.length<4) o.style.gridTemplateColumns=`repeat(${q.opts.length},1fr)`;
+    const nb=el('button','btn rose',i<LEN-1?'Sonraki Soru →':'Sonucu Gör ★'); nb.disabled=true; nb.dataset.primary='';
+    nb.onclick=()=>{ if(res[i]==null) return; stopAllAudio(); i++; i<LEN?draw():finish(); };
+    const row=el('div','center-row'); row.append(nb); card.append(o,why,row);
+  }
+  function finish(){
+    const n=okN>=8?3:okN>=6?2:1; stars(n);
+    $('#qMedal').textContent=['','Ritim Gözlemcisi','Aksak Ritim Dedektifi','Dokuz Sekizlik Ustası'][n]+' rozeti kazanıldı!'; $('#qMedalSub').textContent=`${okN} / ${LEN} doğru · ${n} yıldız`;
+    card.innerHTML='';
+    const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2rem">${okN} / ${LEN} doğru!</h2><p>Dokuz sekizliği 2 + 2 + 2 + 3 gruplarıyla vurduk.<br>7/8 ile 9/8'lik aksak ölçüleri kulakla ayırt ettik.</p>`);
+    const again=el('button','btn','Yeni Sorularla Çöz'); again.dataset.primary=''; again.onclick=start; ban.append(again); card.append(ban);
+    Audio.fanfare(); setTimeout(()=>sparkle(ban.querySelector('.medal'),18),50);
+  }
+  const SUM=[
+    {c:'', ic:'9/8', b:'9/8\'lik Ölçü', s:'Bir ölçüde dokuz sekizlik değerinde nota veya sus bulunur.', k:'k1'},
+    {c:'sm-rose', ic:'2+3', b:'2 + 2 + 2 + 3', s:'Üç tane 2\'li grup ve sonunda bir 3\'lü grup.', k:'k2'},
+    {c:'sm-gold', ic:'↓↑→', b:'Vuruş Okları', s:'2\'li: aşağı – yukarı. 3\'lü: aşağı – sağa – yukarı.', k:'k1'},
+    {c:'sm-green', ic:'Yö', b:'Yöreler', s:'Marmara, Ege ve Akdeniz kesimlerinde sık rastlanır.', k:'k6'},
+  ];
+  SUM.forEach(t=>{ const b=el('button','sumt '+t.c,`<span class="ic">${t.ic}</span><b>${t.b}</b><span class="d">${t.s}</span>`); b.onclick=()=>demo(G9,R[t.k].ev); $('#sumgrid').appendChild(b); });
+  Object.keys(R).forEach(k=>{ const d=el('div','',`<b>${R[k].nm}</b>${R[k].sub}`); d.onclick=()=>demo(G9,R[k].ev); $('#ftable').appendChild(d); });
+  start();
+  return { get q(){ return qs[i]; } };
+})();
+
+/* ---------- Ders akışını başlat ---------- */
+const Flow=buildSteps([
+  {label:'Isınma',      hint:'7/8 ve 9/8',        color:'rose',  icon:'ear'},
+  {label:'Keşfet',      hint:'Vuruş Okları',      color:'plum',  icon:'lab'},
+  {label:'Uygulayalım', hint:'Altı Ritim Kalıbı', color:'green', icon:'pen'},
+  {label:'Oyun',        hint:'Efeler – Ozanlar',  color:'gold',  icon:'game'},
+  {label:'Pekiştir',    hint:'Çıkış Testi',       color:'rose',  icon:'done'},
+],i=>{
+  if(i===3&&!Game.started){ Game.started=true; Game.start(); }
+  [40,360].forEach(ms=>setTimeout(()=>window.dispatchEvent(new Event('resize')),ms));
+});
+Flow.go(0);
+window.LessonFlow=Flow;
+
+</script>
+</body>
+</html>

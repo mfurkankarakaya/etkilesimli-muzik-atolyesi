@@ -1,0 +1,30 @@
+/* =====================================================================
+   MÜZİK ATÖLYESİ — 7. SINIF PALETİ · "Pudra Gül & Mürdüm Stüdyo"
+   Kullanım: <link rel="stylesheet" href="../ortak/temel.css"> + bu dosya
+   ===================================================================== */
+:root{
+  --bg:#FDF4F5;
+  --ink:#3B0A3F; --ink-2:#6E4A70; --ink-3:#A88AA9;
+  --card:#FFFFFF; --cream:#FFF8F9; --edge:#F2D8E0; --edge-d:#E2B9C7;
+  --plum:#701A75;  --plum-d:#4A0E4E;  --plum-s:#F7EAF7;  --plum-e:#DDB5E0;
+  --rose:#DB2777;  --rose-d:#9D174D;  --rose-s:#FCE7F3;  --rose-e:#F5A9CF;
+  --green:#059669; --green-d:#046C4C; --green-s:#D7F6E8; --green-e:#8EDDBF;
+  --gold:#D97706;  --gold-d:#9A5304;  --gold-s:#FEF1D6;  --gold-e:#F3C979;
+  --err:#BE123C;   --err-d:#881337;   --err-s:#FFE4E8;
+
+  /* Türetilmiş tonlar (temel.css bunları kullanır) */
+  --bg-a:#FBE3EC; --bg-b:#F3E3F4; --bg-c:#FEF0DC;
+  --pat-a:#701A75; --pat-a-o:.07; --pat-b:#DB2777; --pat-b-o:.08;
+  --eq-a:#FDE68A; --eq-b:#F9A8D4;
+  --sub-accent:var(--rose);
+  --fab-bg:linear-gradient(120deg,var(--plum) 0%,#A0287F 50%,var(--rose) 100%);
+  --fab-sh:var(--plum-d); --fab-glow:rgba(112,26,117,.7);
+  --fab-open-bg:linear-gradient(120deg,var(--rose),var(--gold)); --fab-open-sh:var(--rose-d);
+  --card-glow:rgba(112,26,117,.45);
+  --plum-sh:#C892CC; --rose-sh:#EE86B8; --green-sh:#5FCBA3; --gold-sh:#E4AD4C;
+  --sw-off:#E3CFD6; --sw-on-sh:#6FD0AB;
+  --sheet-bg:linear-gradient(#86278B,#3B0A3F); --sheet-line:var(--rose);
+  --wk-edge:#E9C6D6; --wk-face:#FDF0F4; --wk-in:#F2D8E0; --wk-nm:#2A0730; --wk-oc:#7A577C; --wk-down:#F9A8D4; --wk-lit:#F2B24A;
+  --bk-a:#6A3A6D; --bk-b:#2A0730; --bk-out:#3B0A3F; --bk-in:#1A0320; --bk-down:#F9A8D4; --bk-lit:#B56A04;
+  --spark-a:#FDE68A; --spark-b:#F9A8D4;
+}
