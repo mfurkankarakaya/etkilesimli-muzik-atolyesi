@@ -353,4 +353,5 @@ svg text{font-family:var(--font);font-weight:900}
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+.yatay-btn-ana svg { width: 18px; height: 18px; flex-shrink: 0; }
 
