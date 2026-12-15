@@ -371,3 +371,100 @@ svg text{font-family:var(--font);font-weight:900}
   }
 }
 
+
+/* =====================================================================
+   GÜVENLİ ALAN (çentik / kamera boşluğu) — masaüstünde env() = 0 olduğundan görünüm AYNI kalır
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.app{height:100dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
+.topbar,.steps,.scene{padding-left:max(1.4rem,env(safe-area-inset-left,0px));padding-right:max(1.4rem,env(safe-area-inset-right,0px))}
+.piano-sheet{padding-left:max(1.2rem,env(safe-area-inset-left,0px));padding-right:max(1.2rem,env(safe-area-inset-right,0px));padding-bottom:max(1.1rem,env(safe-area-inset-bottom,0px))}
+
+/* =====================================================================
+   MOBİL YATAY EVRENSEL DÜZEN — Samsung S24 FE ve benzeri (~900x400 CSS px)
+   Yalnızca kısa ekranlarda (max-height:460px) çalışır; 1920x1080 ve 1366x768 etkilenmez.
+   Ders dosyalarındaki satır içi <style> sonradan yüklendiği için .app önekiyle özgüllük artırıldı.
+   ===================================================================== */
+@media (max-height:460px){
+  /* 1) Üst başlık + sekme barı: dikey yer tasarrufu, alt açıklamalar gizli */
+  .app .topbar{min-height:0;gap:.5rem;padding:.2rem max(.6rem,env(safe-area-inset-right,0px)) .1rem max(.6rem,env(safe-area-inset-left,0px))}
+  .app .badge{padding:.2rem .45rem .2rem .3rem;gap:.35rem;border-radius:10px;box-shadow:0 3px 0 var(--plum-d)}
+  .app .badge .logo{width:1.7rem;height:1.7rem;border-radius:8px}
+  .app .badge .bt{display:none}
+  .app .eq{height:1.5rem;width:1.8rem;padding:.1rem;border-radius:6px;gap:.1rem}
+  .app .titles h1{font-size:1.4rem;line-height:1.05}
+  .app .titles .subtitle{display:none}
+  .app .tools{gap:.35rem}
+  .app .chip-btn,.app .stop-all{height:2rem;min-width:2rem;padding:0 .5rem;border-radius:10px;font-size:.86rem;box-shadow:0 3px 0 var(--edge-d)}
+  .app .stop-all{box-shadow:0 3px 0 var(--err-d)}
+  .app .chip-btn svg{width:1rem;height:1rem}
+  .app .piano-fab{height:2.1rem;padding:0 .55rem 0 .3rem;border-radius:11px;font-size:.9rem;gap:.35rem;box-shadow:0 3px 0 var(--fab-sh)}
+  .app .piano-fab .pk{width:1.7rem;height:1.4rem;border-radius:6px;padding:2px}
+  .app .steps{gap:.35rem;padding:.15rem max(.6rem,env(safe-area-inset-right,0px)) .3rem max(.6rem,env(safe-area-inset-left,0px))}
+  .app .step{min-height:0;height:2.1rem;padding:.1rem .4rem .1rem .25rem;gap:.3rem;border-radius:10px;box-shadow:0 3px 0 var(--edge-d)}
+  .app .step.on{transform:none;box-shadow:0 3px 0 var(--cd)}
+  .app .step .n{width:1.5rem;height:1.5rem;border-radius:7px}
+  .app .step .n svg{width:.95rem;height:.95rem}
+  .app .step .l{font-size:.95rem}
+  .app .step .m{display:none}
+  .app .footer{font-size:.68rem;line-height:1.1;padding:0 .5rem .1rem}
+  .toast{top:9%;padding:.35rem 1rem;font-size:1rem}
+  .piano-sheet{padding-top:.3rem;padding-bottom:max(.4rem,env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0}
+  .piano-head{margin-bottom:.3rem} .piano-head button{height:2.1rem;min-width:2.1rem;padding:0 .6rem;font-size:.8rem}
+  .keys{height:min(38vh,9rem)} .wkey .nm{font-size:.9rem} .wkey{padding-bottom:.4rem}
+
+  /* 2) Sahne ve kartlar: sıkı aralık + temiz iç kaydırma (içerik asla kesilmez) */
+  .app .scene{padding:.05rem max(.6rem,env(safe-area-inset-right,0px)) .3rem max(.6rem,env(safe-area-inset-left,0px))}
+  .app .grid{gap:.5rem}
+  .app .card{padding:.4rem .6rem;gap:.3rem;border-radius:12px;box-shadow:0 3px 0 var(--cs);
+    overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:var(--edge-d) transparent;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .app .card::-webkit-scrollbar{width:4px;height:4px}
+  .app .card::-webkit-scrollbar-thumb{background:var(--edge-d);border-radius:4px}
+  .app .svgbox{min-height:7rem}
+  .app .rowhead{gap:.5rem} .app .rowfoot{gap:.4rem;flex-wrap:wrap}
+  .app .btnrow,.app .center-row,.app .toolrow{flex-wrap:wrap;gap:.35rem}
+  .app .inset{border-width:1.5px}
+
+  /* 4) Kart içi tipografi: yaklaşık %14 kompakt */
+  .app .card h2{font-size:1.2rem;line-height:1.1}
+  .app .card h3,.app .card h4{font-size:12px!important;line-height:1.2!important;margin-bottom:2px!important}
+  .app .card p{font-size:10px!important;line-height:1.3!important;margin-bottom:3px!important}
+  .app .sub{font-size:.86rem;line-height:1.25}
+  .app .say{font-size:1.03rem;line-height:1.15} .app .say small{font-size:.8rem}
+  .app .kicker{font-size:.7rem;padding:.14rem .5rem;margin-bottom:.15rem;box-shadow:0 2px 0 var(--kd,var(--plum-d))}
+  .app .big-q{font-size:1.1rem;line-height:1.2}
+  .app .pill{font-size:.86rem;padding:.2rem .55rem}
+  .app .btn{min-height:2.6rem;padding:0 .9rem;font-size:.92rem;border-radius:11px;gap:.35rem;box-shadow:0 3px 0 var(--bd)}
+  .app .btn.xl{min-height:3rem;font-size:1.05rem;padding:0 1.1rem}
+  .app .btn svg{width:1.1rem;height:1.1rem}
+  .app .seg{padding:.15rem;gap:.15rem;border-radius:11px;flex-wrap:wrap}
+  .app .seg button{min-height:2rem;font-size:.84rem;padding:0 .5rem;border-radius:8px}
+  .app .toggle{min-height:2.3rem;font-size:.8rem;padding:.2rem .5rem}
+  .app .think.band{height:auto;min-height:0;padding:.25rem .6rem;gap:.6rem;box-shadow:0 3px 0 var(--plum-sh)}
+  .app .think.band .tk-l{flex-basis:16rem}
+  .app .think.band .tk-l h2{font-size:1.15rem}
+  .app .think.band .tk-l p{display:none}
+  .app .think.band .big-q{font-size:.92rem}
+  .app .think.band .qbox{padding:.2rem .5rem;gap:.4rem}
+  .app .think.band .qbox .qm{width:1.6rem;height:1.6rem;font-size:1rem;border-radius:8px}
+
+  /* 3) Takım skorbordu: ince kompakt şerit */
+  .app .teams{gap:.4rem;padding:0}
+  .app .team{padding:.15rem .5rem .15rem .3rem;gap:.35rem;border-radius:10px;box-shadow:0 3px 0 var(--td)}
+  .app .team .mascot{width:1.7rem;height:1.7rem;border-radius:8px}
+  .app .team .mascot svg{width:1.2rem;height:1.2rem}
+  .app .team .nm{font-size:.98rem} .app .team .nm small{display:none}
+  .app .team .tag{display:none}
+  .app .team .sc{font-size:1.6rem}
+  .app .team .adj{flex-direction:row;gap:.15rem}
+  .app .team .adj button{width:1.4rem;height:1.2rem;border-radius:6px;font-size:.8rem;line-height:1}
+  .app .team.turn{transform:none;box-shadow:0 3px 0 var(--td),0 0 0 2px #fff,0 0 0 4px var(--t)}
+
+  /* 3) Çoktan seçmeli şıklar: otomatik 2x2 */
+  .app .opts,.app .options,.app .choices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.35rem!important}
+  .app .opts>*,.app .options>*,.app .choices>*{min-width:0}
+  .app .opt{min-height:2.6rem!important;padding:.2rem .5rem!important;gap:.4rem!important;border-radius:10px!important;box-shadow:0 3px 0 var(--edge-d)!important}
+  .app .opt .no{width:1.7rem!important;height:1.7rem!important;border-radius:8px!important;font-size:1rem!important;box-shadow:0 2px 0 rgba(0,0,0,.15)!important}
+  .app .opt .tx{font-size:1.02rem!important;line-height:1.15!important}
+  .app .why{font-size:.9rem;min-height:0}
+}
