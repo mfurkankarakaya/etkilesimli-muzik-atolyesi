@@ -694,7 +694,7 @@ const APPS = [
     theme:["#BE185D","#9D174D","#FCE7F3"]
   },
 
-  /* ================= 8. SINIF MODÜLLERİ (4 UYGULAMA) ================= */
+  /* ================= 8. SINIF MODÜLLERİ (5 UYGULAMA) ================= */
   {
     id:"8-senkop", grade:"8", ill:"senkop",
     file:"8-sinif/1. Bölüm 2. Konu - Senkop (Aksatım).html",
@@ -733,6 +733,16 @@ const APPS = [
     long:"Si natürel ve Sib ile çalınan Fa dizisini karşılaştırma, dizek ve klavye laboratuvarında Fa Majör ile Re Minör dizilerini çalma, tempoyu değiştirerek şarkıyı takip etme, donanımı unutulmuş ölçüde Si'yi Sib yapma ve Bemol Kilidi & Duygu Dedektifi oyunu.",
     skills:["Tek Bemollü Diziler","Sib Donanımı","Moderato – Andante"],
     keys:"fa majör re minör dizi si bemol tek bemol donanım rüya dolu yıllar doğanın şarkısı moderato andante dizek klavye 8. sınıf",
+    theme:["#D97706","#B45309","#FFFBEB"]
+  },
+  {
+    id:"8-kurdi", grade:"8", ill:"kurdi",
+    file:"8-sinif/3. Bölüm 3. Konu - Kürdi Ailesi Makamları.html",
+    title:"Kürdi Ailesi Makamları",
+    short:"Dizi ile makamı ayırt et; Kürdi, Muhayyerkürdi ve Acemkürdi seyrini grafikte izle, kendi ezgini üret, makamı kulakla bul.",
+    long:"Dizi ve makam farkı, basit, şed ve bileşik makamlar, üç makamın seyir karşılaştırması, kural tabanlı rastgele makam ezgisi üreticisi, canlı seyir grafiği, eser kesitleri ve Makam Dedektifi takım oyunu.",
+    skills:["Dizi – Makam Farkı","Seyir (Çıkıcı – İnici)","Kürdi Ailesi"],
+    keys:"kürdi muhayyerkürdi acemkürdi makam seyir dizi basit şed bileşik dügah karar al fadimem çökertme evlerinin önü handır eviç türkü 8. sınıf",
     theme:["#D97706","#B45309","#FFFBEB"]
   }
 ];
@@ -1168,6 +1178,21 @@ const ILL = {
       <path d="M67 18V36M67 36C75 31 75 24 67 27" fill="none" stroke="${R}" stroke-width="2.4" stroke-linecap="round"/>
       ${notes}${keys}${blk}
       ${pill(214,58,86,16,D,"Sib · Fa – Re",'#fff',9)}
+    `);
+  },
+  /* --- 8. sınıf: Kürdi ailesi — seyir grafiği --- */
+  kurdi(u){
+    const A="#D97706", D="#B45309", INK="#3A1F0B";
+    const pts=[[40,112],[64,104],[88,96],[112,80],[136,80],[160,64],[184,48],[208,48],[232,64],[256,80],[280,104]];
+    let lanes=""; for(let i=0;i<7;i++) lanes+=`<rect x="24" y="${34+i*16}" width="274" height="16" fill="${i===6?'#FDBA74':i===3?'#FDE68A':(i%2?'#FFF7ED':'#FFFBEB')}"/>`;
+    const dots=pts.map((p,i)=>`<rect class="a-beat" style="animation-delay:${(i*.1).toFixed(2)}s" x="${p[0]-9}" y="${p[1]-5}" width="18" height="10" rx="4" fill="${A}" stroke="${D}" stroke-width="1.4"/>`).join("");
+    return SVG("0 0 320 140", `
+      <circle cx="292" cy="22" r="54" fill="#FEF3C7" opacity=".85"/>
+      <circle cx="26" cy="124" r="48" fill="#FFEDD5" opacity=".85"/>
+      ${lanes}
+      <polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${D}" stroke-width="2" opacity=".55" stroke-linejoin="round"/>
+      ${dots}
+      ${pill(214,10,86,16,D,"Kürdi · Dügâh",'#fff',9)}
     `);
   },
   /* --- 5. sınıf: filizlenen notalar --- */
