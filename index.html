@@ -744,6 +744,16 @@ const APPS = [
     skills:["Dizi – Makam Farkı","Seyir (Çıkıcı – İnici)","Kürdi Ailesi"],
     keys:"kürdi muhayyerkürdi acemkürdi makam seyir dizi basit şed bileşik dügah karar al fadimem çökertme evlerinin önü handır eviç türkü 8. sınıf",
     theme:["#D97706","#B45309","#FFFBEB"]
+  },
+  {
+    id:"8-meslek", grade:"8", ill:"meslek",
+    file:"8-sinif/5. Bölüm 3. Konu - Müzik ile İlgili Meslekler.html",
+    title:"Müzik ile İlgili Meslekler",
+    short:"Bir şarkının söz-fikirden yayına yolculuğunu dinle; ana ve yan meslekleri tanı, mini stüdyoda ham kaydı mastering ile parlat.",
+    long:"Beş aşamalı üretim hattında ham sesten bitmiş sese dönüşümü dinleme, ana ve yan müzik mesleklerini ses önizlemeleriyle keşfetme, Mini Stüdyo Simülatörü (aranje, kayıt, miks & mastering, Foley), Prodüksiyon Hattı & Meslek Krizi takım oyunu ve Kariyer Radarı.",
+    skills:["Üretim Aşamaları","Ana ve Yan Meslekler","Miks & Mastering"],
+    keys:"müzik meslekleri besteci şef yapımcı prodüktör ses mühendisi mix mastering aranjör beatmaker foley akustik luthier telif dağıtım stüdyo prodüksiyon kariyer şarkı nasıl doğar 8. sınıf",
+    theme:["#D97706","#B45309","#FFFBEB"]
   }
 ];
 
@@ -1193,6 +1203,21 @@ const ILL = {
       <polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${D}" stroke-width="2" opacity=".55" stroke-linejoin="round"/>
       ${dots}
       ${pill(214,10,86,16,D,"Kürdi · Dügâh",'#fff',9)}
+    `);
+  },
+  /* --- 8. sınıf: müzik meslekleri — prodüksiyon hattı --- */
+  meslek(u){
+    const A="#D97706", D="#B45309", INK="#3A1F0B";
+    let st="", fad="";
+    for(let i=0;i<5;i++) st+=`<circle class="a-beat" style="animation-delay:${(i*.15).toFixed(2)}s" cx="${50+i*55}" cy="52" r="15" fill="${i%2?A:D}" stroke="#fff" stroke-width="3"/><text x="${50+i*55}" y="57" text-anchor="middle" font-size="14" fill="#fff">${i+1}</text>`;
+    const ys=[96,84,100,88,104,92,98,86];
+    for(let i=0;i<8;i++) fad+=`<rect x="${34+i*32}" y="82" width="6" height="40" rx="3" fill="#FDBA74"/><rect class="a-glow" x="${30+i*32}" y="${ys[i]}" width="14" height="9" rx="3" fill="${i%3===0?INK:D}"/>`;
+    return SVG("0 0 320 140", `
+      <circle cx="292" cy="22" r="54" fill="#FEF3C7" opacity=".85"/>
+      <circle cx="26" cy="124" r="48" fill="#FFEDD5" opacity=".85"/>
+      <line x1="50" x2="270" y1="52" y2="52" stroke="${D}" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+      ${st}${fad}
+      ${pill(100,10,120,16,D,"Söz → Yayın · Meslekler",'#fff',9)}
     `);
   },
   /* --- 5. sınıf: filizlenen notalar --- */
