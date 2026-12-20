@@ -6,16 +6,16 @@
    ===================================================================== */
 :root{
   --bg:#FFF8F4;
-  --ink:#1C2E6E; --ink-2:#4A5B94; --ink-3:#8C9AC8;
+  --ink:#1C2E6E; --ink-2:#4A5B94; --ink-3:#6174B3;
   --card:#FFFFFF; --cream:#FFFAF7; --edge:#F1DDD9; --edge-d:#E2C6C1;
   --plum:#3B5BDB;  --plum-d:#263FA6;  --plum-s:#EDF2FF;  --plum-e:#BAC8FF;
-  --rose:#FF5C72;  --rose-d:#D93850;  --rose-s:#FFF0F3;  --rose-e:#FFC2CC;
-  --green:#12B886; --green-d:#099268; --green-s:#E6FCF5; --green-e:#96F2D7;
+  --rose:#E5314E;  --rose-d:#B71F3A;  --rose-s:#FFF0F3;  --rose-e:#FFC2CC;
+  --green:#0F976E; --green-d:#0A6B4E; --green-s:#E6FCF5; --green-e:#96F2D7;
   --gold:#F59E0B;  --gold-d:#D97706;  --gold-s:#FFFBEB;  --gold-e:#FDE68A;
   --err:#F03E5A;   --err-d:#C2253F;   --err-s:#FFE8EC;
 
   /* Ek vurgu: gök mavisi (iniş/çıkış, çift sekizlik, bilgi kartları) */
-  --sky:#33B5FF;   --sky-d:#168ACF;   --sky-s:#E0F3FF;   --sky-e:#AEE0FF;   --sky-sh:#83CDFA;
+  --sky:#008CDB;   --sky-d:#00659E;   --sky-s:#E0F3FF;   --sky-e:#AEE0FF;   --sky-sh:#83CDFA;
 
   /* Türetilmiş tonlar (temel.css bunları kullanır) */
   --bg-a:#FFE3E8; --bg-b:#E3EAFF; --bg-c:#FFF1D2;
@@ -32,4 +32,14 @@
   --wk-edge:#C5D0FA; --wk-face:#F1F4FF; --wk-in:#DCE3FB; --wk-nm:#1C2E6E; --wk-oc:#4A5B94; --wk-down:#FFB3BE; --wk-lit:#F5B43A;
   --bk-a:#4A5C9C; --bk-b:#1E2D66; --bk-out:#1C2E6E; --bk-in:#111C45; --bk-down:#FF9FAE; --bk-lit:#D97706;
   --spark-a:#FDE68A; --spark-b:#FFC2CC;
+}
+
+/* ---- TEMA KİMLİĞİ · 5. Sınıf · Kobalt & Mercan (tasarım sistemi jetonları) ---- */
+:root{
+  --accent:#4361EE; --accent-d:#2F47C4; --accent-s:#EDF2FF;
+  /* Sistem fontu: internetsiz Pardus/Windows/Android'de aynı hiyerarşi */
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Ubuntu","Cantarell","DejaVu Sans","Helvetica Neue",Arial,sans-serif;
+  /* Tipografi ölçeği (clamp) */
+  --fs-title:clamp(20px,1.1vw + 9px,26px);
+  --fs-body:clamp(15px,.35vw + 12px,18px);
 }

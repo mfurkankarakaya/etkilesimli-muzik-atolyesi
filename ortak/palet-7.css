@@ -4,7 +4,7 @@
    ===================================================================== */
 :root{
   --bg:#FDF4F5;
-  --ink:#3B0A3F; --ink-2:#6E4A70; --ink-3:#A88AA9;
+  --ink:#3B0A3F; --ink-2:#6E4A70; --ink-3:#8F6A91;
   --card:#FFFFFF; --cream:#FFF8F9; --edge:#F2D8E0; --edge-d:#E2B9C7;
   --plum:#701A75;  --plum-d:#4A0E4E;  --plum-s:#F7EAF7;  --plum-e:#DDB5E0;
   --rose:#DB2777;  --rose-d:#9D174D;  --rose-s:#FCE7F3;  --rose-e:#F5A9CF;
@@ -27,4 +27,14 @@
   --wk-edge:#E9C6D6; --wk-face:#FDF0F4; --wk-in:#F2D8E0; --wk-nm:#2A0730; --wk-oc:#7A577C; --wk-down:#F9A8D4; --wk-lit:#F2B24A;
   --bk-a:#6A3A6D; --bk-b:#2A0730; --bk-out:#3B0A3F; --bk-in:#1A0320; --bk-down:#F9A8D4; --bk-lit:#B56A04;
   --spark-a:#FDE68A; --spark-b:#F9A8D4;
+}
+
+/* ---- TEMA KİMLİĞİ · 7. Sınıf · Orkide & Gül (tasarım sistemi jetonları) ---- */
+:root{
+  --accent:#7C3AED; --accent-d:#5B21B6; --accent-s:#EDE9FE;
+  /* Sistem fontu: internetsiz Pardus/Windows/Android'de aynı hiyerarşi */
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Ubuntu","Cantarell","DejaVu Sans","Helvetica Neue",Arial,sans-serif;
+  /* Tipografi ölçeği (clamp) */
+  --fs-title:clamp(20px,1.1vw + 9px,26px);
+  --fs-body:clamp(15px,.35vw + 12px,18px);
 }

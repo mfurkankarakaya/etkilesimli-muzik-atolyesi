@@ -1,0 +1,102 @@
+/* =====================================================================
+   ETKİLEŞİMLİ MÜZİK ATÖLYESİ — ORTAK CİLA KATMANI
+   Yükleme sırası: temel.css → palet-X.css → cila.css
+   Yalnızca görünüm (odak, hover, dokunma hedefi, geçişler). Hiçbir sınıf/id
+   adı, JS davranışı veya ses motoru değişmez. Dış bağımlılık YOK.
+   Performans: blur / ağır gölge yok; yalnızca transform + opacity geçişleri.
+   ===================================================================== */
+:root{ --ease:cubic-bezier(.2,.8,.2,1); --focus:var(--accent,var(--plum)); }
+
+/* ---- Akıcı geçişler (yalnızca ucuz özellikler) ---- */
+.btn,.chip-btn,.step,.badge,.piano-fab{
+  transition:transform .14s var(--ease),filter .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .14s ease;
+}
+
+/* ---- Klavye / tahta kalemi odak halkası (WCAG 2.4.7) ---- */
+:where(button,a[href],[role="button"],[tabindex]):focus-visible{
+  outline:3px solid var(--focus);outline-offset:3px;
+}
+.btn:focus-visible,.chip-btn:focus-visible,.step:focus-visible,.piano-fab:focus-visible,.badge:focus-visible{
+  outline:3px solid var(--focus);outline-offset:3px;
+}
+
+/* ---- Hover: yalnızca fare/imleç olan cihazlarda; basılı (active) efekti korunur ---- */
+@media (hover:hover) and (pointer:fine){
+  .btn:not([disabled]):not(:active):hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .chip-btn:not(:active):hover{transform:translateY(-2px);border-color:var(--plum-e,var(--edge-d))}
+  .piano-fab:not(:active):hover{filter:brightness(1.07);transform:translateY(-2px)}
+  .step:not(.on):not(:active):hover{transform:translateY(-2px);border-color:var(--c,var(--plum))}
+}
+
+/* ---- Altın düğmede okunaklı koyu yazı (beyaz yazı kontrastı yetersizdi) ---- */
+.btn.gold{--bt:var(--ink)}
+
+/* ---- Akış numaraları: 1 Isınma → 2 Keşfet → 3 Uygulayalım → 4 Oyun → 5 Pekiştir ---- */
+.steps{counter-reset:adim}
+.step{position:relative}
+.step::before{
+  counter-increment:adim;content:counter(adim);
+  position:absolute;top:-.55rem;left:-.35rem;z-index:1;
+  min-width:1.45rem;height:1.45rem;padding:0 .3rem;border-radius:999px;
+  display:grid;place-items:center;
+  background:var(--ink);color:#fff;font-size:.82rem;font-weight:900;line-height:1;
+  border:2px solid var(--bg,#fff);pointer-events:none;
+}
+.step.on::before{background:#fff;color:var(--c,var(--plum));border-color:var(--c,var(--plum))}
+
+/* ---- Marka rozeti: iki satırlı "Etkileşimli / Müzik Atölyesi" sığsın ---- */
+.badge .bt{font-size:.7rem;letter-spacing:.07em}
+@media (max-width:1100px){ .badge .bt{display:none} }
+
+/* ---- Dikey telefon uyarısı: ağır blur yok, düz opak zemin ---- */
+#yatay-uyari{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(248,250,252,.97)}
+
+/* ---- Dokunmatik / akıllı tahta: en az 44x44px hedef (her ekranda) ---- */
+.chip-btn,a.badge,.btn,.piano-fab,.seg button,.tseg button,.toggle,.mbtn,.fk,.bpm button,.tempo button,.mpick,.fb,.team .adj button{min-height:44px}
+.chip-btn,.seg button,.tseg button,.mbtn,.fk,.bpm button,.tempo button,.team .adj button{min-width:44px}
+.team .adj{flex-direction:row;gap:.3rem}
+@media (max-height:460px){
+  .step::before{display:none}
+  .app .chip-btn,.app .stop-all,.app a.badge{min-height:44px;min-width:44px}
+  .app .step{min-height:44px}
+  .app .btn,.app .btn.xl,.app .seg button,.app .tseg button,.app .toggle,.app .opt,.app .vote,.app .fk,.app .mbtn,.app .tempo button,.app .bpm button,.app .team .adj button{min-height:44px;min-width:44px}
+  .app .btn,.app .btn.xl,.app .toggle,.app .opt{min-width:0}
+}
+
+
+/* ---- Tam ekran uyarı kartı: kısa ekranda taşmasın (üst/alt kesiliyordu) ---- */
+#yatay-uyari{overflow-y:auto}
+.yatay-btn-ana,.yatay-btn-kapat{min-height:44px}
+@media (max-height:500px){
+  #yatay-uyari{padding:8px}
+  .yatay-kart{padding:14px 20px;max-width:560px;margin:auto}
+  .yatay-kart .telefon-ikon-kutu{display:none}
+  .yatay-kart .yatay-baslik{font-size:17px;margin:0 0 4px}
+  .yatay-kart .yatay-aciklama{font-size:14px;margin:0 0 10px;line-height:1.35}
+  .yatay-kart .yatay-aksiyonlar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+}
+
+/* ---- Yatay telefon (kısa ekran): okunabilirlik tabanı ----
+   temel.css bu modda rem'i ~9px'e indirip yazıları 6-9px yapıyordu. Kartların iç kaydırması
+   (temel.css) korunduğundan, yazı tabanı yükseltildi; içerik kesilmez, gerekirse kart içinde kayar. */
+@media (max-height:460px){
+  .app .card p{font-size:12px!important}
+  .app .card h3,.app .card h4{font-size:13px!important}
+  .app .card h2{font-size:14px}
+  .app .think.band .tk-l h2{font-size:14px}
+  .app .think.band .big-q{font-size:12px}
+  .app .step .l{font-size:12.5px}
+  .app .btn,.app .btn.xl{font-size:12.5px}
+  .app .seg button,.app .toggle{font-size:12px}
+  .app .kicker{font-size:10px}
+  .app .pill,.app .sub,.app .say small{font-size:11.5px}
+  .app .say,.app .big-q{font-size:13px}
+  .app .footer{font-size:9.5px}
+  .app .team .nm{font-size:12px}
+}
+
+/* ---- Hareketi azalt: yalnızca dekoratif sahne geçişi ve düğme geçişleri ---- */
+@media (prefers-reduced-motion:reduce){
+  .scene{animation:none}
+  .btn,.chip-btn,.step,.badge,.piano-fab{transition:none}
+}

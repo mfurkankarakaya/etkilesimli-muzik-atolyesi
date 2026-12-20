@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Fısıltıdan Gök Gürültüsüne</title>
+<title>Fısıltıdan Gök Gürültüsüne | Etkileşimli Müzik Atölyesi</title>
 <style>
 /* =====================================================================
    MÜZİK ATÖLYESİ — ORTAK TASARIM SİSTEMİ (tüm seride aynı kalır)
@@ -403,6 +403,11 @@ svg .slotbg.set{stroke-dasharray:none;stroke:#B3A4FF}
   .grid{height:auto}.svgbox{min-height:16rem}
   .piano-fab span{display:none}
 }
+/* ---- Etkileşimli Müzik Atölyesi · cila (yalnızca görünüm) ---- */
+:where(button,a[href],[role="button"],[tabindex]):focus-visible{outline:3px solid var(--grape-d,#4630D6);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.btn:not([disabled]):not(:active):hover{filter:brightness(1.06)}}
+@media (pointer:coarse){.btn,.seg button,.dpal button,.opt{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.scene{animation:none}}
 </style>
 </head>
 <body>
@@ -414,7 +419,7 @@ svg .slotbg.set{stroke-dasharray:none;stroke:#B3A4FF}
       <svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5a2.6 2.6 0 1 1-2.6-2.6A2.6 2.6 0 0 1 9 18.5Zm0 0V5.2l10-2v12.3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.4" cy="15.5" r="2.6" stroke="#fff" stroke-width="2.4"/></svg>
     </div>
     <div class="titles">
-      <div class="series">Müzik Atölyesi</div>
+      <div class="series">Etkileşimli Müzik Atölyesi</div>
       <div class="title">Fısıltıdan Gök Gürültüsüne</div>
       <div class="subtitle"><span class="dm">pp · p · mf · f · ff</span> ve <span class="dm">&lt; &gt;</span> — gürlük basamaklarını ve değişimlerini ayırt edelim</div>
     </div>

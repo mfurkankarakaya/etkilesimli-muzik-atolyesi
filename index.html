@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dijital Sahne · Müzik Atölyesi</title>
-<meta name="description" content="Mahmut Furkan KARAKAYA'nın interaktif müzik dersi uygulamaları: 6., 7. ve 8. sınıf modülleri ile günlük kulak eğitimi kokpiti. Tamamen çevrimdışı, akıllı tahta uyumlu.">
+<title>Etkileşimli Müzik Atölyesi</title>
+<meta name="description" content="Mahmut Furkan KARAKAYA'nın interaktif müzik dersi uygulamaları: 5, 6, 7 ve 8. sınıf modülleri ile günlük kulak eğitimi kokpiti. Tamamen çevrimdışı, akıllı tahta uyumlu.">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M26 44V20l18-4v24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='44' r='6' fill='%23fff'/%3E%3Ccircle cx='39' cy='40' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 /* ==========================================================
-   DİJİTAL SAHNE · Kobalt Sahne & Akustik Prestij
+   ETKİLEŞİMLİ MÜZİK ATÖLYESİ · Kobalt Sahne & Akustik Prestij
    Tek dosya · harici bağımlılık yok · çevrimdışı çalışır
    ========================================================== */
 :root{
@@ -64,7 +64,7 @@ button{font:inherit;color:inherit}
 .logo-tile:active{transform:translateY(5px) rotate(-3deg);box-shadow:0 2px 0 #3730A3}
 .logo-tile svg{width:44px;height:44px}
 .brand h1{
-  margin:.32em 0 .12em;font-size:clamp(2.3rem,3.6vw,3.6rem);line-height:1;font-weight:900;letter-spacing:.015em;
+  margin:.32em 0 .12em;font-size:clamp(1.65rem,3.3vw,3.5rem);line-height:1.05;font-weight:900;letter-spacing:.01em;
   background:linear-gradient(180deg,#FFFFFF 30%,#BFDBFE 100%);-webkit-background-clip:text;background-clip:text;color:transparent
 }
 .tagline{margin:0;color:#CBD5E1;font-weight:700;font-size:1rem}
@@ -73,7 +73,7 @@ button{font:inherit;color:inherit}
 .glass{
   display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;min-height:64px;border-radius:18px;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 0 rgba(2,6,23,.35)
 }
 .glass .gi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.12);flex:none}
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit}
 .dock-wrap{position:sticky;top:12px;z-index:40;margin-top:-62px}
 .dock{
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px;border-radius:26px;
-  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.98);
   border:2px solid #fff;box-shadow:0 6px 0 var(--line-2),0 26px 50px -26px rgba(15,23,42,.5)
 }
 .tabs{display:flex;gap:10px;flex-wrap:wrap;flex:0 1 auto}
@@ -263,7 +263,7 @@ mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow
 .btn-soft:active{transform:translateY(3px);box-shadow:0 1px 0 #C7D2FE}
 
 /* ======================= ODAK MODU (önizleme) ======================= */
-.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(15,23,42,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .2s ease}
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(15,23,42,.72);animation:fade .2s ease}
 .overlay[hidden]{display:none}
 @keyframes fade{from{opacity:0}}
 .sheet{
@@ -355,8 +355,8 @@ mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M18 35V12l20-5v23" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="35" r="6" fill="#fff"/><circle cx="33" cy="30" r="6" fill="#fff"/></svg>
       </button>
       <div>
-        <span class="ribbon">MÜZİK ATÖLYESİ</span>
-        <h1>DİJİTAL SAHNE</h1>
+        <span class="ribbon">MEB MÜZİK DERSİ · 5-8. SINIF</span>
+        <h1>ETKİLEŞİMLİ MÜZİK ATÖLYESİ</h1>
         <p class="tagline">İnteraktif Eğitim ve Stüdyo Arşivi · <b>Web Audio API</b> Tabanlı Müzik Uygulamaları</p>
       </div>
     </div>

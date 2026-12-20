@@ -6,7 +6,7 @@
    ===================================================================== */
 :root{
   --bg:#FFFDF7;
-  --ink:#3A1F0B; --ink-2:#7A5232; --ink-3:#B8977A;
+  --ink:#3A1F0B; --ink-2:#7A5232; --ink-3:#946F4F;
   --card:#FFFFFF; --cream:#FFFAF0; --edge:#F6E3C0; --edge-d:#E8CB98;
   --plum:#D97706;  --plum-d:#B45309;  --plum-s:#FFFBEB;  --plum-e:#FDE68A;
   --rose:#C2410C;  --rose-d:#9A3412;  --rose-s:#FFF7ED;  --rose-e:#FED7AA;
@@ -29,4 +29,14 @@
   --wk-edge:#F3D9A8; --wk-face:#FFF8EA; --wk-in:#F6E3C0; --wk-nm:#3A1F0B; --wk-oc:#7A5232; --wk-down:#FDBA74; --wk-lit:#FCD34D;
   --bk-a:#5B3A1E; --bk-b:#2B1807; --bk-out:#4A2A0F; --bk-in:#1B0F04; --bk-down:#F59E0B; --bk-lit:#B45309;
   --spark-a:#FDE68A; --spark-b:#FDBA74;
+}
+
+/* ---- TEMA KİMLİĞİ · 8. Sınıf · Kehribar & Safran (tasarım sistemi jetonları) ---- */
+:root{
+  --accent:#D97706; --accent-d:#B45309; --accent-s:#FFFBEB;
+  /* Sistem fontu: internetsiz Pardus/Windows/Android'de aynı hiyerarşi */
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Ubuntu","Cantarell","DejaVu Sans","Helvetica Neue",Arial,sans-serif;
+  /* Tipografi ölçeği (clamp) */
+  --fs-title:clamp(20px,1.1vw + 9px,26px);
+  --fs-body:clamp(15px,.35vw + 12px,18px);
 }
