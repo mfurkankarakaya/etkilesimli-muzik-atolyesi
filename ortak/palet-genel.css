@@ -1,49 +1,17 @@
-/* =====================================================================
-   MÜZİK ATÖLYESİ — GENEL KOKPİT PALETİ · "Canlı Kobalt & Elektrik Turkuaz"
-   Aydınlık, enerjik, profesyonel stüdyo hissi. Koyu/karanlık rozet kullanılmaz.
-   Kullanım: <link rel="stylesheet" href="../ortak/temel.css"> + bu dosya
-   Değişken adları temel.css (Master Template v4) ile birebir aynıdır.
-   ===================================================================== */
+/* GENEL STÜDYO PALETİ: Açık Mavi
+   Yalnızca renk taşır; yapı temel.css içindedir. Dolgu renkleri beyaz yazıyla en az 4.5:1.
+   Altın dolgunun üstünde her zaman koyu yazı (--ink) kullanılır. */
 :root{
-  --bg:#F5F9FF;
-  --ink:#0F172A; --ink-2:#475569; --ink-3:#637895;
-  --card:#FFFFFF; --cream:#F8FAFC; --edge:#D6E2F0; --edge-d:#B4C6DC;
-  --plum:#2563EB;  --plum-d:#1D4ED8;  --plum-s:#EFF6FF;  --plum-e:#BFDBFE;
-  --rose:#0C8FCA;  --rose-d:#096690;  --rose-s:#F0F9FF;  --rose-e:#BAE6FD;
-  --green:#059669; --green-d:#046C4C; --green-s:#D1FAE5; --green-e:#6EE7B7;
-  --gold:#D97706;  --gold-d:#92400E;  --gold-s:#FEF3C7;  --gold-e:#FCD34D;
-  --err:#DC2626;   --err-d:#991B1B;   --err-s:#FEE2E2;
-
-  /* Kokpite özgü ek aileler (istasyon renkleri, diyapazon, metronom) */
-  --blue:var(--plum);  --blue-d:var(--plum-d);  --blue-s:var(--plum-s);  --blue-e:var(--plum-e);
-  --cyan:#0891B2;   --cyan-d:#0E7490;   --cyan-s:#CFFAFE;   --cyan-e:#67E8F9;
-  --violet:#7C3AED; --violet-d:#5B21B6; --violet-s:#EDE9FE; --violet-e:#C4B5FD;
-  --orange:#E8570C; --orange-d:#9A3412; --orange-s:#FFEDD5; --orange-e:#FDBA74;
-  --sky:var(--rose);   --sky-d:var(--rose-d);   --sky-s:var(--rose-s);   --sky-e:var(--rose-e);   --sky-sh:#7DD3FC;
-
-  /* Türetilmiş tonlar (temel.css bunları kullanır) */
-  --bg-a:#DBEAFE; --bg-b:#E0F2FE; --bg-c:#EDE9FE;
-  --pat-a:#2563EB; --pat-a-o:.06; --pat-b:#0EA5E9; --pat-b-o:.08;
-  --eq-a:#67E8F9; --eq-b:#BFDBFE;
-  --sub-accent:var(--plum);
-  --fab-bg:linear-gradient(120deg,var(--plum) 0%,#3B82F6 50%,var(--rose) 100%);
-  --fab-sh:var(--plum-d); --fab-glow:rgba(37,99,235,.6);
-  --fab-open-bg:linear-gradient(120deg,var(--orange),var(--gold)); --fab-open-sh:var(--orange-d);
-  --card-glow:rgba(37,99,235,.28);
-  --plum-sh:#93C5FD; --rose-sh:#7DD3FC; --green-sh:#6EE7B7; --gold-sh:#FCD34D;
-  --sw-off:#CBD5E1; --sw-on-sh:#6EE7B7;
-  --sheet-bg:linear-gradient(#3B82F6,#1D4ED8); --sheet-line:var(--rose);
-  --wk-edge:#BFDBFE; --wk-face:#EFF6FF; --wk-in:#DBEAFE; --wk-nm:#0F172A; --wk-oc:#475569; --wk-down:#7DD3FC; --wk-lit:#FCD34D;
-  --bk-a:#334155; --bk-b:#0F172A; --bk-out:#1D4ED8; --bk-in:#020617; --bk-down:#0EA5E9; --bk-lit:#D97706;
-  --spark-a:#67E8F9; --spark-b:#C4B5FD;
-}
-
-/* ---- TEMA KİMLİĞİ · Genel · Gökyüzü Mavisi (tasarım sistemi jetonları) ---- */
-:root{
-  --accent:#2563EB; --accent-d:#1D4ED8; --accent-s:#EFF6FF;
-  /* Sistem fontu: internetsiz Pardus/Windows/Android'de aynı hiyerarşi */
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Ubuntu","Cantarell","DejaVu Sans","Helvetica Neue",Arial,sans-serif;
-  /* Tipografi ölçeği (clamp) */
-  --fs-title:clamp(20px,1.1vw + 9px,26px);
-  --fs-body:clamp(15px,.35vw + 12px,18px);
+  --accent:#2563EB; /* sınıfın vitrin rengi (ana sayfa, süsleme) */
+  --plum:#2459C4; --plum-d:#1E438F; --plum-s:#EBF1FD; --plum-e:#B1C7F8; --plum-sh:#87A9F4;
+  --rose:#0C7288; --rose-d:#0D5466; --rose-s:#ECF4F5; --rose-e:#ACCFD7; --rose-sh:#8ABBC6;
+  --green:#17794C; --green-d:#15593E; --green-s:#ECF4F1; --green-e:#B0D1C2; --green-sh:#90BFA9;
+  --sky:#0B70A8; --sky-d:#0D537C; --sky-s:#EBF4F8; --sky-e:#ACCEE1; --sky-sh:#8ABAD5;
+  --gold:#F0B429; --gold-d:#765200; --gold-s:#FEF6E0; --gold-e:#F3D58A; --gold-sh:#E6BE5C;
+  --bg:#F1F5FC; --cream:#F7FAFD; --edge:#CFD7E5; --edge-d:#A3B0C9;
+  /* İstasyon renkleri */
+  --blue:var(--plum); --blue-d:var(--plum-d); --blue-s:var(--plum-s); --blue-e:var(--plum-e); --blue-sh:var(--plum-sh);
+  --cyan:#0C7288; --cyan-d:#0D5466; --cyan-s:#ECF4F5; --cyan-e:#ACCFD7; --cyan-sh:#8ABBC6;
+  --violet:#6D3BD1; --violet-d:#4F2F98; --violet-s:#F3EFFB; --violet-e:#CDBCEF; --violet-sh:#B9A1E9;
+  --orange:#B24A08; --orange-d:#7E390F; --orange-s:#F9F1EB; --orange-e:#E5C1AB; --orange-sh:#DAA888;
 }

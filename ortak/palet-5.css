@@ -1,45 +1,12 @@
-/* =====================================================================
-   MÜZİK ATÖLYESİ — 5. SINIF PALETİ · "Canlı Kobalt-İndigo & Sıcak Mercan"
-   Neşeli, enerjik ve ferah: koyu lacivert/gri tonlar kullanılmaz.
-   Kullanım: <link rel="stylesheet" href="../ortak/temel.css"> + bu dosya
-   Değişken adları Master Template v4 ile birebir aynıdır.
-   ===================================================================== */
+/* 5. SINIF PALETİ: Kobalt ve Mercan
+   Yalnızca renk taşır; yapı temel.css içindedir. Dolgu renkleri beyaz yazıyla en az 4.5:1.
+   Altın dolgunun üstünde her zaman koyu yazı (--ink) kullanılır. */
 :root{
-  --bg:#FFF8F4;
-  --ink:#1C2E6E; --ink-2:#4A5B94; --ink-3:#6174B3;
-  --card:#FFFFFF; --cream:#FFFAF7; --edge:#F1DDD9; --edge-d:#E2C6C1;
-  --plum:#3B5BDB;  --plum-d:#263FA6;  --plum-s:#EDF2FF;  --plum-e:#BAC8FF;
-  --rose:#E5314E;  --rose-d:#B71F3A;  --rose-s:#FFF0F3;  --rose-e:#FFC2CC;
-  --green:#0F976E; --green-d:#0A6B4E; --green-s:#E6FCF5; --green-e:#96F2D7;
-  --gold:#F59E0B;  --gold-d:#D97706;  --gold-s:#FFFBEB;  --gold-e:#FDE68A;
-  --err:#F03E5A;   --err-d:#C2253F;   --err-s:#FFE8EC;
-
-  /* Ek vurgu: gök mavisi (iniş/çıkış, çift sekizlik, bilgi kartları) */
-  --sky:#008CDB;   --sky-d:#00659E;   --sky-s:#E0F3FF;   --sky-e:#AEE0FF;   --sky-sh:#83CDFA;
-
-  /* Türetilmiş tonlar (temel.css bunları kullanır) */
-  --bg-a:#FFE3E8; --bg-b:#E3EAFF; --bg-c:#FFF1D2;
-  --pat-a:#3B5BDB; --pat-a-o:.06; --pat-b:#FF5C72; --pat-b-o:.10;
-  --eq-a:#FDE68A; --eq-b:#FFA3B1;
-  --sub-accent:var(--rose-d);
-  --fab-bg:linear-gradient(120deg,var(--rose) 0%,#FF8A4C 50%,var(--gold) 100%);
-  --fab-sh:var(--rose-d); --fab-glow:rgba(217,56,80,.55);
-  --fab-open-bg:linear-gradient(120deg,var(--plum),#5C7CFA); --fab-open-sh:var(--plum-d);
-  --card-glow:rgba(59,91,219,.28);
-  --plum-sh:#91A7FF; --rose-sh:#FF9FAE; --green-sh:#63E6BE; --gold-sh:#F7C35B;
-  --sw-off:#E4D8D6; --sw-on-sh:#63E6BE;
-  --sheet-bg:linear-gradient(#5C7CFA,#263FA6); --sheet-line:var(--rose);
-  --wk-edge:#C5D0FA; --wk-face:#F1F4FF; --wk-in:#DCE3FB; --wk-nm:#1C2E6E; --wk-oc:#4A5B94; --wk-down:#FFB3BE; --wk-lit:#F5B43A;
-  --bk-a:#4A5C9C; --bk-b:#1E2D66; --bk-out:#1C2E6E; --bk-in:#111C45; --bk-down:#FF9FAE; --bk-lit:#D97706;
-  --spark-a:#FDE68A; --spark-b:#FFC2CC;
-}
-
-/* ---- TEMA KİMLİĞİ · 5. Sınıf · Kobalt & Mercan (tasarım sistemi jetonları) ---- */
-:root{
-  --accent:#4361EE; --accent-d:#2F47C4; --accent-s:#EDF2FF;
-  /* Sistem fontu: internetsiz Pardus/Windows/Android'de aynı hiyerarşi */
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Ubuntu","Cantarell","DejaVu Sans","Helvetica Neue",Arial,sans-serif;
-  /* Tipografi ölçeği (clamp) */
-  --fs-title:clamp(20px,1.1vw + 9px,26px);
-  --fs-body:clamp(15px,.35vw + 12px,18px);
+  --accent:#4361EE; /* sınıfın vitrin rengi (ana sayfa, süsleme) */
+  --plum:#3A56D4; --plum-d:#2D419A; --plum-s:#EEF1FD; --plum-e:#BBC6F9; --plum-sh:#98A8F6;
+  --rose:#C9304F; --rose-d:#8E2740; --rose-s:#FBEEF1; --rose-e:#EDB9C3; --rose-sh:#E59CAB;
+  --green:#17794C; --green-d:#15593E; --green-s:#ECF4F1; --green-e:#B0D1C2; --green-sh:#90BFA9;
+  --sky:#0B70A8; --sky-d:#0D537C; --sky-s:#EBF4F8; --sky-e:#ACCEE1; --sky-sh:#8ABAD5;
+  --gold:#F0B429; --gold-d:#765200; --gold-s:#FEF6E0; --gold-e:#F3D58A; --gold-sh:#E6BE5C;
+  --bg:#F3F5FD; --cream:#F8FAFE; --edge:#D1D6E6; --edge-d:#A6B0CB;
 }

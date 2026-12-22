@@ -2,302 +2,203 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Etkileşimli Müzik Atölyesi</title>
 <meta name="description" content="Mahmut Furkan KARAKAYA'nın interaktif müzik dersi uygulamaları: 5, 6, 7 ve 8. sınıf modülleri ile günlük kulak eğitimi kokpiti. Tamamen çevrimdışı, akıllı tahta uyumlu.">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M26 44V20l18-4v24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='44' r='6' fill='%23fff'/%3E%3Ccircle cx='39' cy='40' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 /* ==========================================================
-   ETKİLEŞİMLİ MÜZİK ATÖLYESİ · Kobalt Sahne & Akustik Prestij
-   Tek dosya · harici bağımlılık yok · çevrimdışı çalışır
+   ETKİLEŞİMLİ MÜZİK ATÖLYESİ · ANA SAYFA
+   Tek dosya, harici bağımlılık yok, çevrimdışı çalışır.
+   Sınıf seçici bir dizektir: her sınıf, kendi renginde bir nota.
    ========================================================== */
 :root{
-  --ink:#0F172A; --ink-2:#1E293B; --muted:#475569; --soft:#64748B;
-  --line:#E2E8F0; --line-2:#CBD5E1; --bg:#F1F5F9; --card:#FFFFFF;
-  --cobalt:#2563EB; --cobalt-d:#1D4ED8; --navy:#1E3A8A;
-  --font:"Nunito","Nunito Sans","Baloo 2","Quicksand","Segoe UI","Noto Sans","Ubuntu","Cantarell","DejaVu Sans",system-ui,-apple-system,sans-serif;
+  --ink:#182033; --ink-2:#465066; --muted:#465066; --soft:#5E687D;
+  --line:#D5DAE4; --line-2:#B4BCCB; --bg:#F4F6FA; --card:#fff; --cobalt:#3A56D4;
+  --font:"Noto Sans","Ubuntu","Cantarell","Segoe UI",Roboto,system-ui,-apple-system,"DejaVu Sans",Arial,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
+  --sol:env(safe-area-inset-left,0px); --sag:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box}
-html{font-size:clamp(15px, .55vw + 8.6px, 19px);scroll-behavior:smooth}
-body{
-  margin:0;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;
-  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='%2394A3B8' fill-opacity='.13'%3E%3Cellipse cx='32' cy='58' rx='8' ry='5.6' transform='rotate(-22 32 58)'/%3E%3Crect x='38' y='24' width='2.6' height='34' rx='1.3'/%3E%3Cellipse cx='142' cy='156' rx='8' ry='5.6' transform='rotate(-22 142 156)'/%3E%3Cellipse cx='172' cy='148' rx='8' ry='5.6' transform='rotate(-22 172 148)'/%3E%3Crect x='148' y='120' width='2.6' height='36' rx='1.3'/%3E%3Crect x='178' y='112' width='2.6' height='36' rx='1.3'/%3E%3Cpath d='M148 120 L180.6 112 V117 L148 125Z'/%3E%3C/g%3E%3C/svg%3E");
-}
-button{font:inherit;color:inherit}
-:focus-visible{outline:4px solid #93C5FD;outline-offset:3px;border-radius:14px}
-.wrap{max-width:1400px;margin:0 auto;padding:0 28px}
+html{font-size:clamp(15px,.45vw + 9.4px,19px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.45}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1760px;margin:0 auto;padding:0 calc(28px + var(--sag)) 0 calc(28px + var(--sol))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ribbon,.badge{font-weight:600;font-size:.95rem;white-space:nowrap}
 
-/* ---------- Ortak rozet tipografisi (ders uygulamalarıyla aynı) ---------- */
-.ribbon{
-  display:inline-flex;align-items:center;gap:.45em;font-weight:900;font-size:.76rem;letter-spacing:.17em;
-  padding:.45em 1em;border-radius:10px;color:#fff;background:#F43F5E;box-shadow:0 3px 0 #BE123C;line-height:1.2;white-space:nowrap
-}
-.ribbon.violet{background:#7C3AED;box-shadow:0 3px 0 #5B21B6}
-.ribbon.teal{background:#0D9488;box-shadow:0 3px 0 #0F766E}
-.ribbon.amber{background:#F59E0B;box-shadow:0 3px 0 #B45309;color:#451A03}
-.ribbon.sm{font-size:.68rem;padding:.4em .85em}
+/* ---------- Başlık ---------- */
+.stage{background:var(--ink);color:#fff;padding:22px 0 20px}
+.stage-inner{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+.brand{flex:0 1 auto;display:flex;align-items:center;gap:20px;min-width:0}
+.eqbg{display:none}
+.logo-tile{flex:none;width:68px;height:68px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:#F0B429;color:var(--ink);transition:transform .15s var(--ease)}
+.logo-tile:active{transform:scale(.94)}
+.logo-tile svg{width:38px;height:38px} .logo-tile svg [stroke="#fff"]{stroke:var(--ink)} .logo-tile svg [fill="#fff"]{fill:var(--ink)}
+.brand .ribbon{color:#C7CEDD;font-weight:500}
+.brand h1{margin:.05em 0;font-size:clamp(1.7rem,2.9vw,3rem);line-height:1.12;font-weight:700;letter-spacing:-.015em}
+.tagline{margin:0;color:#C7CEDD;font-size:1rem}
+.tagline b{font-weight:inherit}
+.glass-row{display:flex;gap:10px 28px;flex-wrap:wrap}
+.glass{display:flex;align-items:center;gap:10px}
+.glass .gi{color:#F0B429;display:grid} .glass .gi svg{width:24px;height:24px}
+.glass b{display:block;font-weight:600;font-size:1rem;line-height:1.25} .glass small{display:block;color:#C7CEDD;font-size:.9rem}
+.live-dot{display:none}
 
-/* ======================= ÜST STÜDYO BAŞLIĞI ======================= */
-.stage{
-  position:relative;overflow:hidden;color:#fff;padding:38px 0 96px;
-  background:
-    radial-gradient(900px 380px at 78% -10%, rgba(59,130,246,.38), transparent 62%),
-    radial-gradient(600px 300px at 8% 120%, rgba(99,102,241,.30), transparent 60%),
-    linear-gradient(118deg,#0F172A 0%,#111C3D 48%,#1E3A8A 100%);
-}
-.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(147,197,253,.45),transparent)}
-.eqbg{position:absolute;inset:0 0 0 30%;width:70%;height:100%;opacity:.28;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 75%,transparent 100%)}
-.eqbg rect{transform-box:fill-box;transform-origin:center;animation:hb 2.6s ease-in-out infinite}
-@keyframes hb{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
-.stage-inner{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:22px;min-width:0}
-.logo-tile{
-  flex:none;width:82px;height:82px;border-radius:24px;border:0;cursor:pointer;display:grid;place-items:center;
-  background:linear-gradient(150deg,#6366F1,#4F46E5);box-shadow:0 7px 0 #3730A3,0 22px 34px -12px rgba(99,102,241,.75);
-  transform:rotate(-6deg);transition:transform .25s var(--ease)
-}
-.logo-tile:hover{transform:rotate(0) scale(1.04)}
-.logo-tile:active{transform:translateY(5px) rotate(-3deg);box-shadow:0 2px 0 #3730A3}
-.logo-tile svg{width:44px;height:44px}
-.brand h1{
-  margin:.32em 0 .12em;font-size:clamp(1.65rem,3.3vw,3.5rem);line-height:1.05;font-weight:900;letter-spacing:.01em;
-  background:linear-gradient(180deg,#FFFFFF 30%,#BFDBFE 100%);-webkit-background-clip:text;background-clip:text;color:transparent
-}
-.tagline{margin:0;color:#CBD5E1;font-weight:700;font-size:1rem}
-.tagline b{color:#93C5FD;font-weight:800}
-.glass-row{display:flex;gap:12px;flex-wrap:wrap}
-.glass{
-  display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;min-height:64px;border-radius:18px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
-  
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 0 rgba(2,6,23,.35)
-}
-.glass .gi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.12);flex:none}
-.glass .gi svg{width:22px;height:22px}
-.glass b{display:block;font-weight:900;font-size:1rem;line-height:1.15}
-.glass small{display:block;color:#BFDBFE;font-weight:700;font-size:.78rem}
-.glass .big{font-size:1.55rem;letter-spacing:.02em}
-.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2s infinite;margin-right:6px;vertical-align:middle}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}80%,100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+/* ---------- Dizek: sınıf seçici ---------- */
+.dock-wrap{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.dock{display:flex;align-items:center;gap:14px 28px;padding:10px 0;flex-wrap:wrap}
+.tabs{--ara:12px;flex:1 1 640px;display:flex;justify-content:space-between;gap:4px;padding:0 10px;position:relative;isolation:isolate}
+.tabs::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:16px;height:calc(var(--ara)*4 + 2px);
+  background:repeating-linear-gradient(var(--line-2) 0 1.5px,transparent 1.5px var(--ara))}
+.tab{--c:#182033;--cd:#182033;--ct:#eee;--y:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px 4px;border:0;background:none;cursor:pointer;text-align:center;border-radius:10px}
+/* Notanın yeri: Tümü ortada, sınıflar 5'ten 8'e merdiven gibi yükselir */
+.tab:nth-child(1){--y:20px}.tab:nth-child(2){--y:26px}.tab:nth-child(3){--y:26px}.tab:nth-child(4){--y:20px}.tab:nth-child(5){--y:14px}.tab:nth-child(6){--y:8px}
+.tab .ti{width:52px;height:40px;margin-top:var(--y);margin-bottom:calc(32px - var(--y));border-radius:50%;transform:rotate(-14deg);display:grid;place-items:center;position:relative;
+  background:#fff;border:3.5px solid var(--c);color:var(--cd);font-weight:800;font-size:1.25rem;line-height:1;transition:background .15s,color .15s}
+.tab .ti>*{transform:rotate(14deg)} .tab .ti svg{width:20px;height:20px}
+.tab[aria-pressed="true"] .ti{background:var(--c);color:#fff}
+.tab b{display:block;font-weight:600;font-size:1rem;line-height:1.2;white-space:nowrap}
+.tab[aria-pressed="true"] b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--c)}
+.tab small{display:block;font-size:.88rem;color:var(--soft)}
+@media (hover:hover){.tab:hover .ti{background:var(--ct)} .tab[aria-pressed="true"]:hover .ti{background:var(--c)}}
 
-/* ======================= YÜZEN KONTROL ÇUBUĞU ======================= */
-.dock-wrap{position:sticky;top:12px;z-index:40;margin-top:-62px}
-.dock{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px;border-radius:26px;
-  background:rgba(255,255,255,.98);
-  border:2px solid #fff;box-shadow:0 6px 0 var(--line-2),0 26px 50px -26px rgba(15,23,42,.5)
-}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;flex:0 1 auto}
-.tab{
-  --c:#1E40AF;--cd:#1E3A8A;--ct:#DBEAFE;
-  display:flex;align-items:center;gap:11px;min-height:60px;padding:8px 16px 8px 8px;border-radius:17px;cursor:pointer;text-align:left;
-  background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);
-  transition:transform .12s var(--ease),box-shadow .12s,background .2s,border-color .2s
-}
-.tab:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
-.tab:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.tab .ti{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--ct);color:var(--cd);font-weight:900;font-size:1.25rem;flex:none;transition:.2s}
-.tab .ti svg{width:22px;height:22px}
-.tab b{display:block;font-weight:900;font-size:1rem;line-height:1.15}
-.tab small{display:block;font-weight:700;font-size:.76rem;color:var(--soft)}
-.tab[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 5px 0 var(--cd)}
-.tab[aria-pressed="true"] .ti{background:#fff;color:var(--c)}
-.tab[aria-pressed="true"] small{color:rgba(255,255,255,.86)}
-
-.tools{display:flex;align-items:center;gap:10px;flex:1 1 440px;justify-content:flex-end}
-.search{position:relative;flex:1 1 240px;min-width:230px;max-width:none}
-.search input{
-  width:100%;height:56px;border-radius:17px;border:2px solid var(--line);background:#F8FAFC;
-  padding:0 84px 0 50px;font:inherit;font-weight:700;font-size:1rem;color:var(--ink);outline:none;
-  box-shadow:inset 0 2px 0 rgba(15,23,42,.04);transition:border-color .2s,box-shadow .2s,background .2s
-}
-.search input::placeholder{color:#94A3B8;font-weight:700}
-.search input:focus{border-color:var(--cobalt);background:#fff;box-shadow:0 0 0 5px rgba(37,99,235,.15)}
-.search .s-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:#64748B;pointer-events:none}
-.search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:inherit;font-weight:900;font-size:.8rem;color:#64748B;
-  border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;padding:1px 8px;background:#fff}
-.search .clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:12px;border:0;background:#E2E8F0;cursor:pointer;display:none;place-items:center}
+.tools{display:flex;align-items:center;gap:8px;flex:1 1 440px}
+.search{position:relative;flex:1 1 200px;min-width:0}
+.search input{width:100%;height:50px;border-radius:10px;border:1px solid var(--line-2);background:#fff;padding:0 46px 0 46px;font-size:1rem;outline-offset:0}
+.search input::placeholder{color:var(--soft)}
+.search input::-webkit-search-cancel-button{display:none}
+.search .s-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:21px;height:21px;color:var(--soft);pointer-events:none}
+.search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:inherit;font-size:.85rem;color:var(--soft);border:1px solid var(--line-2);border-radius:5px;padding:0 7px}
+.search .clear{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;background:none;cursor:pointer;display:none;place-items:center}
+.search .clear svg{width:20px;height:20px}
 .search.has .clear{display:grid}.search.has kbd{display:none}
-.icon-btn{
-  position:relative;flex:none;width:56px;height:56px;border-radius:17px;cursor:pointer;display:grid;place-items:center;
-  background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);color:var(--ink-2);
-  transition:transform .12s var(--ease),box-shadow .12s,background .2s
-}
-.icon-btn svg{width:24px;height:24px}
-.icon-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
-.icon-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.icon-btn.on{background:#EEF2FF;border-color:#C7D2FE;color:#4338CA;box-shadow:0 4px 0 #C7D2FE}
-.icon-btn.la{width:auto;padding:0 14px 0 10px;display:flex;gap:6px;font-weight:900;font-size:.9rem;color:#1E3A8A}
-.icon-btn.ring::after{content:"";position:absolute;inset:-4px;border-radius:20px;border:3px solid #60A5FA;animation:ring 1s ease-out infinite}
-@keyframes ring{from{opacity:1;transform:scale(.95)}to{opacity:0;transform:scale(1.18)}}
+.icon-btn{position:relative;flex:none;width:50px;height:50px;border-radius:10px;cursor:pointer;display:grid;place-items:center;background:#fff;border:1px solid var(--line-2);transition:background .15s}
+.icon-btn svg{width:23px;height:23px}
+.icon-btn:active,.icon-btn.on{background:#E9EDF8}
+.icon-btn.la{width:auto;padding:0 14px 0 10px;display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.icon-btn.ring{background:#F0B429}
 
-/* --- Akustik Stüdyo açılır paneli --- */
+/* Akustik stüdyo paneli */
 .studio-wrap{position:relative}
-.studio{
-  position:absolute;right:0;top:calc(100% + 14px);width:340px;z-index:60;padding:18px;border-radius:22px;background:#fff;
-  border:2px solid var(--line);box-shadow:0 6px 0 var(--line),0 34px 60px -22px rgba(15,23,42,.45);animation:pop .22s var(--ease)
-}
-@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}}
-.studio h4{margin:.7em 0 .8em;font-size:1.1rem;font-weight:900}
-.sw-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:16px;background:#F8FAFC;border:2px solid var(--line);cursor:pointer}
-.sw-row b{display:block;font-weight:900;font-size:.95rem}.sw-row small{color:var(--soft);font-weight:700;font-size:.78rem}
+.studio{position:absolute;right:0;top:calc(100% + 10px);width:min(350px,90vw);z-index:60;padding:16px;border-radius:14px;background:#fff;border:1px solid var(--line-2);box-shadow:0 18px 40px -18px rgba(24,32,51,.45);max-height:75vh;overflow:auto}
+.studio h4{margin:.1em 0 .7em;font-size:1.15rem}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border-radius:10px;background:var(--bg);cursor:pointer}
+.sw-row b,.sbtn b{display:block;font-weight:600;font-size:1rem}.sw-row small,.sbtn small{color:var(--soft);font-size:.9rem;display:block}
 .sw-row input{position:absolute;opacity:0;pointer-events:none}
-.sw{flex:none;width:58px;height:34px;border-radius:99px;background:#CBD5E1;position:relative;transition:.2s;box-shadow:inset 0 2px 0 rgba(0,0,0,.08)}
-.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:.22s var(--ease)}
-.sw-row input:checked + .sw{background:#4F46E5}
-.sw-row input:checked + .sw::after{left:28px}
-.sw-row input:focus-visible + .sw{outline:4px solid #93C5FD;outline-offset:2px}
-.vol{display:flex;align-items:center;gap:12px;margin:12px 2px 14px;font-weight:800;font-size:.85rem;color:var(--muted)}
-.vol input{flex:1;accent-color:#4F46E5;height:28px}
-.sbtns{display:grid;gap:9px}
-.sbtn{
-  display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;cursor:pointer;
-  background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .12s,box-shadow .12s
-}
-.sbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.sbtn .si{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff}
-.sbtn .si svg{width:22px;height:22px}
-.sbtn b{display:block;font-weight:900;font-size:.95rem}.sbtn small{display:block;font-weight:700;color:var(--soft);font-size:.76rem}
-.sbtn.playing{border-color:#A5B4FC;box-shadow:0 4px 0 #A5B4FC}
-.sbtn.playing .si{animation:bump .5s ease-in-out infinite alternate}
-@keyframes bump{to{transform:scale(1.08)}}
+.sw{flex:none;width:52px;height:30px;border-radius:99px;background:#A7AFBD;position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s var(--ease)}
+.sw-row input:checked + .sw{background:var(--cobalt)} .sw-row input:checked + .sw::after{left:26px}
+.sw-row input:focus-visible + .sw{outline:3px solid var(--ink);outline-offset:2px}
+.vol{display:flex;align-items:center;gap:12px;margin:10px 2px;font-weight:600;font-size:.95rem}
+.vol input{flex:1;accent-color:var(--cobalt);height:44px;min-width:0}
+.sbtns{display:grid;gap:8px}
+.sbtn{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 10px;border-radius:10px;cursor:pointer;background:#fff;border:1px solid var(--line-2)}
+.sbtn .si{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff} .sbtn .si svg{width:21px;height:21px}
+.sbtn.playing{background:#E9EDF8;border-color:var(--cobalt)}
 
-/* ======================= BÖLÜM BAŞLIĞI ======================= */
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:38px 0 18px}
-.section-head h2{margin:.45em 0 0;font-size:1.6rem;font-weight:900;color:var(--ink)}
-.section-head h2 span{color:var(--cobalt)}
-.count-pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--muted);font-size:.92rem;padding:10px 14px;border-radius:14px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
-.count-pill svg{width:18px;height:18px;color:var(--cobalt)}
+/* ---------- Bölüm başlığı ---------- */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:26px 0 14px}
+.section-head .ribbon{display:none}
+.section-head h2{margin:0;font-size:1.55rem;line-height:1.25;font-weight:700}
+.count-pill{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:1rem} .count-pill svg{width:18px;height:18px}
 
-/* ======================= BENTO IZGARA ======================= */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;grid-auto-flow:dense}
+/* ---------- Ders kartları ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;grid-auto-flow:dense}
 @media (max-width:1240px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:580px){.bento{grid-template-columns:1fr}}
-
-.card{
-  --a:#2563EB;--ad:#1D4ED8;--ae:#1E3A8A;--at:#DBEAFE;--al:#BFDBFE;
-  position:relative;display:flex;flex-direction:column;padding:12px;border-radius:26px;background:var(--card);
-  border:2px solid var(--line);box-shadow:0 6px 0 var(--line-2),0 20px 36px -26px rgba(15,23,42,.4);
-  transition:transform .28s var(--ease),box-shadow .28s,border-color .28s
-}
+@media (max-width:560px){.bento{grid-template-columns:1fr}}
+.card{--a:#3A56D4;--ad:#2D439B;--ae:#2D439B;--at:#EEF1FC;--al:#BAC5F1;position:relative;display:flex;flex-direction:column;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:border-color .15s,box-shadow .15s}
 .card[hidden]{display:none}
-.card:hover,.card:focus-within{transform:translateY(-5px);border-color:var(--a);box-shadow:0 9px 0 var(--ad),0 30px 44px -24px var(--al)}
-.card.enter{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
-@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}}
-
-.banner{
-  position:relative;height:146px;border-radius:18px;overflow:hidden;
-  background:radial-gradient(130% 140% at 0% 0%,#fff 0%,var(--at) 62%);border:2px solid var(--al)
-}
+@media (hover:hover){.card:hover{border-color:var(--a);box-shadow:0 10px 26px -16px rgba(24,32,51,.5)}}
+.card:focus-within{border-color:var(--a)}
+.banner{position:relative;height:132px;overflow:hidden;background:var(--at)}
 .banner svg{display:block;width:100%;height:100%}
-.dots{position:absolute;top:12px;right:14px;display:flex;gap:4px;z-index:2}
-.dots i{width:6px;height:6px;border-radius:50%;background:var(--a);opacity:.55}
-.cbody{display:flex;flex-direction:column;flex:1;padding:16px 6px 4px}
+.dots{display:none}
+.cbody{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}
 .meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.badge{font-weight:900;font-size:.7rem;letter-spacing:.15em;padding:.48em .95em;border-radius:9px;color:#fff;background:var(--g);box-shadow:0 3px 0 var(--gd);white-space:nowrap}
-.no{font-weight:900;font-size:.95rem;letter-spacing:.08em;color:var(--line-2)}
-.card h3{margin:.62em 0 .38em;font-size:1.2rem;line-height:1.22;font-weight:900;color:var(--ink)}
-.card p{margin:0 0 .85em;color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.48}
-mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow:0 2px 0 #FACC15}
-.skills{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 16px;padding:0}
-.skills li{font-weight:800;font-size:.74rem;padding:.32em .75em;border-radius:99px;color:var(--ae);background:#fff;border:2px solid var(--al)}
-.actions{margin-top:auto;display:flex;gap:10px}
-.btn3d{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 16px;border-radius:15px;
-  background:var(--ad);color:#fff;text-decoration:none;font-weight:900;font-size:.95rem;letter-spacing:.01em;white-space:nowrap;
-  box-shadow:0 5px 0 var(--ae);transition:transform .1s,box-shadow .1s,filter .2s
-}
-.btn3d svg{width:20px;height:20px;transition:transform .25s var(--ease)}
-.btn3d:hover{filter:brightness(1.1)}
-.btn3d:hover svg{transform:translateX(4px)}
-.btn3d:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ae)}
-.btn-eye{
-  flex:none;width:54px;min-height:54px;border-radius:15px;cursor:pointer;display:grid;place-items:center;
-  background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);color:var(--ad);transition:transform .1s,box-shadow .1s
-}
-.btn-eye svg{width:24px;height:24px}
-.btn-eye:hover{border-color:var(--al);box-shadow:0 4px 0 var(--al)}
-.btn-eye:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.badge{color:var(--gd)} .no{display:none}
+.card h3{margin:.15em 0 .35em;font-size:1.22rem;line-height:1.28;font-weight:700}
+.card p{margin:0 0 .8em;color:var(--muted);font-size:1rem;line-height:1.45}
+mark{background:#F9DE98;color:inherit;border-radius:3px}
+.skills{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0 0 14px;padding:0}
+.skills li{font-size:.93rem;color:var(--ae);font-weight:500}
+.actions{margin-top:auto;display:flex;gap:8px}
+.btn3d{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 14px;border-radius:10px;background:var(--a);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;white-space:nowrap;transition:background .15s}
+.btn3d svg{width:19px;height:19px} .btn3d:hover,.btn3d:active{background:var(--ad)}
+.btn-eye{flex:none;width:50px;min-height:50px;border-radius:10px;cursor:pointer;display:grid;place-items:center;background:#fff;border:1px solid var(--al);color:var(--ad)}
+.btn-eye svg{width:23px;height:23px} .btn-eye:active{background:var(--at)}
+/* Genel stüdyo: her sınıfın ortak kartı, iki sütun */
+.card.featured{grid-column:span 2;flex-direction:row}
+.card.featured .banner{flex:0 0 42%;height:auto;display:flex;align-items:center}
+.card.featured h3{font-size:1.45rem}
+.feat-flag{display:none}
+.modules{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.modules li{display:flex;align-items:center;gap:6px;font-size:.95rem;font-weight:500} .modules li span{font-weight:700;color:var(--ad)}
+@media (max-width:760px) and (orientation:portrait){.card.featured{grid-column:auto;flex-direction:column}.card.featured .banner{flex:none;height:132px}}
+.card.soon{border-style:dashed;align-items:center;justify-content:center;text-align:center;padding:24px}
+.soon-ill{width:140px;height:100px}
+.empty{display:none;text-align:center;padding:40px 20px} .empty.show{display:block}
+.empty svg{width:110px;height:84px} .empty h3{margin:.3em 0;font-size:1.3rem} .empty p{color:var(--muted);margin:0 0 16px}
+.btn-soft{min-height:50px;padding:0 22px;border-radius:10px;border:1px solid var(--cobalt);background:#fff;color:#2D439B;font-weight:600;cursor:pointer}
 
-/* --- Öne çıkan master kart --- */
-.card.featured{grid-column:span 2;grid-row:span 2;border:3px solid var(--cobalt);
-  box-shadow:0 8px 0 var(--cobalt-d),0 34px 60px -30px rgba(37,99,235,.65);
-  background:linear-gradient(180deg,#fff 0%,#fff 70%,#F5F8FF 100%)}
-.card.featured:hover,.card.featured:focus-within{border-color:var(--cobalt);box-shadow:0 10px 0 var(--cobalt-d),0 40px 70px -30px rgba(37,99,235,.75)}
-.card.featured .banner{height:auto;flex:1 1 auto;min-height:250px;display:flex;align-items:center;
-  background:
-    repeating-radial-gradient(circle at 18% 50%, rgba(37,99,235,.07) 0 2px, transparent 2px 26px),
-    radial-gradient(70% 60% at 80% 15%, rgba(99,102,241,.18), transparent 70%),
-    radial-gradient(130% 140% at 0% 0%,#fff 0%,var(--at) 62%)}
-.card.featured .banner::before{content:"BUGÜNÜN ISINMASI · SES · KULAK · RİTİM";position:absolute;left:20px;top:16px;font-weight:900;font-size:.68rem;letter-spacing:.2em;color:#1D4ED8;opacity:.7}
-@media (max-width:580px){.card.featured .banner::before{display:none}}
-@media (max-width:1240px) and (min-width:581px){.btn3d{font-size:.9rem}}
-.card.featured h3{font-size:1.6rem}
-.card.featured p{font-size:1rem}
-.feat-flag{position:absolute;top:-16px;left:26px;z-index:3}
-.feat-flag svg{width:14px;height:14px}
-.modules{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.modules li{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;background:#F8FAFC;border:2px solid var(--line);font-weight:800;font-size:.88rem;color:var(--ink-2)}
-.modules li span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#DBEAFE;color:#1D4ED8;font-weight:900;font-size:.85rem;flex:none}
-@media (max-width:580px){.card.featured{grid-column:auto;grid-row:auto}.card.featured .banner{min-height:180px}}
-
-/* --- Hazırlanan 5. sınıf alanı --- */
-.card.soon{border:2px dashed #FDBA74;background:#FFF7ED;box-shadow:0 6px 0 #FED7AA;align-items:center;justify-content:center;text-align:center;padding:26px 20px;min-height:280px}
-.card.soon:hover{transform:none;border-color:#FB923C;box-shadow:0 6px 0 #FED7AA}
-.soon-ill{width:150px;height:110px}
-.card.soon h3{color:#9A3412}
-.card.soon p{color:#9A3412;opacity:.85;max-width:30ch;margin-inline:auto}
-
-/* --- Boş sonuç --- */
-.empty{display:none;text-align:center;padding:48px 20px;border-radius:26px;background:#fff;border:2px dashed var(--line-2);margin-top:8px}
-.empty.show{display:block}
-.empty svg{width:120px;height:90px}
-.empty h3{margin:.4em 0 .2em;font-weight:900;font-size:1.3rem}
-.empty p{color:var(--muted);font-weight:700;margin:0 0 18px}
-.btn-soft{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:15px;border:2px solid #C7D2FE;background:#EEF2FF;color:#3730A3;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #C7D2FE}
-.btn-soft:active{transform:translateY(3px);box-shadow:0 1px 0 #C7D2FE}
-
-/* ======================= ODAK MODU (önizleme) ======================= */
-.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(15,23,42,.72);animation:fade .2s ease}
+/* ---------- Büyük önizleme ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(24,32,51,.72)}
 .overlay[hidden]{display:none}
-@keyframes fade{from{opacity:0}}
-.sheet{
-  --a:#2563EB;--ad:#1D4ED8;--ae:#1E3A8A;--at:#DBEAFE;--al:#BFDBFE;
-  position:relative;width:min(1120px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1.15fr 1fr;
-  background:#fff;border-radius:30px;border:3px solid var(--a);box-shadow:0 9px 0 var(--ad),0 50px 90px -30px rgba(0,0,0,.6);animation:pop .3s var(--ease)
-}
-.sheet .banner{height:100%;min-height:380px;border:0;border-radius:0}
-.sheet-body{padding:34px 32px 28px;display:flex;flex-direction:column}
-.sheet-body h3{margin:.55em 0 .35em;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.15;font-weight:900}
-.sheet-body p{margin:0 0 1.1em;color:var(--muted);font-weight:650;font-size:1.06rem;line-height:1.55}
-.sheet-body h4{margin:.2em 0 .6em;font-size:.74rem;letter-spacing:.17em;font-weight:900;color:var(--soft)}
-.sheet .skills li{font-size:.86rem;padding:.42em .9em}
-.path{display:flex;align-items:center;gap:8px;font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.82rem;color:var(--soft);background:#F8FAFC;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 18px;word-break:break-all}
-.path svg{width:16px;height:16px;flex:none}
-.sheet-nav{margin-top:auto;display:flex;gap:10px;align-items:stretch}
-.sheet-nav .btn3d{min-height:60px;font-size:1.08rem}
-.closeX{
-  position:absolute;top:16px;right:16px;z-index:5;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;
-  background:#334155;color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #0F172A
-}
-.closeX svg{width:24px;height:24px}
-.closeX:active{transform:translateY(3px);box-shadow:0 1px 0 #0F172A}
-.hint{margin-top:12px;font-size:.78rem;font-weight:700;color:#94A3B8;text-align:center}
-@media (max-width:860px){.sheet{grid-template-columns:1fr}.sheet .banner{min-height:220px}}
+.sheet{--a:#3A56D4;--ad:#2D439B;--ae:#2D439B;--at:#EEF1FC;--al:#BAC5F1;position:relative;width:min(1120px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border-radius:16px}
+.sheet .banner{height:100%;min-height:360px}
+.sheet-body{padding:30px 30px 22px;display:flex;flex-direction:column}
+.sheet-body h3{margin:.15em 48px .4em 0;font-size:clamp(1.5rem,2.2vw,2.1rem);line-height:1.2}
+.sheet-body p{margin:0 0 1em;color:var(--muted);font-size:1.08rem;line-height:1.5}
+.sheet-body h4{margin:0 0 .4em;font-size:1rem}
+.path{display:none}
+.sheet-nav{margin-top:auto;display:flex;gap:8px} .sheet-nav .btn3d{min-height:56px;font-size:1.1rem} .sheet-nav .btn-eye{min-height:56px;width:56px}
+.closeX{position:absolute;top:14px;right:14px;z-index:5;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:#fff;display:grid;place-items:center} .closeX svg{width:22px;height:22px}
+.hint{margin-top:10px;font-size:.92rem;color:var(--soft);text-align:center}
+@media (max-width:860px) and (orientation:portrait){.sheet{grid-template-columns:1fr}.sheet .banner{min-height:200px}}
 
-/* ======================= ALT BİLGİ ======================= */
-.foot{margin:56px 0 0;padding:26px 0 34px;border-top:2px solid var(--line);text-align:center}
-.foot .sig{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--muted);font-size:.95rem}
-.foot .sig svg{width:20px;height:20px;color:#4F46E5}
-.foot .keys{margin-top:8px;font-size:.78rem;font-weight:700;color:#94A3B8}
-.foot kbd{font:inherit;font-weight:900;border:2px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;background:#fff;color:var(--muted)}
+/* ---------- Alt bilgi ---------- */
+.foot{margin:36px 0 0;padding:18px 0 26px;border-top:1px solid var(--line);text-align:center}
+.foot .sig{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:1rem} .foot .sig svg{width:19px;height:19px}
+.foot .keys{margin-top:6px;font-size:.9rem;color:var(--soft)}
+.foot kbd{font:inherit;border:1px solid var(--line-2);border-radius:4px;padding:0 6px;background:#fff}
 
-/* ======================= SVG İLLÜSTRASYON ANİMASYONLARI ======================= */
+/* ---------- Dar ekran ---------- */
+@media (max-width:760px){
+  .wrap{padding:0 calc(14px + var(--sag)) 0 calc(14px + var(--sol))}
+  .dock-wrap{position:static} .glass-row{display:none}
+  .tabs{flex-basis:100%} .tab .ti{width:42px;height:33px} .tab small{display:none} .tab b{font-size:.92rem;white-space:normal}
+}
+/* ---------- Yatay telefon ----------
+   Başlık ve dizek tek satıra iner, kartlar resimsiz ve üç sütun olur: ilk ekranda altı ders görünür. */
+@media (orientation:landscape) and (max-height:500px){
+  html{font-size:13px}
+  .wrap{padding:0 calc(10px + var(--sag)) 0 calc(10px + var(--sol))}
+  .stage{padding:5px 0} .stage-inner{flex-wrap:nowrap} .logo-tile{width:36px;height:36px} .logo-tile svg{width:21px;height:21px} .brand{gap:10px}
+  .brand h1{font-size:17px;white-space:nowrap} .brand .ribbon,.tagline{display:none}
+  .glass-row{display:flex;flex-wrap:nowrap} .glass small{display:none} .glass .gi svg{width:16px;height:16px} .glass b{font-size:12.5px;white-space:nowrap} .glass:nth-child(2){display:none}
+  .dock-wrap{position:sticky} .dock{flex-wrap:nowrap;gap:8px;padding:4px 0}
+  .tabs{--ara:7px;flex:0 1 auto;gap:0;padding:0 4px} .tabs::before{top:3px}
+  .tab{flex:0 0 auto;min-width:46px;padding:0 3px;gap:0}
+  .tab .ti,.tab:nth-child(n) .ti{width:30px;height:24px;margin:calc(var(--y)*.35) 0 calc(11px - var(--y)*.35);border-width:2.5px;font-size:14px} .tab .ti svg{width:12px;height:12px}
+  .tab b{font-size:12.5px;line-height:1.15;white-space:nowrap} .tab small{display:none}
+  .tools{flex:1 1 0;gap:5px;min-width:0} .search input{height:40px;padding:0 8px 0 32px} .search .s-ico{left:9px;width:17px;height:17px} .search kbd{display:none} .search .clear{width:38px;height:38px;top:1px;right:1px}
+  .icon-btn{width:40px;height:40px} .icon-btn.la{font-size:0;gap:0;width:40px;padding:0;justify-content:center} .icon-btn svg{width:20px;height:20px}
+  .section-head{margin:8px 0 6px} .section-head h2{font-size:15px} .count-pill{font-size:12.5px}
+  .bento{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .card{border-left:4px solid var(--a);border-radius:10px} .card .banner{display:none}
+  .cbody{padding:7px 10px 9px} .card .badge{font-size:12.5px;line-height:1.2} .card h3,.card.featured h3{font-size:14.5px;line-height:1.2;margin:1px 0 2px}
+  .card p{font-size:12.5px;line-height:1.3;margin:0 0 6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .card .skills,.modules{display:none} .card.featured{grid-column:auto}
+  .btn3d{min-height:40px;font-size:13px} .btn-eye{width:40px;min-height:40px}
+  .overlay{padding:8px} .sheet{max-height:calc(100vh - 16px);grid-template-columns:.7fr 1fr} .sheet .banner{min-height:0}
+  .sheet-body{padding:12px 14px} .sheet-body h3{font-size:17px} .sheet-body p{font-size:13px;line-height:1.35;margin-bottom:6px} .sheet-nav .btn3d,.sheet-nav .btn-eye{min-height:42px} .hint{display:none} .closeX{width:40px;height:40px;top:8px;right:8px}
+  .foot{margin-top:12px;padding:8px 0} .foot .keys{display:none}
+}
+
+/* ---------- Kart çizimlerinin hareketi (yalnızca üstüne gelince) ---------- */
 .ill{font-family:var(--font);font-weight:900}
 .ill text{font-family:var(--font);font-weight:900}
 .ill *{animation-play-state:paused!important}
@@ -329,19 +230,7 @@ mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow
 .a-sing{transform-box:fill-box;transform-origin:center;animation:sing .42s ease-in-out infinite alternate}
 @keyframes sing{from{transform:scaleY(.45)}to{transform:scaleY(1.35)}}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
-@media (max-width:700px){
-  .wrap{padding:0 16px}
-  .stage{padding-top:26px}
-  .logo-tile{width:64px;height:64px;border-radius:19px}
-  .tools{flex-basis:100%;flex-wrap:wrap;justify-content:flex-start}
-  .search{max-width:none;flex-basis:100%}
-  .dock-wrap{position:relative;top:0}
-  .tab{flex:1 1 140px}
-  .tab{padding-right:12px}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -355,9 +244,9 @@ mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M18 35V12l20-5v23" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="35" r="6" fill="#fff"/><circle cx="33" cy="30" r="6" fill="#fff"/></svg>
       </button>
       <div>
-        <span class="ribbon">MEB MÜZİK DERSİ · 5-8. SINIF</span>
-        <h1>ETKİLEŞİMLİ MÜZİK ATÖLYESİ</h1>
-        <p class="tagline">İnteraktif Eğitim ve Stüdyo Arşivi · <b>Web Audio API</b> Tabanlı Müzik Uygulamaları</p>
+        <span class="ribbon">MEB Müzik Dersi, 5–8. Sınıf</span>
+        <h1>Etkileşimli Müzik Atölyesi</h1>
+        <p class="tagline">Dokunarak dinle, çal, söyle ve bestele.</p>
       </div>
     </div>
     <div class="glass-row">
@@ -396,7 +285,7 @@ mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow
         <div class="studio-wrap">
           <button class="icon-btn" id="soundBtn" type="button" aria-expanded="false" aria-controls="studio" title="Akustik Stüdyo"></button>
           <div class="studio" id="studio" hidden>
-            <span class="ribbon sm violet">AKUSTİK STÜDYO</span>
+            <span class="ribbon sm violet">Akustik Stüdyo</span>
             <h4>Sınıfın kulağını açalım</h4>
             <label class="sw-row">
               <span><b>Dokunuş sesleri</b><small>Kartlara dokununca yumuşak arp tınısı</small></span>
@@ -422,7 +311,7 @@ mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow
 <main class="wrap">
   <div class="section-head">
     <div>
-      <span class="ribbon teal sm">DERS MODÜLLERİ</span>
+      <span class="ribbon teal sm">Ders Modülleri</span>
       <h2 id="secTitle">Sahnedeki <span>tüm uygulamalar</span></h2>
     </div>
     <span class="count-pill" id="countPill" aria-live="polite"></span>
@@ -452,7 +341,7 @@ mark{background:#FEF08A;color:inherit;border-radius:5px;padding:0 2px;box-shadow
       <div><span class="badge" id="mBadge"></span></div>
       <h3 id="mTitle"></h3>
       <p id="mDesc"></p>
-      <h4>BU UYGULAMADA KAZANILAN BECERİLER</h4>
+      <h4>Bu uygulamada kazanılan beceriler</h4>
       <ul class="skills" id="mSkills"></ul>
       <div class="path" id="mPath"></div>
       <div class="sheet-nav">
@@ -485,7 +374,7 @@ const APPS = [
     long:"Her dersin başında veya bireysel pratiklerde kullanılabilecek; Sol, Fa ve Do anahtarı seçenekli sınırsız nota okuma, ezgi yankısı, tiz-pes ayrımı ve ritim diktesi kokpiti.",
     skills:["Sol · Fa · Do Anahtarı","Kulak Eğitimi","Ritim Diktesi"],
     keys:"günlük egzersiz kokpit sol fa do anahtarı nota avı kulak ritim ısıtma konservatuvar tiyatro",
-    theme:["#2563EB","#1D4ED8","#EFF6FF"]
+    theme:["#2459C4","#1D3F7F","#E9F0FB"]
   },
 
   /* ================= 5. SINIF MODÜLLERİ (6 UYGULAMA) ================= */
@@ -497,7 +386,7 @@ const APPS = [
     long:"Ezgi sentezlenerek çalarken sözler eş zamanlı akar, nefes yerlerinde işaret yanar; doğru duruş, nefes ısınması ve Nefes Avcıları kulak oyunuyla marşımız pekiştirilir.",
     skills:["Nefes Kontrolü","Doğru Söyleme","Kulaktan Takip"],
     keys:"istiklal marşı nefes duruş söyleme milli marş 5. sınıf",
-    theme:["#FF5C72","#D93850","#FFF0F3"]
+    theme:["#3A56D4","#2D439B","#EEF1FC"]
   },
   {
     id:"5-beden-perkusyonu", grade:"5", ill:"motif",
@@ -507,7 +396,7 @@ const APPS = [
     long:"Müzik eserlerine bedensel hareketlerle eşlik etme, gruplar halinde 2/4'lük döngüde ritim kurma ve Yankı oyunuyla ritim tekrarı atölyesi.",
     skills:["Beden Perküsyonu","2/4 Ölçü","Ritim Yankısı"],
     keys:"beden perküsyonu alkış ritim yankı 2/4 hareket 5. sınıf",
-    theme:["#FF5C72","#D93850","#FFF0F3"]
+    theme:["#3A56D4","#2D439B","#EEF1FC"]
   },
   {
     id:"5-muzigin-yazisi", grade:"5", ill:"ekcizgi",
@@ -517,7 +406,7 @@ const APPS = [
     long:"Dokunmatik dizek üzerinde her sembolü sesli ve açıklamalı inceleme, ardından iki takımlı sembol yerleştirme yarışması.",
     skills:["Sembol Tanıma","Dizek Bilgisi","Müzik Okuryazarlığı"],
     keys:"dizek sol anahtarı ölçü çizgisi bitiş sembol nota yazısı 5. sınıf",
-    theme:["#FF5C72","#D93850","#FFF0F3"]
+    theme:["#3A56D4","#2D439B","#EEF1FC"]
   },
   {
     id:"5-vuruslari-paylasalim", grade:"5", ill:"aksak",
@@ -527,7 +416,7 @@ const APPS = [
     long:"Elin inip kalkma animasyonuyla vuruş takibi yapma, 2/4'lük ölçüleri doğru süre değerleriyle doldurma ve sesli kontrol simülatörü.",
     skills:["Nota Süreleri","2/4 Ölçü Kurma","Vuruş Takibi"],
     keys:"dörtlük sekizlik sus 2/4 vuruş süre değeri 5. sınıf",
-    theme:["#FF5C72","#D93850","#FFF0F3"]
+    theme:["#3A56D4","#2D439B","#EEF1FC"]
   },
   {
     id:"5-elimdeki-dizek", grade:"5", ill:"kokpit",
@@ -537,7 +426,7 @@ const APPS = [
     long:"Parmaklar ve parmak aralarıyla dizek eşleştirmesi yapma, kulaktan nota bulma ve Dizekte Yakala grup yarışması.",
     skills:["Nota Okuma","El Dizeği","Kulaktan Ses Bulma"],
     keys:"re mi fa sol la el dizeği nota okuma 5. sınıf",
-    theme:["#FF5C72","#D93850","#FFF0F3"]
+    theme:["#3A56D4","#2D439B","#EEF1FC"]
   },
   {
     id:"5-hiz-terimleri", grade:"5", ill:"aksak",
@@ -547,7 +436,7 @@ const APPS = [
     long:"Aynı ezgiyi üç farklı tempoda görsel metronom eşliğinde dinleme, kulaktan hız tahmini ve hıza uygun hareket oyunu.",
     skills:["Hız Terimleri","Tempo Algısı","Metronom"],
     keys:"andante moderato allegro hız tempo metronom yavaş hızlı 5. sınıf",
-    theme:["#FF5C72","#D93850","#FFF0F3"]
+    theme:["#3A56D4","#2D439B","#EEF1FC"]
   },
 
   /* ================= 6. SINIF MODÜLLERİ (6 UYGULAMA) ================= */
@@ -559,7 +448,7 @@ const APPS = [
     long:"Koro, solo ve eşlikli söyleme türlerini tanıyan; çok sesli dinleme ve vokal sentez atölyesiyle sesleri katman katman ayrıştıran uygulama.",
     skills:["Çok Seslilik","Koro Bilinci","Eleştirel Dinleme"],
     keys:"koro solo eşlik vokal şarkı söyleme çok sesli 6. sınıf",
-    theme:["#0D9488","#0F766E","#CCFBF1"]
+    theme:["#0B766C","#0D5753","#E4F3F1"]
   },
   {
     id:"6-belirli-gun-haftalar", grade:"6", ill:"koro",
@@ -569,7 +458,7 @@ const APPS = [
     long:"Önemli gün ve haftalara ait marş ve şarkıları dinleyerek anlam bütünlüğü içinde seslendirme ve eşleştirme atölyesi.",
     skills:["Kültürel Değerler","Repertuvar","Anlamlı Söyleme"],
     keys:"belirli gün ve haftalar bayram marş şarkı tören 6. sınıf",
-    theme:["#0D9488","#0F766E","#CCFBF1"]
+    theme:["#0B766C","#0D5753","#E4F3F1"]
   },
   {
     id:"6-gurluk-terimleri", grade:"6", ill:"insansesi",
@@ -579,7 +468,7 @@ const APPS = [
     long:"Müziğin ses şiddeti değişimlerini canlı dinamik göstergelerle dinleme ve kulaktan gürlük basamaklarını ayırt etme stüdyosu.",
     skills:["Gürlük Nüansları","Dinamik Algı","İşitsel Ayrım"],
     keys:"gürlük piano forte kreşendo dekreşendo nüans ses şiddeti 6. sınıf",
-    theme:["#0D9488","#0F766E","#CCFBF1"]
+    theme:["#0B766C","#0D5753","#E4F3F1"]
   },
   {
     id:"6-nota-sus-4-4", grade:"6", ill:"aksak",
@@ -589,7 +478,7 @@ const APPS = [
     long:"Nota ve sus sürelerini 4/4'lük ölçü kalıbı içinde birleştirerek ritim cümleleri oluşturma ve sesli tartım kontrolü.",
     skills:["4/4'lük Ölçü","Nota ve Suslar","Ritim Kurma"],
     keys:"birlik ikilik dörtlük sekizlik sus 4/4 ölçü tartım 6. sınıf",
-    theme:["#0D9488","#0F766E","#CCFBF1"]
+    theme:["#0B766C","#0D5753","#E4F3F1"]
   },
   {
     id:"6-turk-muzigi-turleri", grade:"6", ill:"turler",
@@ -599,7 +488,7 @@ const APPS = [
     long:"Geleneksel Türk müziği türlerini karakteristik ezgi, usul ve çalgı yapılarıyla karşılaştıran etkileşimli dinleme modülü.",
     skills:["Türsel Ayırt Etme","Kültürel Miras","Dinleme Analizi"],
     keys:"türk müziği türleri halk sanat tasavvuf askeri mehter 6. sınıf",
-    theme:["#0D9488","#0F766E","#CCFBF1"]
+    theme:["#0B766C","#0D5753","#E4F3F1"]
   },
   {
     id:"6-turk-muzigi-calgilari", grade:"6", ill:"calgilar",
@@ -609,7 +498,7 @@ const APPS = [
     long:"Bağlama, ud, ney, kemençe, kanun ve kudüm gibi geleneksel çalgılarımızın ses renklerini tanıtan ve toplulukları inceleyen atölye.",
     skills:["Çalgı Tanıma","Tını Analizi","Topluluk Kültürü"],
     keys:"türk müziği çalgıları bağlama ud ney kemençe kanun kudüm 6. sınıf",
-    theme:["#0D9488","#0F766E","#CCFBF1"]
+    theme:["#0B766C","#0D5753","#E4F3F1"]
   },
 
   /* ================= 7. SINIF MODÜLLERİ (8 UYGULAMA) ================= */
@@ -621,7 +510,7 @@ const APPS = [
     long:"Ek çizgilerle genişleyen ses alanını ve yanına nokta alan notaların uzayan süre değerlerini etkileşimli dizek üzerinde kavrama.",
     skills:["Ek Çizgiler","Çoğaltma Noktası","Süre Hesaplama"],
     keys:"ek çizgi çoğaltma noktası noktalı nota kalın ince sesler 7. sınıf",
-    theme:["#BE185D","#9D174D","#FCE7F3"]
+    theme:["#6D3BD1","#4F2F98","#F1EBFC"]
   },
   {
     id:"7-tekrar-aksak", grade:"7", ill:"aksak",
@@ -631,7 +520,7 @@ const APPS = [
     long:"Nota yazımındaki dönüş işaretlerinin işleyişini ve 7/8'lik aksak ölçünün farklı vurgulu gruplanışlarını deneyimleme stüdyosu.",
     skills:["Tekrar İşaretleri","7/8 Aksak Ölçü","Usul Vurgusu"],
     keys:"tekrar işareti röpriz senyö da capo fine 7/8 aksak ölçü 7. sınıf",
-    theme:["#BE185D","#9D174D","#FCE7F3"]
+    theme:["#6D3BD1","#4F2F98","#F1EBFC"]
   },
   {
     id:"7-motifler-ritim", grade:"7", ill:"motif",
@@ -641,7 +530,7 @@ const APPS = [
     long:"Kelime ve yer adlarının hece vurgularından yola çıkarak özgün ritim motifleri tasarlama ve müzik cümleleri oluşturma.",
     skills:["Ritim Motifi","Hece Tartımı","Müzik Cümlesi"],
     keys:"motif ritim oluşturma hece tartım şehir müzik cümlesi 7. sınıf",
-    theme:["#BE185D","#9D174D","#FCE7F3"]
+    theme:["#6D3BD1","#4F2F98","#F1EBFC"]
   },
   {
     id:"7-kendi-ezgini-bestele", grade:"7", ill:"bestele",
@@ -651,7 +540,7 @@ const APPS = [
     long:"Kendi oluşturduğun ritim kalıplarını Do majör dizisi sesleriyle birleştirip anında dinleyebileceğin etkileşimli besteleme atölyesi.",
     skills:["Besteleme","Ezgi Kurma","Yaratıcı Üretim"],
     keys:"bestele ezgi do dizisi piyano 4/4 beste yapma 7. sınıf",
-    theme:["#BE185D","#9D174D","#FCE7F3"]
+    theme:["#6D3BD1","#4F2F98","#F1EBFC"]
   },
   {
     id:"7-makamlar", grade:"7", ill:"makam",
@@ -661,7 +550,7 @@ const APPS = [
     long:"Türk müziği koma sesleriyle Hüzzam, Segâh ve Uşşak makamlarının karakteristik seyirlerini dinleme ve kulaktan ayırt etme.",
     skills:["Makam Seyri","Koma İşitme","Kulak Testi"],
     keys:"makam hüzzam segah uşşak koma seyir kulak 7. sınıf",
-    theme:["#BE185D","#9D174D","#FCE7F3"]
+    theme:["#6D3BD1","#4F2F98","#F1EBFC"]
   },
   {
     id:"7-insan-sesi-korolar", grade:"7", ill:"insansesi",
@@ -671,7 +560,7 @@ const APPS = [
     long:"Kadın ve erkek ses türlerinin ses sınırlarını (Soprano, Mezzo, Alto, Tenor, Bariton, Bas) ve SATB koro yapısını canlı dinleme.",
     skills:["Ses Türleri","SATB Koro","Partisyon Okuma"],
     keys:"insan sesi soprano alto tenor bas koro satb ses toplulukları 7. sınıf",
-    theme:["#BE185D","#9D174D","#FCE7F3"]
+    theme:["#6D3BD1","#4F2F98","#F1EBFC"]
   },
   {
     id:"7-calgi-topluluklari", grade:"7", ill:"orkestra",
@@ -681,7 +570,7 @@ const APPS = [
     long:"Senfoni orkestrasından oda müziğine, Türk halk ve sanat müziği topluluklarından Türk dünyası çalgılarına kapsamlı sahne rehberi.",
     skills:["Orkestra Düzeni","Çalgı Kültürleri","Topluluk Türleri"],
     keys:"çalgı türleri orkestra senfoni oda müziği türk dünyası topluluk 7. sınıf",
-    theme:["#BE185D","#9D174D","#FCE7F3"]
+    theme:["#6D3BD1","#4F2F98","#F1EBFC"]
   },
   {
     id:"7-dunya-muzikleri", grade:"7", ill:"dunya",
@@ -691,10 +580,10 @@ const APPS = [
     long:"Barok'tan Romantik döneme Klasik Batı müziği tarihini, Caz ve Pop türlerini ve dünya kültürlerinin özgün tınılarını keşfetme.",
     skills:["Müzik Tarihi","Dünya Kültürleri","Dönem Analizi"],
     keys:"dünya müzikleri batı dönemleri barok klasik romantik caz pop 7. sınıf",
-    theme:["#BE185D","#9D174D","#FCE7F3"]
+    theme:["#6D3BD1","#4F2F98","#F1EBFC"]
   },
 
-  /* ================= 8. SINIF MODÜLLERİ (5 UYGULAMA) ================= */
+  /* ================= 8. SINIF MODÜLLERİ (6 UYGULAMA) ================= */
   {
     id:"8-senkop", grade:"8", ill:"senkop",
     file:"8-sinif/1. Bölüm 2. Konu - Senkop (Aksatım).html",
@@ -703,7 +592,7 @@ const APPS = [
     long:"Düz ve senkoplu ritmi karşılaştırarak dinleme, uzatma bağının işlevini keşfetme, beden perküsyonuyla senkoplu kalıpları vurma ve Senkop Avcısı kulak oyunuyla ezgideki aksamayı yakalama.",
     skills:["Senkop Ayırt Etme","Uzatma Bağı","Beden Perküsyonu"],
     keys:"senkop aksatım uzatma bağı kuvvetli zayıf zaman ritim aksaması beden perküsyonu 8. sınıf",
-    theme:["#D97706","#B45309","#FFFBEB"]
+    theme:["#B24A08","#7E3A0F","#FCF0E3"]
   },
   {
     id:"8-dokuz-sekizlik", grade:"8", ill:"aksak9",
@@ -713,7 +602,7 @@ const APPS = [
     long:"7/8'lik ölçüyü hatırlayıp 9/8 ile karşılaştırma, vuruş oklarıyla 2+2+2+3 gruplamasını keşfetme, davul ve kaşık tınılarıyla ritim kalıplarını seslendirme ve Aksak Ritim Dedektifi oyunu.",
     skills:["9/8 Ayırt Etme","2+2+2+3 Grupları","Ritim Seslendirme"],
     keys:"dokuz sekizlik 9/8 aksak ölçü dere geliyor dere hayat uyanıyor marmara ege akdeniz 8. sınıf",
-    theme:["#D97706","#B45309","#FFFBEB"]
+    theme:["#B24A08","#7E3A0F","#FCF0E3"]
   },
   {
     id:"8-sol-mi", grade:"8", ill:"solmi",
@@ -723,7 +612,7 @@ const APPS = [
     long:"Fa natürel ve Fa# ile çalınan Sol dizisini karşılaştırma, dizek ve klavye laboratuvarında Sol Majör ile Mi Minör dizilerini çalma, donanımı unutulmuş ölçüde Fa'yı Fa# yapma ve Donanım Kilidi & Duygu Dedektifi oyunu.",
     skills:["Tek Diyezli Diziler","Fa# Donanımı","Neşeli – Hüzünlü Tını"],
     keys:"sol majör mi minör dizi fa diyez tek diyez donanım sevinçle mi minör ezgi dizek klavye 8. sınıf",
-    theme:["#D97706","#B45309","#FFFBEB"]
+    theme:["#B24A08","#7E3A0F","#FCF0E3"]
   },
   {
     id:"8-fa-re", grade:"8", ill:"fare",
@@ -733,7 +622,7 @@ const APPS = [
     long:"Si natürel ve Sib ile çalınan Fa dizisini karşılaştırma, dizek ve klavye laboratuvarında Fa Majör ile Re Minör dizilerini çalma, tempoyu değiştirerek şarkıyı takip etme, donanımı unutulmuş ölçüde Si'yi Sib yapma ve Bemol Kilidi & Duygu Dedektifi oyunu.",
     skills:["Tek Bemollü Diziler","Sib Donanımı","Moderato – Andante"],
     keys:"fa majör re minör dizi si bemol tek bemol donanım rüya dolu yıllar doğanın şarkısı moderato andante dizek klavye 8. sınıf",
-    theme:["#D97706","#B45309","#FFFBEB"]
+    theme:["#B24A08","#7E3A0F","#FCF0E3"]
   },
   {
     id:"8-kurdi", grade:"8", ill:"kurdi",
@@ -743,7 +632,7 @@ const APPS = [
     long:"Dizi ve makam farkı, basit, şed ve bileşik makamlar, üç makamın seyir karşılaştırması, kural tabanlı rastgele makam ezgisi üreticisi, canlı seyir grafiği, eser kesitleri ve Makam Dedektifi takım oyunu.",
     skills:["Dizi – Makam Farkı","Seyir (Çıkıcı – İnici)","Kürdi Ailesi"],
     keys:"kürdi muhayyerkürdi acemkürdi makam seyir dizi basit şed bileşik dügah karar al fadimem çökertme evlerinin önü handır eviç türkü 8. sınıf",
-    theme:["#D97706","#B45309","#FFFBEB"]
+    theme:["#B24A08","#7E3A0F","#FCF0E3"]
   },
   {
     id:"8-meslek", grade:"8", ill:"meslek",
@@ -753,24 +642,24 @@ const APPS = [
     long:"Beş aşamalı üretim hattında ham sesten bitmiş sese dönüşümü dinleme, ana ve yan müzik mesleklerini ses önizlemeleriyle keşfetme, Mini Stüdyo Simülatörü (aranje, kayıt, miks & mastering, Foley), Prodüksiyon Hattı & Meslek Krizi takım oyunu ve Kariyer Radarı.",
     skills:["Üretim Aşamaları","Ana ve Yan Meslekler","Miks & Mastering"],
     keys:"müzik meslekleri besteci şef yapımcı prodüktör ses mühendisi mix mastering aranjör beatmaker foley akustik luthier telif dağıtım stüdyo prodüksiyon kariyer şarkı nasıl doğar 8. sınıf",
-    theme:["#D97706","#B45309","#FFFBEB"]
+    theme:["#B24A08","#7E3A0F","#FCF0E3"]
   }
 ];
 
 const GRADES = {
-  genel:{label:"GENEL KOKPİT", c:"#2563EB", d:"#1D4ED8"},
-  "5":  {label:"5. SINIF",     c:"#FF5C72", d:"#D93850"},
-  "6":  {label:"6. SINIF",     c:"#0F766E", d:"#134E4A"},
-  "7":  {label:"7. SINIF",     c:"#BE123C", d:"#881337"},
-  "8":  {label:"8. SINIF",     c:"#D97706", d:"#B45309"}
+  genel:{label:"Genel Stüdyo", c:"#2459C4", d:"#1D3F7F"},
+  "5":  {label:"5. Sınıf",     c:"#3A56D4", d:"#2D439B"},
+  "6":  {label:"6. Sınıf",     c:"#0B766C", d:"#0D5753"},
+  "7":  {label:"7. Sınıf",     c:"#6D3BD1", d:"#4F2F98"},
+  "8":  {label:"8. Sınıf",     c:"#B24A08", d:"#7E3A0F"}
 };
 const FILTERS = [
-  {key:"all",   hash:"",             name:"Tümü",          icon:"grid",  c:["#1E40AF","#1E3A8A","#DBEAFE"]},
-  {key:"genel", hash:"genel-kokpit", name:"Genel Kokpit",  icon:"mixer", c:["#2563EB","#1D4ED8","#EFF6FF"]},
-  {key:"5",     hash:"5-sinif",      name:"5. Sınıf",      num:"5",      c:["#FF5C72","#D93850","#FFF0F3"]},
-  {key:"6",     hash:"6-sinif",      name:"6. Sınıf",      num:"6",      c:["#0D9488","#0F766E","#CCFBF1"]},
-  {key:"7",     hash:"7-sinif",      name:"7. Sınıf",      num:"7",      c:["#E11D48","#BE123C","#FFE4E6"]},
-  {key:"8",     hash:"8-sinif",      name:"8. Sınıf",      num:"8",      c:["#D97706","#B45309","#FFFBEB"]}
+  {key:"all",   hash:"",             name:"Tümü",          icon:"grid",  c:["#182033","#182033","#E9EDF8"]},
+  {key:"genel", hash:"genel-kokpit", name:"Genel Stüdyo",  icon:"mixer", c:["#2459C4","#1D3F7F","#E9F0FB"]},
+  {key:"5",     hash:"5-sinif",      name:"5. Sınıf",      num:"5",      c:["#3A56D4","#2D439B","#EEF1FC"]},
+  {key:"6",     hash:"6-sinif",      name:"6. Sınıf",      num:"6",      c:["#0B766C","#0D5753","#E4F3F1"]},
+  {key:"7",     hash:"7-sinif",      name:"7. Sınıf",      num:"7",      c:["#6D3BD1","#4F2F98","#F1EBFC"]},
+  {key:"8",     hash:"8-sinif",      name:"8. Sınıf",      num:"8",      c:["#B24A08","#7E3A0F","#FCF0E3"]}
 ];
 /* Kartların dokunuş notaları: Re majör pentatonik (Hz) */
 const NOTES = [293.66,329.63,369.99,440,493.88,587.33,659.25,739.99,880,987.77,1174.66,1318.51];
@@ -1359,9 +1248,9 @@ function cardHTML(a, i){
   </article>`;
 }
 function soonHTML(){
-  return `<article class="card soon" id="soonCard" style="${themeVars(["#FF5C72","#D93850","#FFF0F3"])}">
+  return `<article class="card soon" id="soonCard" style="${themeVars(["#3A56D4","#2D439B","#EEF1FC"])}">
     ${ILL.soon()}
-    <span class="badge" style="--g:${GRADES["5"].c};--gd:${GRADES["5"].d};margin-top:10px">5. SINIF</span>
+    <span class="badge" style="--g:${GRADES["5"].c};--gd:${GRADES["5"].d};margin-top:10px">5. Sınıf</span>
     <h3>Yeni modüller filizleniyor</h3>
     <p>5. sınıf etkinlikleri hazırlandıkça bu sahneye eklenecek.</p>
   </article>`;
