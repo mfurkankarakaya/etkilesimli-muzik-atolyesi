@@ -1,48 +1,17 @@
-/* =====================================================================
-   MÜZİK ATÖLYESİ — 6. SINIF PALETİ · "Okyanus Nanesi & İndigo Stüdyo"
-   Kullanım: <link rel="stylesheet" href="../ortak/temel.css"> + bu dosya
-   6. sınıfın özgün değişken adları (indigo, teal, coral, amber) korunur;
-   temel.css'in beklediği Master Template v4 adları bunlara eşlenir.
-   ===================================================================== */
+/* 6. SINIF PALETİ: Deniz Yeşili ve İndigo
+   Yalnızca renk taşır; yapı temel.css içindedir. Dolgu renkleri beyaz yazıyla en az 4.5:1.
+   Altın dolgunun üstünde her zaman koyu yazı (--ink) kullanılır. */
 :root{
-  --bg:#F0F7F6;
-  --ink:#1E1B4B; --ink-2:#4A5275; --ink-3:#6D7598;
-  --card:#FFFFFF; --cream:#F6FBFA; --edge:#D3E6E3; --edge-d:#B3D1CC;
-  --indigo:#3730A3; --indigo-d:#25207A; --indigo-s:#E8E7FB; --indigo-e:#C5C1F2;
-  --teal:#0D9488;   --teal-d:#08665E;   --teal-s:#D7F3EF;   --teal-e:#9FDFD6;
-  --coral:#E05F06;  --coral-d:#A44604;  --coral-s:#FFEEDF;  --coral-e:#FCCBA3;
-  --amber:#EAB308;  --amber-d:#A27A03;  --amber-s:#FDF5CF;  --amber-e:#F3DB78;
-
-  /* Master Template v4 adlarına eşleme */
-  --plum:var(--indigo);  --plum-d:var(--indigo-d);  --plum-s:var(--indigo-s);  --plum-e:var(--indigo-e);
-  --rose:var(--coral);   --rose-d:var(--coral-d);   --rose-s:var(--coral-s);   --rose-e:var(--coral-e);
-  --green:var(--teal);   --green-d:var(--teal-d);   --green-s:var(--teal-s);   --green-e:var(--teal-e);
-  --gold:var(--amber);   --gold-d:var(--amber-d);   --gold-s:var(--amber-s);   --gold-e:var(--amber-e);
-  --err:var(--coral);    --err-d:var(--coral-d);    --err-s:var(--coral-s);
-
-  /* Türetilmiş tonlar (temel.css bunları kullanır) */
-  --bg-a:#DDF2EE; --bg-b:#E6E5FB; --bg-c:#FFF1E3;
-  --pat-a:#0D9488; --pat-a-o:.09; --pat-b:#3730A3; --pat-b-o:.07;
-  --eq-a:#FDE68A; --eq-b:#5EEAD4;
-  --sub-accent:var(--teal-d);
-  --fab-bg:linear-gradient(120deg,var(--indigo) 0%,#4F46E5 45%,var(--teal) 100%);
-  --fab-sh:var(--indigo-d); --fab-glow:rgba(55,48,163,.7);
-  --fab-open-bg:linear-gradient(120deg,var(--coral),var(--amber)); --fab-open-sh:var(--coral-d);
-  --card-glow:rgba(10,60,70,.45);
-  --plum-sh:#A8A3EC; --rose-sh:#F7AE74; --green-sh:#7FCFC4; --gold-sh:#E6C552;
-  --sw-off:#CBD5D3; --sw-on-sh:#86D3C8;
-  --sheet-bg:linear-gradient(#2E2890,#1E1B4B); --sheet-line:var(--teal);
-  --wk-edge:#C5C1F2; --wk-face:#EEF7F6; --wk-in:#D3E6E3; --wk-nm:#17123A; --wk-oc:#5A5480; --wk-down:#7DD3C7; --wk-lit:var(--amber);
-  --bk-a:#4A4170; --bk-b:#1D173F; --bk-out:#1E1B4B; --bk-in:#0D0A24; --bk-down:#5EEAD4; --bk-lit:#C99400;
-  --spark-a:#FDE68A; --spark-b:#5EEAD4;
-}
-
-/* ---- TEMA KİMLİĞİ · 6. Sınıf · Okyanus Nanesi & İndigo (tasarım sistemi jetonları) ---- */
-:root{
-  --accent:#0D9488; --accent-d:#08665E; --accent-s:#D7F3EF;
-  /* Sistem fontu: internetsiz Pardus/Windows/Android'de aynı hiyerarşi */
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Ubuntu","Cantarell","DejaVu Sans","Helvetica Neue",Arial,sans-serif;
-  /* Tipografi ölçeği (clamp) */
-  --fs-title:clamp(20px,1.1vw + 9px,26px);
-  --fs-body:clamp(15px,.35vw + 12px,18px);
+  --accent:#0D9488; /* sınıfın vitrin rengi (ana sayfa, süsleme) */
+  --plum:#0B766C; --plum-d:#0D5753; --plum-s:#E9F5F4; --plum-e:#A8D8D4; --plum-sh:#7AC4BE;
+  --rose:#B8481B; --rose-d:#82371C; --rose-s:#F9F0ED; --rose-e:#E7C1B1; --rose-sh:#DDA792;
+  --green:#2F7A2E; --green-d:#255929; --green-s:#EEF4EE; --green-e:#B8D2B8; --green-sh:#9BBF9B;
+  --sky:#4050C2; --sky-d:#313D8E; --sky-s:#F0F1FA; --sky-e:#BEC4EA; --sky-sh:#A3ABE2;
+  --gold:#F0B429; --gold-d:#765200; --gold-s:#FEF6E0; --gold-e:#F3D58A; --gold-sh:#E6BE5C;
+  --bg:#EFF7F6; --cream:#F6FBFA; --edge:#CDD9DE; --edge-d:#9FB4BE;
+  /* 6. sınıf derslerinin kendi renk adları */
+  --teal:var(--plum); --teal-d:var(--plum-d); --teal-s:var(--plum-s); --teal-e:var(--plum-e); --teal-sh:var(--plum-sh);
+  --indigo:var(--sky); --indigo-d:var(--sky-d); --indigo-s:var(--sky-s); --indigo-e:var(--sky-e); --indigo-sh:var(--sky-sh);
+  --coral:var(--rose); --coral-d:var(--rose-d); --coral-s:var(--rose-s); --coral-e:var(--rose-e); --coral-sh:var(--rose-sh);
+  --amber:var(--gold); --amber-d:var(--gold-d); --amber-s:var(--gold-s); --amber-e:var(--gold-e); --amber-sh:var(--gold-sh);
 }
