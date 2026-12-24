@@ -1,0 +1,19 @@
+# Kural ve notlar
+CLAUDE.md
+CLAUDE.local.md
+KURALLAR.md
+kurallar.md
+NOTLAR.md
+notlar.md
+.claude/
+Claude outputs/
+
+# Kaynak kitaplar ve gizli bilgiler
+*.pdf
+*.epub
+.env
+
+# Sistem
+node_modules/
+.DS_Store
+Thumbs.db
