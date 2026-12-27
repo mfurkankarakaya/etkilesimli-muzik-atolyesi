@@ -139,6 +139,7 @@
 .op{font-size:2.4rem;font-weight:700;color:var(--rose)}
 .qm{min-width:4.4rem;height:4.4rem;border-radius:14px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:2.2rem;font-weight:700;box-shadow:none;padding:0 .6rem}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -274,7 +275,7 @@
         <div class="card c-green">
           <div class="rowhead">
             <div><div class="kicker k-green">Rota Çizme Atölyesi</div><h2>Eserin Gerçek Çalınış Sırasını Kur!</h2>
-              <div class="sub">Ölçülere çalınış sırasıyla dokunun. D.C., Senyö ve Fine sizi nereye götürüyor?</div></div>
+              <div class="sub">Ölçülere çalınış sırasıyla dokun. D.C., Senyö ve Fine seni nereye götürüyor?</div></div>
             <div class="target"><small>Partisyon</small><b id="tName">D.C. al Fine</b><span id="tPos"></span></div>
           </div>
           <div class="statusrow">
@@ -525,7 +526,7 @@ function makeMeter(box, groups, o={}){
     if(!G.length){ box.innerHTML='<div class="qbig" style="font-size:max(var(--fs-min),1.35rem);color:var(--ink-3)">Henüz grup yok — “+ 2’li” ya da “+ 3’lü” ekle.</div>'; svg=null; cells=[]; balls=[]; return; }
     const W=1000, H=gest?500:205, tot=sum(G), ng=G.length, gap=24, cw=(W-40-gap*(ng-1))/tot, cy=gest?325:44, ch=gest?100:96;
     let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><marker id="${uid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${PLUM}"/></marker></defs>`;
-    if(gest && hidden) s+=`<text x="${W/2}" y="205" text-anchor="middle" font-size="150" style="fill:var(--plum-e)">?</text><text x="${W/2}" y="268" text-anchor="middle" font-size="26" style="fill:var(--ink-3)">Vurgulu (güçlü) vuruşları dinleyerek bulun</text>`;
+    if(gest && hidden) s+=`<text x="${W/2}" y="205" text-anchor="middle" font-size="150" style="fill:var(--plum-e)">?</text><text x="${W/2}" y="268" text-anchor="middle" font-size="26" style="fill:var(--ink-3)">Vurgulu (güçlü) vuruşları dinleyerek bul</text>`;
     let x=20; geo=[];
     G.forEach((n,gi)=>{
       const w=n*cw, cx=x+w/2, yT=58, yB=242;
@@ -600,7 +601,7 @@ function runAksak(G, {meter, loops=Infinity, sp=.3, bass=true, onBeat}={}){
   const bm=makeMeter($('#buildBox'), B), bs=$('#bSay');
   function upd(){
     const t=sum(B), key=B.join(','); $('#bTot').textContent=`Toplam: ${t} sekizlik`; bm.setGroups(B);
-    if(!B.length) bs.innerHTML=`Bir grup ekleyerek başla.<small>2'li ve 3'lü grupları birleştir; toplam 7 olsun.</small>`;
+    if(!B.length) bs.innerHTML=`Bir grup ekleyerek başla.<small>Bir kısa (2), bir uzun (3) adım at: Yürüyüşün aksar. Aksak ölçü adını bu eşit olmayan adımlardan alır.</small>`;
     else if(t===7){ bs.innerHTML=`<b>${patTxt(B)} = 7 sekizlik</b> → 7/8'lik aksak ölçü!<small>${countTxt(B)}</small>`;
       if(!found.has(key)){ found.add(key); const p=$(`#foundRow [data-p="${key}"]`); if(p) p.className='pill green';
         correct($('#bTot'), `Aksak ölçü: ${patTxt(B)}!`);
@@ -767,7 +768,7 @@ const Game = (()=>{
       why.textContent=`Vurgular ${accIdx(pat).join('., ')}. sekizlikte → ${countTxt(pat)}`; });
     ch.style.gridTemplateColumns='repeat(3,1fr)';
     const row=el('div','center-row'); row.append(snd, nextBtn());
-    arena.append(header('Kulaktan Aksak Ritim Avı'), el('div','gq','Duyduğunuz 7/8\'lik dizilim hangisi? <b>Vurgulu (güçlü)</b> vuruşları sayın!'), box, ch, why, row);
+    arena.append(header('Kulaktan Aksak Ritim Avı'), el('div','gq','Duyduğun 7/8\'lik dizilim hangisi? <b>Vurgulu (güçlü)</b> vuruşları say!'), box, ch, why, row);
     setTimeout(()=>{ if(Flow.cur===3 && !Audio.active && snd.isConnected) snd.click(); }, 450);
   }
   /* b) Kısayol & işaret çözücü */
@@ -808,26 +809,26 @@ function symHTML(sym){
 }
 (function review(){
   const POOL=[
-    {q:'Gösterilen işaretin adı nedir?', vis:{sym:'dc'}, a:'Da Capo (D.C.)', o:['Senyö','Fine','Bitiş çizgisi']},
-    {q:'Gösterilen işaretin adı nedir?', vis:{sym:'segno'}, a:'Senyö', o:['Da Capo','Fine','Bitiş çizgisi']},
-    {q:'Gösterilen kalın-ince çift çizgi ne anlama gelir?', vis:{sym:'final'}, a:'Eserin tamamen bittiğini', o:['Eserin baştan tekrar edileceğini','Senyö işaretine dönüleceğini','Bir ölçünün atlanacağını']},
-    {q:'D.C. (Da Capo) işareti ne anlama gelir?', vis:{sym:'dc'}, a:'Eser en baştan tekrar edilir', o:['Senyö işaretine dönülür','Eser burada biter','Bir sonraki ölçü atlanır']},
-    {q:'Senyö işareti ne anlama gelir?', vis:{sym:'segno'}, a:'Tekrar, işaretin konduğu ölçüden başlar', o:['Eser en baştan tekrar edilir','Eser burada biter','Ses inceltilir']},
-    {q:'“Fine” kelimesi ne anlama gelir?', vis:{sym:'fine'}, a:'Son: tekrardan sonra eser burada biter', o:['Baştan al','İşarete dön','Yavaşla']},
-    {q:'“D.C. al Fine” yazan bir eserde ne yapılır?', a:'Baştan alınır, Fine yazan yerde bitirilir', o:['Senyö işaretinden alınır, sona kadar çalınır','Eser hiç tekrar edilmez','Fine yazan yerden başlanır']},
-    {q:'Eser D.S. (Dal Segno) ile geri dönünce nerede biter?', a:'Fine yazan yerde', o:['Senyö işaretinde','1. ölçüde','Hiç bitmez']},
-    {q:'Bu eser toplam kaç ölçü çalınır?', vis:{score:{n:6,type:'DC',fine:3,segno:null}}, a:'9 ölçü', o:['6 ölçü','12 ölçü','8 ölçü']},
-    {q:'Bu eserin doğru çalınış sırası hangisidir?', vis:{score:{n:6,type:'DS',segno:2,fine:4}}, a:'1-2-3-4-5-6-2-3-4', o:['1-2-3-4-5-6-1-2-3-4','1-2-3-4-5-6','1-2-3-4-2-3-4']},
-    {q:'D.S. işaretine gelince kaçıncı ölçüye dönülür?', vis:{score:{n:6,type:'DS',segno:3,fine:5}}, a:'3. ölçü', o:['1. ölçü','5. ölçü','6. ölçü']},
-    {q:'7/8\'lik ölçünün bir ölçüsünde kaç sekizlik vuruş vardır?', a:'7', o:['8','6','4']},
-    {q:'7/8\'lik aksak ölçü nasıl oluşur?', a:'2\'li ve 3\'lü vuruş gruplarının birleşmesiyle', o:['Yalnızca 2\'li gruplarla','Yalnızca 3\'lü gruplarla','4\'lü gruplarla']},
-    {q:'Gösterilen 7/8\'lik dizilim hangisidir?', vis:{pat:[2,3,2]}, a:'2 + 3 + 2', o:['2 + 2 + 3','3 + 2 + 2','3 + 3 + 1']},
-    {q:'Gösterilen 7/8\'lik dizilim hangisidir?', vis:{pat:[3,2,2]}, a:'3 + 2 + 2', o:['2 + 2 + 3','2 + 3 + 2','3 + 1 + 3']},
-    {q:'Gösterilen 7/8\'lik dizilim hangisidir?', vis:{pat:[2,2,3]}, a:'2 + 2 + 3', o:['2 + 3 + 2','3 + 2 + 2','2 + 2 + 2']},
-    {q:'Hangisi bir 7/8\'lik dizilim değildir?', a:'3 + 3 + 2', o:['2 + 2 + 3','2 + 3 + 2','3 + 2 + 2']},
-    {q:'3\'lü grubun el vuruşu hangi yönlerdedir?', a:'Aşağı – Sağ – Yukarı', o:['Aşağı – Yukarı','Yukarı – Aşağı – Sol','Sağ – Sol – Aşağı']},
-    {q:'2\'li grubun el vuruşu hangi yönlerdedir?', a:'Aşağı – Yukarı', o:['Aşağı – Sağ – Yukarı','Sağ – Sol','Yukarı – Sağ']},
-    {q:'Aksak ölçüde her grubun hangi vuruşu vurgulu (güçlü) çalınır?', a:'Birinci vuruşu', o:['Son vuruşu','İkinci vuruşu','Hiçbiri']},
+    {q:'Gösterilen işaretin adı nedir?', vis:{sym:'dc'}, a:'Da Capo (D.C.)', o:['Senyö','Fine','Bitiş çizgisi'], n:'D.C., İtalyanca “Da Capo”nun kısaltmasıdır ve “baştan” demektir. Bu işareti görünce 1. ölçüye dönersin.'},
+    {q:'Gösterilen işaretin adı nedir?', vis:{sym:'segno'}, a:'Senyö', o:['Da Capo','Fine','Bitiş çizgisi'], n:'Eğik çizgili ve iki noktalı S’ye benzeyen işaret Senyö’dür. Bir yer imi gibi, dönülecek ölçüyü gösterir.'},
+    {q:'Gösterilen kalın-ince çift çizgi ne anlama gelir?', vis:{sym:'final'}, a:'Eserin tamamen bittiğini', o:['Eserin baştan tekrar edileceğini','Senyö işaretine dönüleceğini','Bir ölçünün atlanacağını'], n:'İnce ve kalın çizgi yan yana gelince bitiş çizgisi olur. Tek ince çizgi ise yalnızca iki ölçüyü ayırır.'},
+    {q:'D.C. (Da Capo) işareti ne anlama gelir?', vis:{sym:'dc'}, a:'Eser en baştan tekrar edilir', o:['Senyö işaretine dönülür','Eser burada biter','Bir sonraki ölçü atlanır'], n:'“Da Capo” baştan demektir. Senyö’ye dönmek için D.C. değil, D.S. yazılır.'},
+    {q:'Senyö işareti ne anlama gelir?', vis:{sym:'segno'}, a:'Tekrar, işaretin konduğu ölçüden başlar', o:['Eser en baştan tekrar edilir','Eser burada biter','Ses inceltilir'], n:'Senyö dönüş yerini işaretler; başa dönmeni söyleyen D.C.’dir. İkisi bu yüzden karıştırılır.'},
+    {q:'“Fine” kelimesi ne anlama gelir?', vis:{sym:'fine'}, a:'Son: tekrardan sonra eser burada biter', o:['Baştan al','İşarete dön','Yavaşla'], n:'İtalyanca “fine” son demektir. İlk geçişte durmazsın; dönüşten sonra burada bitirirsin.'},
+    {q:'“D.C. al Fine” yazan bir eserde ne yapılır?', a:'Baştan alınır, Fine yazan yerde bitirilir', o:['Senyö işaretinden alınır, sona kadar çalınır','Eser hiç tekrar edilmez','Fine yazan yerden başlanır'], n:'Adı yolu anlatır: “Da Capo” baştan al, “al Fine” Fine’a kadar git demektir.'},
+    {q:'Eser D.S. (Dal Segno) ile geri dönünce nerede biter?', a:'Fine yazan yerde', o:['Senyö işaretinde','1. ölçüde','Hiç bitmez'], n:'Senyö dönüşün başladığı yerdir, bittiği yer değil. Dönüşten sonra Fine’a gelince eser biter.'},
+    {q:'Bu eser toplam kaç ölçü çalınır?', vis:{score:{n:6,type:'DC',fine:3,segno:null}}, a:'9 ölçü', o:['6 ölçü','12 ölçü','8 ölçü'], n:'Önce 6 ölçünün hepsi çalınır. D.C. başa döndürür, Fine 3. ölçüdedir: 6 + 3 = 9.'},
+    {q:'Bu eserin doğru çalınış sırası hangisidir?', vis:{score:{n:6,type:'DS',segno:2,fine:4}}, a:'1-2-3-4-5-6-2-3-4', o:['1-2-3-4-5-6-1-2-3-4','1-2-3-4-5-6','1-2-3-4-2-3-4'], n:'Fine’da ilk geçişte durulmaz, 6’ya kadar gidilir. D.S. seni 1’e değil, Senyö’nün olduğu 2. ölçüye götürür.'},
+    {q:'D.S. işaretine gelince kaçıncı ölçüye dönülür?', vis:{score:{n:6,type:'DS',segno:3,fine:5}}, a:'3. ölçü', o:['1. ölçü','5. ölçü','6. ölçü'], n:'D.S. “işaretten itibaren” demektir. Senyö 3. ölçüde durduğu için oraya dönersin.'},
+    {q:'7/8\'lik ölçünün bir ölçüsünde kaç sekizlik vuruş vardır?', a:'7', o:['8','6','4'], n:'Üstteki 7 kaç vuruş olduğunu, alttaki 8 her vuruşun sekizlik olduğunu söyler.'},
+    {q:'7/8\'lik aksak ölçü nasıl oluşur?', a:'2\'li ve 3\'lü vuruş gruplarının birleşmesiyle', o:['Yalnızca 2\'li gruplarla','Yalnızca 3\'lü gruplarla','4\'lü gruplarla'], n:'7 tek sayıdır; yalnızca 2’lilerle ya da yalnızca 3’lülerle kurulamaz. İki 2’li ile bir 3’lü gerekir: 2 + 2 + 3.'},
+    {q:'Gösterilen 7/8\'lik dizilim hangisidir?', vis:{pat:[2,3,2]}, a:'2 + 3 + 2', o:['2 + 2 + 3','3 + 2 + 2','3 + 3 + 1'], n:'Uzun grup ortadadır: iki vuruş, üç vuruş, iki vuruş. Vurgular 1., 3. ve 6. sekizliktedir.'},
+    {q:'Gösterilen 7/8\'lik dizilim hangisidir?', vis:{pat:[3,2,2]}, a:'3 + 2 + 2', o:['2 + 2 + 3','2 + 3 + 2','3 + 1 + 3'], n:'Uzun grup baştadır. Vurgular 1., 4. ve 6. sekizliktedir.'},
+    {q:'Gösterilen 7/8\'lik dizilim hangisidir?', vis:{pat:[2,2,3]}, a:'2 + 2 + 3', o:['2 + 3 + 2','3 + 2 + 2','2 + 2 + 2'], n:'Uzun grup sondadır. Vurgular 1., 3. ve 5. sekizliktedir.'},
+    {q:'Hangisi bir 7/8\'lik dizilim değildir?', a:'3 + 3 + 2', o:['2 + 2 + 3','2 + 3 + 2','3 + 2 + 2'], n:'3 + 3 + 2 = 8 eder. 7/8’lik ölçüde toplam 7 olmalıdır.'},
+    {q:'3\'lü grubun el vuruşu hangi yönlerdedir?', a:'Aşağı – Sağ – Yukarı', o:['Aşağı – Yukarı','Yukarı – Aşağı – Sol','Sağ – Sol – Aşağı'], n:'Üç vuruş için üç yön gerekir. El bir üçgen çizer: aşağı, sağa, yukarı.'},
+    {q:'2\'li grubun el vuruşu hangi yönlerdedir?', a:'Aşağı – Yukarı', o:['Aşağı – Sağ – Yukarı','Sağ – Sol','Yukarı – Sağ'], n:'İki vuruşa iki yön yeter: aşağı ve yukarı. Sağa açılan hareket 3’lü gruba aittir.'},
+    {q:'Aksak ölçüde her grubun hangi vuruşu vurgulu (güçlü) çalınır?', a:'Birinci vuruşu', o:['Son vuruşu','İkinci vuruşu','Hiçbiri'], n:'Grubun başladığını ilk vuruştaki vurgudan anlarsın. Vurgu olmasa 7 sekizlik dümdüz akar, gruplar duyulmaz.'},
   ];
   const card=$('#quizCard'), LEN=8; let qs, i, okN, res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#A85B00':'#EEDDE3')).join('');
@@ -852,6 +853,7 @@ function symHTML(sym){
         const ok=t===q.a; res[i]=ok?1:0;
         if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); }
         else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,`Doğrusu: ${q.a}`); }
+        why.textContent=q.n;
         after && after();
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });

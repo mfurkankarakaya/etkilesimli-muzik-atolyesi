@@ -152,6 +152,7 @@
 .gq{font-size:max(var(--fs-min),1.4rem);font-weight:700;line-height:1.3;color:var(--ink);flex:none}
 .gq b{color:var(--rose)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -249,7 +250,7 @@
           <div class="vizbox" id="wViz"><span class="vizlbl">Ses dalgası</span></div>
           <div class="trail" id="wTrail"></div>
           <div class="rowfoot">
-            <div class="say" id="wSay">Önce piyanoyla, sonra ney ve udla dinleyin.<small>Pembe kutulardaki perdeler komalı: piyanoda tam karşılıkları yok!</small></div>
+            <div class="say" id="wSay">Önce piyanoyla, sonra ney ve udla dinle.<small>Pembe kutulardaki perdeler komalı: piyanoda tam karşılıkları yok!</small></div>
             <button class="btn gold" id="bothBtn" data-primary></button>
           </div>
         </div>
@@ -259,9 +260,9 @@
             <div><div class="kicker">Koma Mikroskobu</div><h2>La ile Do Arasında Saklı Sesler</h2></div>
             <button class="btn sm plum" id="rulerPlay"></button>
           </div>
-          <div class="sub">Üstte piyanonun tampere sesleri, altta makam müziğinin koma sesleri. Dokunun ve karşılaştırın!</div>
+          <div class="sub">Üstte piyanonun tampere sesleri, altta makam müziğinin koma sesleri. Dokun ve karşılaştır!</div>
           <div class="ruler inset" id="ruler"></div>
-          <div class="duelhd"><span class="kicker k-gold">Kulak Testi</span><span class="sub" id="duelQ">İki çalışı dinleyin: hangisi makamsal (komalı)?</span></div>
+          <div class="duelhd"><span class="kicker k-gold">Kulak Testi</span><span class="sub" id="duelQ">İki çalışı dinle: hangisi makamsal (komalı)?</span></div>
           <div class="duel" id="duel"></div>
           <div class="rowfoot">
             <span class="pill green" id="duelScore">Doğru 0 / 0</span>
@@ -292,7 +293,7 @@
         <div class="card c-green">
           <div class="rowhead">
             <div><div class="kicker k-green">İkili Makam Ayırt Etme</div><h2>Hüzzam mı, Segâh mı?</h2>
-              <div class="sub">İkisinin de kararı Segâh perdesi! Duyguya ve Neva üstündeki çeşniye kulak verin.</div></div>
+              <div class="sub">İkisinin de kararı Segâh perdesi! Neva’nın üstüne kulak ver: Hüzzam’da Hisar–Eviç arası geniş bir adımdır.</div></div>
             <div class="target"><small>Dinlenen</small><b id="pName">Kesit 1 / 8</b><span id="pTip"></span></div>
           </div>
           <div class="statusrow">
@@ -627,7 +628,7 @@ function explain(ph){
       const b=el('button','pd'+(p.k?' k':'')+(k===mk.karar?' kar':''),`${tag}<span class="pw">${p.b}</span><span class="pn">${p.n}</span>`);
       b.style.setProperty('--h',h+'%'); b.dataset.k=k;
       b.onclick=()=>{ stopAllAudio(); playOne(k,1); light(k);
-        say.innerHTML=`<b>${p.n}</b> perdesi (${plabel(p)})<small>${k===mk.karar?'Makamın karar sesi: ezgi burada durur.':k===mk.guclu?'Güçlü perde: karardan sonra en önemli durak.':p.k?'Koma sesi: piyanodaki Si’den daha pes!':id==='huzzam'&&(k==='hisar'||k==='evic')?'Hicaz çeşnisi: Hisar–Eviç arası artık ikili.':'Dizinin bir basamağı.'}</small>`;
+        say.innerHTML=`<b>${p.n}</b> perdesi (${plabel(p)})<small>${k===mk.karar?'Makamın karar sesi: ezgi burada durur.':k===mk.guclu?'Güçlü perde: karardan sonra en önemli durak.':p.k?'Koma sesi: Piyanodaki Si’den daha pes. Piyanoda iki tuşun arası boştur, ney ile ud oraya basabilir.':id==='huzzam'&&(k==='hisar'||k==='evic')?'Hicaz çeşnisi: Hisar–Eviç arası artık ikili.':'Dizinin bir basamağı.'}</small>`;
         setTimeout(()=>{ if(!Audio.active) light(null); },700); };
       st.appendChild(b);
     });
@@ -660,7 +661,7 @@ const Practice = (()=>{
     $$('.mkopt',opts).forEach(b=>b.classList.remove('ok','bad','dim'));
     trailFill(trail, items[idx], false);
     $('#pName').textContent=`Kesit ${idx+1} / ${N}`; $('#pTip').textContent='Dinle ve karar ver';
-    say.innerHTML=`Kesiti dinleyin, sonra makamı seçin.<small>Hicaz çeşnisi (Hisar–Eviç) duyuyor musunuz? Duygu içli mi, ferah mı?</small>`;
+    say.innerHTML=`Kesiti dinle, sonra makamı seç.<small>Hicaz çeşnisi (Hisar–Eviç) duyuyor musun? Duyguna değil, Neva’nın üstündeki geniş adıma güven.</small>`;
     const nb=$('#pNext'); nb.disabled=true; nb.textContent = idx<N-1 ? 'Sonraki kesit →' : 'Sonucu gör ★';
     prog(); scheduleAuto();
   }
@@ -671,7 +672,7 @@ const Practice = (()=>{
     if(id===right){ res[idx]=hintUsed?2:1; if(res[idx]===1) first++; b.classList.add('ok'); tiles.forEach(x=>x!==b&&x.classList.add('dim')); correct(b, right==='huzzam'?'Hüzzam! İçli seyir':'Segâh! Ferah seyir'); }
     else { res[idx]=0; b.classList.add('bad'); tiles.find(x=>x.dataset.mk===right).classList.add('ok'); wrong(b, `Bu kesit ${MK[right].ad} idi!`); }
     trailFill(trail, ph, true);
-    say.innerHTML=`${explain(ph)}<small>Kesit: “${ph.ad}”. Tekrar dinleyip perde izini takip edin.</small>`;
+    say.innerHTML=`${explain(ph)}<small>Kesit: “${ph.ad}”. Tekrar dinleyip perde izini takip et.</small>`;
     $('#pScore').textContent=`İlk denemede: ${first}`; $('#pTip').textContent=MK[right].ad;
     $('#pNext').disabled=false; prog();
   }
@@ -680,7 +681,7 @@ const Practice = (()=>{
     done=true; prog(); const n = first>=8?3:first>=6?2:1; stars(n);
     $('#pMedal').textContent=['','Kulak Çırağı','Makam Avcısı','Altın Kulak'][n]+` · ${first}/8 ilk denemede`;
     $('#pName').textContent='Tur tamam!'; $('#pTip').textContent=`${first} / 8 ilk denemede`; $('#pNext').disabled=true;
-    say.innerHTML=`Harika! Hüzzam ile Segâh’ı ayırt ettiniz.<small>Sıradaki adımda havuza Uşşak da katılıyor: Oyun aşamasına geçin!</small>`;
+    say.innerHTML=`Harika! Hüzzam ile Segâh’ı ayırt ettin.<small>Sıradaki adımda havuza Uşşak da katılıyor: Oyun aşamasına geç!</small>`;
     Audio.fanfare(); sparkle($('#pStars'),16);
   }
   function newRound(){ stopAllAudio(); items=makeItems(); idx=0; first=0; res=[]; done=false; stars(0);
@@ -748,24 +749,24 @@ const Game = (()=>{
 (function review(){
   const MKQ=['Segâh','Hüzzam','Uşşak'];
   const POOLQ=[
-    {q:'Segâh makamının karar sesi hangi perdedir?', a:'Segâh perdesi (Si¹♭)', o:['Dügâh perdesi (La)','Neva perdesi (Re)','Rast perdesi (Sol)']},
-    {q:'Uşşak makamının karar sesi hangi perdedir?', a:'Dügâh perdesi (La)', o:['Segâh perdesi (Si¹♭)','Neva perdesi (Re)','Çargâh perdesi (Do)']},
-    {q:'Hüzzam makamının karar sesi hangi perdedir?', a:'Segâh perdesi (Si¹♭)', o:['Dügâh perdesi (La)','Neva perdesi (Re)','Hisar perdesi (Mi♭)']},
-    {q:'Hüzzam makamının güçlüsü hangi perdedir?', a:'Neva (Re)', o:['Segâh (Si¹♭)','Dügâh (La)','Gerdaniye (Sol)']},
-    {q:'Hüzzam’a içli, dokunaklı rengini veren çeşni hangisidir?', a:'Neva üzerindeki Hicaz çeşnisi', o:['Dügâh üzerindeki Uşşak çeşnisi','Rast üzerindeki Rast çeşnisi','Çargâh üzerindeki Çargâh çeşnisi']},
-    {q:'Hüzzam’daki artık ikili aralık hangi iki perde arasındadır?', a:'Hisar (Mi♭) – Eviç (Fa♯)', o:['Dügâh (La) – Segâh (Si¹♭)','Neva (Re) – Hüseyni (Mi)','Rast (Sol) – Dügâh (La)']},
-    {q:'Ferah, huzur verici, aydınlık ve vakur karakterli makam hangisidir?', a:'Segâh', o:['Hüzzam','Uşşak']},
-    {q:'İçli, hüzünlü ve dokunaklı karakterli makam hangisidir?', a:'Hüzzam', o:['Segâh','Uşşak']},
-    {q:'Halk ezgilerine yakın, sıcak ve samimi karakterli makam hangisidir?', a:'Uşşak', o:['Segâh','Hüzzam']},
-    {q:'Uşşak makamında hangi perde hafifçe pes basılır?', a:'Segâh (Si¹♭)', o:['Dügâh (La)','Neva (Re)','Çargâh (Do)']},
-    {q:'Segâh ve Hüzzam makamlarının ortak özelliği nedir?', a:'İkisinin de karar sesi Segâh perdesidir', o:['İkisi de Dügâh perdesinde karar verir','İkisi de yalnızca tampere seslerle çalınır','İkisinde de Hicaz çeşnisi vardır']},
-    {q:'Tonal (Batı) müziğin ses sistemi için hangisi doğrudur?', a:'Oktav 12 eşit yarım sese bölünür', o:['Koma sesleri kullanılır','Perdeler makama göre pesleşir','Bir tam ses 9 komaya bölünür']},
-    {q:'Makamsal Türk müziğini tonal müzikten ayıran özellik hangisidir?', a:'Koma (mikrotonal) seslerin kullanılması', o:['Yalnızca piyanoyla çalınması','Bütün aralıkların eşit olması','Karar sesinin hiç olmaması']},
-    {q:'Karar sesi nedir?', a:'Ezginin sonunda durduğu bitiş sesi', o:['Ezginin en tiz sesi','Ezginin ilk sesi','Makamın en uzun süren sesi']},
-    {q:'Segâh perdesi piyanodaki Si sesine göre nasıl duyulur?', a:'Biraz daha pes (koma kadar)', o:['Tam olarak aynı','Bir tam ses daha tiz','Bir oktav daha pes']},
-    {q:'Dinlediğiniz kesit hangi makamdadır?', au:'segah', a:'Segâh', o:['Hüzzam','Uşşak']},
-    {q:'Dinlediğiniz kesit hangi makamdadır?', au:'huzzam', a:'Hüzzam', o:['Segâh','Uşşak']},
-    {q:'Dinlediğiniz kesit hangi makamdadır?', au:'ussak', a:'Uşşak', o:['Segâh','Hüzzam']},
+    {q:'Segâh makamının karar sesi hangi perdedir?', a:'Segâh perdesi (Si¹♭)', o:['Dügâh perdesi (La)','Neva perdesi (Re)','Rast perdesi (Sol)'], n:'Karar sesi ezginin eve döndüğü yerdir. Segâh makamı adını da bu perdeden alır.'},
+    {q:'Uşşak makamının karar sesi hangi perdedir?', a:'Dügâh perdesi (La)', o:['Segâh perdesi (Si¹♭)','Neva perdesi (Re)','Çargâh perdesi (Do)'], n:'Uşşak, Dügâh’ta dinlenir. Segâh perdesi onda durak değil, pes basılan bir geçiş sesidir.'},
+    {q:'Hüzzam makamının karar sesi hangi perdedir?', a:'Segâh perdesi (Si¹♭)', o:['Dügâh perdesi (La)','Neva perdesi (Re)','Hisar perdesi (Mi♭)'], n:'Hüzzam da Segâh gibi Segâh perdesinde biter. İkisini karar sesi değil, Neva’nın üstü ayırır.'},
+    {q:'Hüzzam makamının güçlüsü hangi perdedir?', a:'Neva (Re)', o:['Segâh (Si¹♭)','Dügâh (La)','Gerdaniye (Sol)'], n:'Güçlü, karardan sonraki en önemli duraktır. Hüzzam’da ezgi Neva’da konaklar, Hicaz çeşnisi de oradan başlar.'},
+    {q:'Hüzzam’a içli, dokunaklı rengini veren çeşni hangisidir?', a:'Neva üzerindeki Hicaz çeşnisi', o:['Dügâh üzerindeki Uşşak çeşnisi','Rast üzerindeki Rast çeşnisi','Çargâh üzerindeki Çargâh çeşnisi'], n:'Neva’nın üstünde Hisar–Eviç gibi geniş bir adım duyulur. Segâh makamında bu adım yoktur.'},
+    {q:'Hüzzam’daki artık ikili aralık hangi iki perde arasındadır?', a:'Hisar (Mi♭) – Eviç (Fa♯)', o:['Dügâh (La) – Segâh (Si¹♭)','Neva (Re) – Hüseyni (Mi)','Rast (Sol) – Dügâh (La)'], n:'Artık ikili, bir tam sesten daha geniş bir adımdır. Mi♭ ile Fa♯ arasını piyanoda çal, boşluğu duyarsın.'},
+    {q:'Geleneksel anlatımda ferah ve vakur diye tarif edilen makam hangisidir?', a:'Segâh', o:['Hüzzam','Uşşak'], n:'Segâh’ta Hicaz’ın geniş adımı yoktur; sesler daha düz ilerler. Herkes aynı duyguyu hissetmeyebilir, bu adıma kulak ver.'},
+    {q:'Geleneksel anlatımda içli ve dokunaklı diye tarif edilen makam hangisidir?', a:'Hüzzam', o:['Segâh','Uşşak'], n:'Bu rengi Hisar–Eviç arasındaki geniş adım verir. Duygu kişiden kişiye değişir, o adım değişmez.'},
+    {q:'Halk ezgilerine yakın, sıcak ve samimi diye tarif edilen makam hangisidir?', a:'Uşşak', o:['Segâh','Hüzzam'], n:'Uşşak’ı ele veren, Dügâh’ta karar vermesi ve Segâh’ın pes basılmasıdır. Pek çok türküde bu rengi duyarsın.'},
+    {q:'Uşşak makamında hangi perde hafifçe pes basılır?', a:'Segâh (Si¹♭)', o:['Dügâh (La)','Neva (Re)','Çargâh (Do)'], n:'Uşşak’ta Segâh yazıldığından biraz daha pes çalınır. Bu küçük fark nota kâğıdında görünmez, kulaktan öğrenilir.'},
+    {q:'Segâh ve Hüzzam makamlarının ortak özelliği nedir?', a:'İkisinin de karar sesi Segâh perdesidir', o:['İkisi de Dügâh perdesinde karar verir','İkisi de yalnızca tampere seslerle çalınır','İkisinde de Hicaz çeşnisi vardır'], n:'İkisi de Segâh’ta biter, bu yüzden kolay karışır. Hicaz çeşnisi ise yalnızca Hüzzam’dadır.'},
+    {q:'Tonal (Batı) müziğin ses sistemi için hangisi doğrudur?', a:'Oktav 12 eşit yarım sese bölünür', o:['Koma sesleri kullanılır','Perdeler makama göre pesleşir','Bir tam ses 9 komaya bölünür'], n:'Piyanoda komşu tuşların arası hep eşittir: 12 yarım ses. Koma sesleri bu tuşların arasında kalır.'},
+    {q:'Makamsal Türk müziğini tonal müzikten ayıran özellik hangisidir?', a:'Koma (mikrotonal) seslerin kullanılması', o:['Yalnızca piyanoyla çalınması','Bütün aralıkların eşit olması','Karar sesinin hiç olmaması'], n:'Makam müziği yarım sesten küçük aralıklar da kullanır. Karar sesi ise iki müzikte de vardır.'},
+    {q:'Karar sesi nedir?', a:'Ezginin sonunda durduğu bitiş sesi', o:['Ezginin en tiz sesi','Ezginin ilk sesi','Makamın en uzun süren sesi'], n:'Karar, ezginin dinlendiği yerdir. İlk ses olmak zorunda değildir; en uzun ya da en tiz ses de olmayabilir.'},
+    {q:'Segâh perdesi piyanodaki Si sesine göre nasıl duyulur?', a:'Biraz daha pes (koma kadar)', o:['Tam olarak aynı','Bir tam ses daha tiz','Bir oktav daha pes'], n:'Segâh, Si’den yaklaşık bir koma pestir. Bir koma, tam sesin dokuzda biri kadardır; fark küçük ama duyulur.'},
+    {q:'Dinlediğin kesit hangi makamdadır?', au:'segah', a:'Segâh', o:['Hüzzam','Uşşak'], n:'Segâh perdesinde bitti ve Neva’nın üstünde geniş adım yoktu. O adım olsaydı Hüzzam derdik.'},
+    {q:'Dinlediğin kesit hangi makamdadır?', au:'huzzam', a:'Hüzzam', o:['Segâh','Uşşak'], n:'Segâh perdesinde bitti, ama Neva’nın üstünde Hisar–Eviç adımı duyuldu. Bu, Hüzzam’ın izidir.'},
+    {q:'Dinlediğin kesit hangi makamdadır?', au:'ussak', a:'Uşşak', o:['Segâh','Hüzzam'], n:'Ezgi Dügâh’a indi ve orada durdu. Segâh ile Hüzzam bir basamak yukarıda, Segâh perdesinde biterdi.'},
   ];
   const card=$('#quizCard'), LEN=8; let qs, i, okN, res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#A85B00':'#EEDDE3')).join('');
@@ -782,16 +783,17 @@ const Game = (()=>{
     const nb=el('button','btn rose', i<LEN-1?'Sonraki soru →':'Sonucu gör ★'); nb.disabled=true;
     if(q.ph){ const b=el('button','btn xl rose'); b.dataset.primary=''; soundButton(b,'Kesiti Dinle', d=>quickPlay(q.ph,{},d)); big.append(b); }
     else { nb.dataset.primary=''; big.innerHTML = MKQ.includes(q.a) ? '<span style="font-size:3.4rem">Hangi makam?</span>' : '?'; }
-    const o=el('div','opts');
+    const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(res[i]!=null) return; const ok=t===q.a; res[i]=ok?1:0;
         if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); }
         else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,`Doğrusu: ${q.a}`); }
+        why.textContent=q.n;
         nb.disabled=false; nb.dataset.primary=''; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     nb.onclick=()=>{ if(res[i]==null) return; i++; i<LEN ? draw() : finish(); };
     const row=el('div','center-row'); row.append(nb);
-    card.append(hd, el('div','gq',q.q), vis, o, row);
+    card.append(hd, el('div','gq',q.q), vis, o, why, row);
   }
   function finish(){
     stopAllAudio(); const n = okN>=8?3:okN>=6?2:1; stars(n);

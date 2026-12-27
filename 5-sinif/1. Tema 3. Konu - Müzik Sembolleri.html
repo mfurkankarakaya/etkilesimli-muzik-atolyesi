@@ -181,6 +181,10 @@ rect.hl.soft{fill:var(--plum-s);stroke:var(--plum-e);stroke-width:3}
 .done-banner{text-align:center;padding:1.2rem 0}
 .done-banner .medal{width:6rem;height:6rem;margin:0 auto .6rem;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:none}
 .done-banner .medal svg{width:3.6rem;height:3.6rem}
+/* Çıkış sorusunda "neden" açıklaması ve sıradaki soru düğmesi */
+.whyrow{display:flex;align-items:center;gap:.8rem;flex:none;margin-top:.7rem;padding:.55rem .6rem .55rem .9rem;border-radius:var(--r-sm);background:var(--gold-s);border:1px solid var(--gold-e)}
+.whyrow p{flex:1;min-width:0;margin:0;font-size:max(var(--fs-min),1.08rem);font-weight:600;line-height:1.35;color:var(--ink)}
+.whyrow .btn{flex:none}
 </style>
 </head>
 <body>
@@ -228,7 +232,7 @@ rect.hl.soft{fill:var(--plum-s);stroke:var(--plum-e);stroke-width:3}
           </div>
           <div class="qs">
             <div class="qbox"><span class="qm">?</span><div class="big-q">Konuşmalarımızı harflerle yazıya dökeriz. Bir ezgiyi nasıl yazabiliriz?</div></div>
-            <div class="qbox"><span class="qm">?</span><div class="big-q">Hiç duymadığınız bir şarkıyı yalnızca kâğıda bakarak öğrenebilir misiniz?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">Hiç duymadığın bir şarkıyı yalnızca kâğıda bakarak öğrenebilir misin?</div></div>
         </div>
         </div>
 
@@ -242,7 +246,7 @@ rect.hl.soft{fill:var(--plum-s);stroke:var(--plum-e);stroke-width:3}
           <div><div class="kicker">İnce mi, Kalın mı?</div>
           <h3>İkinci Ses İnceldi mi, Kalınlaştı mı?</h3></div>
           <div class="mini" id="pitchStaff"></div>
-          <div class="reveal" id="pitchMsg">Dinleyin, elinizle gösterin: yukarı mı, aşağı mı?</div>
+          <div class="reveal" id="pitchMsg">Dinle, elinle göster: yukarı mı, aşağı mı?</div>
           <div class="ans-row"><button class="btn" id="pitchPlay" data-primary></button><button class="btn ghost" id="pitchNew">Yeni Soru</button></div>
           <div class="ans-row" id="pitchAns"><button class="btn ghost" data-a="up">↑ İnceldi</button><button class="btn ghost" data-a="down">↓ Kalınlaştı</button></div>
         </div>
@@ -251,7 +255,7 @@ rect.hl.soft{fill:var(--plum-s);stroke:var(--plum-e);stroke-width:3}
           <div><div class="kicker k-gold">Vuruşları Say</div>
           <h3>Güçlü Vuruşu Yakala: 2’li mi, 4’lü mü?</h3></div>
           <div class="pulse-wrap"><div class="pulse" id="pulse"></div></div>
-          <div class="reveal" id="beatMsg">Güçlü vuruşta alkışlayın, diğerlerinde dizlere vurun.</div>
+          <div class="reveal" id="beatMsg">Güçlü vuruşta alkışla, diğerlerinde dizlerine vur.</div>
           <div class="ans-row"><button class="btn gold" id="beatPlay"></button><button class="btn ghost" id="beatNew">Yeni Soru</button></div>
           <div class="ans-row" id="beatAns"><button class="btn ghost" data-a="2">2’li</button><button class="btn ghost" data-a="4">4’lü</button></div>
         </div>
@@ -341,7 +345,7 @@ rect.hl.soft{fill:var(--plum-s);stroke:var(--plum-e);stroke-width:3}
         <div class="card c-green">
           <div class="kicker k-green">Öz Değerlendirme</div>
           <h2>Kendimizi Değerlendirelim</h2>
-          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları sayıp ilgili kutuya dokunun.</p>
+          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları say, ilgili kutuya dokun.</p>
           <div id="selfRows"></div>
         </div>
       </div>
@@ -572,7 +576,7 @@ function partSound(id, root, meter, onDone){
     ps.innerHTML=svgWrap(v,'0 0 500 240');
   }
   function newQ(){ stopAllAudio(); do{ a=rnd(9); b=rnd(9); }while(Math.abs(a-b)<2); answered=false; draw(false);
-    $$('#pitchAns .btn').forEach(x=>x.classList.remove('ok','no')); pmsg.textContent='Dinleyin, elinizle gösterin: yukarı mı, aşağı mı?'; }
+    $$('#pitchAns .btn').forEach(x=>x.classList.remove('ok','no')); pmsg.textContent='Dinle, elinle göster: yukarı mı, aşağı mı?'; }
   soundButton($('#pitchPlay'),'Dinle', done=>Seq.play({notes:[{m:STEP_MIDI[a],d:1.5},{m:null,d:.5},{m:STEP_MIDI[b],d:2}],bpm:84,onDone:done}));
   $('#pitchNew').onclick=newQ;
   $$('#pitchAns .btn').forEach(btn=>btn.onclick=()=>{
@@ -586,7 +590,7 @@ function partSound(id, root, meter, onDone){
 
   // c) Vuruşları say (2'li / 4'lü)
   let meter=4, bAns=false; const pulse=$('#pulse'), bmsg=$('#beatMsg');
-  function newBeat(){ stopAllAudio(); meter=Math.random()<.5?2:4; bAns=false; $$('#beatAns .btn').forEach(x=>x.classList.remove('ok','no')); bmsg.textContent='Güçlü vuruşta alkışlayın, diğerlerinde dizlere vurun.'; }
+  function newBeat(){ stopAllAudio(); meter=Math.random()<.5?2:4; bAns=false; $$('#beatAns .btn').forEach(x=>x.classList.remove('ok','no')); bmsg.textContent='Güçlü vuruşta alkışla, diğerlerinde dizlerine vur.'; }
   soundButton($('#beatPlay'),'Dinle', done=>{ let last=-1;
     Seq.play({notes:[...Array(meter*4)].map((_,k)=>({m:k%meter===0?43:null,d:1,v:.55})), bpm:104, meter, metro:true, onDone:()=>{ pulse.className='pulse'; done(); },
       onBeat:bb=>{ const k=Math.floor(bb); if(k!==last && bb>=0){ last=k; pulse.className='pulse '+(k%meter===0?'acc':'weak'); setTimeout(()=>pulse.className='pulse',160); } }}); });
@@ -863,7 +867,7 @@ const Game = (()=>{
       let again=null;
       if(q.snd){ again=el('button','btn sky'); soundButton(again,'Sesi Tekrar Çal', done=>partSound(q.snd, staff.querySelector('svg'), meter, done)); row.append(again); }
       const next=el('button','btn','Sonraki Soru →'); next.dataset.primary=''; next.onclick=()=>{ Teams.next(); ask(); }; row.append(next);
-      const p=el('p',null,'Doğru cevap <b style="color:var(--ink)">+1</b> puan; hız çubuğu dolu yarıdayken bulursanız <b style="color:var(--ink)">+2</b>. Yanlışta sıra diğer takıma geçer.');
+      const p=el('p',null,'Doğru cevap <b style="color:var(--ink)">+1</b> puan; hız çubuğu dolu yarıdayken bulursan <b style="color:var(--ink)">+2</b>. Yanlışta sıra diğer takıma geçer.');
       arena.append(top,staff,p,row);
       bar.style.transition='none'; bar.style.width='100%'; void bar.offsetWidth; bar.style.transition='width 8s linear'; bar.style.width='0%';
       t0=performance.now();
@@ -887,9 +891,23 @@ const Game = (()=>{
   return { start(){ mode==='place'?place.start():hunt.start(); }, started:false };
 })();
 
+/* Cevaptan sonra 1 cümlelik "neden" gösterir; sıradaki soruya öğretmen ya da öğrenci düğmeyle geçer (Boşluk tuşu da çalışır). */
+const whyRow = (txt, next, more) => {
+  const r=el('div','whyrow',`<p><b>Neden?</b> ${txt}</p>`), b=el('button','btn',more?'Sıradaki Soru →':'Sonucu Gör →');
+  $$('.scene.on [data-primary]').forEach(x=>x.removeAttribute('data-primary')); b.dataset.primary=''; b.onclick=next; r.append(b); return r;
+};
+
 /* ---------- 5) PEKİŞTİR ---------- */
 (function review(){
   const fig=inner=>svgWrap(inner,'0 36 300 176');
+  const WHY=[
+    'Notaları 5 çizgi ve 4 aralıktan oluşan dizeğe yazarız; ölçü ise dizeğin iki ölçü çizgisi arasında kalan bölümüdür.',
+    'Sol anahtarının kıvrımı 2. çizgiyi sarar ve o çizgideki notaya Sol adını verir.',
+    'Üstteki sayı bir ölçüde kaç vuruş olduğunu, alttaki sayı ise vuruşun hangi notayla sayıldığını gösterir.',
+    'Ölçü çizgileri dizeği eşit vuruşlu bölümlere ayırır; iki çizgi arasındaki her bölüm bir ölçüdür.',
+    'Biri ince, biri kalın iki çizgi müziğin bittiğini gösterir; ölçü çizgisi ise tek ve incedir.',
+    'Saymaya hep en alttan başlarız: en alttaki çizgi 1. çizgi, en üstteki 5. çizgidir.',
+  ];
   const Q=[
     ['Notaları yazdığımız, 5 çizgi ve 4 aralıktan oluşan yere ne denir?',['Dizek','Ölçü','Anahtar','Bitiş çizgisi'],0],
     ['Resimdeki sembolün adı nedir ve dizeğin kaçıncı çizgisinden başlar?',['Fa anahtarı – 4. çizgi','Sol anahtarı – 2. çizgi','Sol anahtarı – 5. çizgi','Ölçü sayısı – 1. çizgi'],1, fig(S.lines(20,280)+S.clef(150))],
@@ -917,11 +935,12 @@ const Game = (()=>{
     opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(locked) return; locked=true; const ok=k===ans; res[i]=ok;
         b.classList.add(ok?'ok':'no');
-        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[ans].classList.add('ok'); wrong(b,'Doğrusu yeşil olan!'); }
-        setTimeout(()=>{ i++; Teams.next(); draw(); }, 1600); };
+        const go=()=>{ Audio.stopAll(); i++; Teams.next(); draw(); }, because=()=>foot.replaceWith(whyRow(WHY[i],go,i<Q.length-1));
+        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); setTimeout(go,1600); }
+        else { o.children[ans].classList.add('ok'); wrong(b,'Bu sefer olmadı, nedenine bak!'); because(); } };
       o.appendChild(b); });
     card.append(o);
-    card.append(el('p',null,`<span class="sub" style="display:block;margin-top:.9rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`));
+    const foot=el('p',null,`<span class="sub" style="display:block;margin-top:.9rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`); card.append(foot);
   }
   draw();
   const SL=['Dizeği, çizgilerini ve aralıklarını tanırım.','Sol anahtarının 2. çizgiden başladığını bilirim.','Ölçü sayısının ne anlattığını söyleyebilirim.','Ölçü çizgisi ile bitiş çizgisini ayırt ederim.'];

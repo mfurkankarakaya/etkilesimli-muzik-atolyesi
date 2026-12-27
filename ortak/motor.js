@@ -628,7 +628,7 @@ const Teams = (()=>{
     for(let i=0;i<n;i++){
       const d=DEF[i];
       const t=el('div','team'+(i===turn?' turn':'')+(d.cls?' '+d.cls:''),
-        `<div class="mascot">${MASCOTS[d.ic](hexOf(d))}</div><div><span class="tag">Sıra Sizde</span><div class="nm">${d.no?`<small>${d.no}</small>`:''}${d.nm}</div></div><div class="sc">${scores[i]}</div><div class="adj"><button data-a="1">+</button><button data-a="-1">−</button></div>`);
+        `<div class="mascot">${MASCOTS[d.ic](hexOf(d))}</div><div><span class="tag">Sıra Sende</span><div class="nm">${d.no?`<small>${d.no}</small>`:''}${d.nm}</div></div><div class="sc">${scores[i]}</div><div class="adj"><button data-a="1">+</button><button data-a="-1">−</button></div>`);
       t.style.setProperty('--t',d.t); t.style.setProperty('--td',d.td);
       t.querySelectorAll('.adj button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); add(i,+b.dataset.a); });
       t.onclick=()=>{ turn=i; render(); Bus.emit('turn'); };
@@ -751,8 +751,8 @@ const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
   overlay.innerHTML=`
     <div class="yatay-kart">
       <div class="telefon-ikon-kutu">${ICON_PHONE}</div>
-      <h3 class="yatay-baslik">Tam Ekran Moduna Geçmeniz Gerekiyor</h3>
-      <p class="yatay-aciklama">Etkinliği en iyi şekilde kullanmak için aşağıdaki düğmeye veya sağ üstteki <strong>telefon işaretine</strong> tıklayın.</p>
+      <h3 class="yatay-baslik">Tam Ekran Moduna Geçmen Gerekiyor</h3>
+      <p class="yatay-aciklama">Etkinliği en iyi şekilde kullanmak için aşağıdaki düğmeye veya sağ üstteki <strong>telefon işaretine</strong> dokun.</p>
       <div class="yatay-aksiyonlar">
         <button type="button" class="yatay-btn-ana" id="yatayTamEkranBtn">${ICON_PHONE} Tam Ekrana Geç</button>
         <button type="button" class="yatay-btn-kapat" id="yatayKapatBtn">Şimdilik devam et</button>

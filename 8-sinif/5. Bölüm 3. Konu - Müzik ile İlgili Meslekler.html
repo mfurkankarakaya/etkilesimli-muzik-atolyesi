@@ -187,6 +187,7 @@
 .opt.ok{background:var(--green-s);border-color:var(--green);box-shadow:none} .opt.ok .no{background:var(--green)}
 .opt.bad{background:var(--err-s);border-color:var(--err);box-shadow:none} .opt.bad .no{background:var(--err)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .qprog{display:flex;gap:.35rem;align-items:center}
@@ -334,7 +335,7 @@
               <div class="reccol">
                 <div class="recbox">
                   <button class="recbtn" id="recBtn">● KAYDA AL</button>
-                  <div class="lights"><span class="y" id="lY"><i></i>Hazır</span><span class="r" id="lR"><i></i>Kayıtta</span><span class="g" id="lG"><i></i>Take alındı</span></div>
+                  <div class="lights"><span class="y" id="lY"><i></i>Hazır</span><span class="r" id="lR"><i></i>Kayıtta</span><span class="g" id="lG"><i></i>Kayıt alındı</span></div>
                   <div class="inmeter"><i id="inM"></i></div>
                 </div>
                 <div class="recbox" style="align-items:flex-start;text-align:left"><span class="lbl">MÜHENDİSİN NOTU</span><div class="say" id="recNote" style="font-size:max(var(--fs-min),1rem);line-height:1.4;color:var(--sg-tx)"></div></div>
@@ -442,7 +443,7 @@ Audio.setLevel&&Audio.setLevel('metro',.35);
 const STAGES=[
  {t:'Söz & Fikir',mini:'fikir · söz',desc:'Her şarkı önce bir duygu, bir hikâye ya da mırıldanılan bir ezgiyle başlar. Fikir deftere, telefona ya da nota kâğıdına kaydedilir.',feel:'Ham: telefona mırıldanılan kararsız ses. Bitmiş: net, tekrar edilebilir bir ezgi fikri.',ic:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'},
  {t:'Beste & Aranje',mini:'akor · ritim',desc:'Ezgiye akor yürüyüşü, bas, ritim ve çalgı düzeni yazılır. Tek çizgi, çalan bir altyapıya dönüşür.',feel:'Ham: yalnız ezgi. Bitmiş: ritim, bas ve akorlarla tam altyapı.',ic:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M12 6v12M16 6v12"/>'},
- {t:'Stüdyo Kayıt',mini:'mikrofon · take',desc:'Akustiği düzenlenmiş odada mikrofonlar yerleştirilir; vokal ve çalgılar parça parça kaydedilir.',feel:'Ham: oda gürültüsü ve uzak mikrofon. Bitmiş: temiz, yakın ve net kayıt.',ic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'},
+ {t:'Stüdyo Kayıt',mini:'mikrofon · kayıt',desc:'Akustiği düzenlenmiş odada mikrofonlar yerleştirilir; vokal ve çalgılar parça parça kaydedilir.',feel:'Ham: oda gürültüsü ve uzak mikrofon. Bitmiş: temiz, yakın ve net kayıt.',ic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'},
  {t:'Miks & Mastering',mini:'denge · parlatma',desc:'Kanallar dengelenir, ekolayzır ve yankı eklenir. Mastering ile ses seviyesi ve parlaklık her hoparlöre göre ayarlanır.',feel:'Ham: çamurlu, kısık ve kuru. Bitmiş: dengeli, parlak ve güçlü.',ic:'<path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="4" rx="1"/><rect x="10" y="7" width="4" height="4" rx="1"/><rect x="16" y="11" width="4" height="4" rx="1"/>'},
  {t:'Sunum, Yayın & Sahne',mini:'dijital · konser',desc:'Şarkı dijital platformlara gönderilir, telifi kaydedilir ve sahnede ses-ışık sistemiyle dinleyiciye ulaşır.',feel:'Ham: telefon hoparlöründe ince ses. Bitmiş: tam bantlı sahne sesi ve alkış.',ic:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>'}
 ];
@@ -453,13 +454,13 @@ const P=[
  {id:'yapimci',g:'a',nm:'Müzik Yapımcısı (Prodüktör)',ab:'Y',tg:'Güncel',st:[1,2,3,4],task:'Şarkının sanatsal yönünü, bütçesini ve takvimini yönetir; doğru kişileri doğru stüdyoda buluşturur.'},
  {id:'egitmen',g:'a',nm:'Müzik Eğitmeni',ab:'E',tg:'Klasik',st:[],task:'Nota okumayı, çalgı çalmayı ve şarkı söylemeyi öğretir; geleceğin müzisyenlerini yetiştirir.'},
  {id:'film',g:'a',nm:'Film & Oyun Müziği Bestecisi',ab:'F',tg:'Güncel',st:[1,2],task:'Görüntüye ve oyun anına bakarak heyecanı, korkuyu ya da zaferi anlatan orijinal müzik yazar.'},
- {id:'sesmuh',g:'b',nm:'Ses Mühendisi / Kayıt Teknisyeni',ab:'M',tg:'Klasik · Güncel',st:[3],task:'Mikrofonları yerleştirir, kayıt seviyesini ayarlar; take\'leri temiz ve düzenli kaydeder.'},
+ {id:'sesmuh',g:'b',nm:'Ses Mühendisi / Kayıt Teknisyeni',ab:'M',tg:'Klasik · Güncel',st:[3],task:'Mikrofonları yerleştirir, kayıt seviyesini ayarlar; denemeleri temiz ve düzenli kaydeder.'},
  {id:'mix',g:'b',nm:'Mix & Mastering Uzmanı',ab:'X',tg:'Güncel',st:[4],task:'Kanalları dengeler, ekolayzır ve yankı ekler; son parlatmayla şarkıyı her hoparlörde güçlü duyurur.'},
  {id:'aranjor',g:'b',nm:'Aranjör & Beatmaker',ab:'A',tg:'Güncel',st:[2],task:'Ezgiye ritim, bas, akor ve çalgı düzeni yazar; fikri çalan bir altyapıya çevirir.'},
  {id:'foley',g:'b',nm:'Foley & Ses Tasarımcısı',ab:'Fo',tg:'Güncel',st:[3,4],task:'Ayak sesi, kılıç şıngırtısı, yağmur gibi efektleri üretir; film ve oyunun dünyasını duyulur kılar.'},
  {id:'akustik',g:'b',nm:'Akustik Uzmanı',ab:'Ak',tg:'Klasik',st:[3,5],task:'Stüdyo ve konser salonunun yankısını ölçer; panelleri ve duvarları düzenleyerek sesi netleştirir.'},
  {id:'luthier',g:'b',nm:'Luthier / Enstrüman Yapımcısı',ab:'L',tg:'Klasik',st:[3],task:'Ud, saz, keman gibi çalgıları yapar, onarır ve akort tutar hâle getirir.'},
- {id:'sahne',g:'b',nm:'Sahne Ses-Işık Sistemleri Uzmanı',ab:'Sa',tg:'Klasik · Güncel',st:[5],task:'Konserde hoparlör, mikrofon ve ışık düzenini kurar; sound check yapıp gösteriyi yönetir.'},
+ {id:'sahne',g:'b',nm:'Sahne Ses-Işık Sistemleri Uzmanı',ab:'Sa',tg:'Klasik · Güncel',st:[5],task:'Konserde hoparlör, mikrofon ve ışık düzenini kurar; ses provası yapıp gösteriyi yönetir.'},
  {id:'dagitim',g:'b',nm:'Dijital Müzik Dağıtım & Telif Uzmanı',ab:'D',tg:'Güncel',st:[5],task:'Şarkıyı platformlara yükler, telif haklarını kaydeder; dinlenme gelirlerinin doğru paylaşılmasını sağlar.'}
 ];
 const PID=Object.fromEntries(P.map(p=>[p.id,p]));
@@ -723,7 +724,7 @@ const Studio=(()=>{
   const stat=t=>{ $('#dStat').textContent=t; };
   const EXP=[
     '<b>Aranjör &amp; Beatmaker</b> fikri çalan bir altyapıya çevirir: ritmi, bası ve akor sırasını o seçer.',
-    '<b>Ses Mühendisi / Kayıt Teknisyeni</b> doğru kanalda, doğru seviyede take alır. Seviye kırmızıya vurursa ses bozulur.',
+    '<b>Ses Mühendisi / Kayıt Teknisyeni</b> doğru kanalda, doğru seviyede kayıt alır. Seviye kırmızıya vurursa ses bozulur.',
     '<b>Mix &amp; Mastering Uzmanı</b> dengeyi kurar ve parlatır. Düğmeleri aç-kapa: ham kayıtla mastering farkını duy!',
     '<b>Foley &amp; Ses Tasarımcısı</b> film ve oyun sahnesinin görünmeyen seslerini üretir: adım, yağmur, kılıç, enerji.'
   ];
@@ -759,10 +760,10 @@ const Studio=(()=>{
       if(m!=='rec') Sx.later(()=>loop(tt+blk()),(tt+blk()-Sx.now-.5)*1000); };
     loop(t);
     if(m==='rec'){ lights(false,true,false); $('#recBtn').classList.add('live'); stat('KAYITTA… 4 ölçü sürecek, çalgıyı dinle!');
-      Sx.later(()=>{ took=true; done.rec=true; Sx.stopAll(); lights(false,false,true); stat(`Take alındı: ${{ney:'Ney',ud:'Ud',gtr:'Elektro gitar'}[cfg.i]} kanalı kaydedildi.`); updReady(); },(t+blk()-Sx.now)*1000+250); }
+      Sx.later(()=>{ took=true; done.rec=true; Sx.stopAll(); lights(false,false,true); stat(`Kayıt alındı: ${{ney:'Ney',ud:'Ud',gtr:'Elektro gitar'}[cfg.i]} kanalı kaydedildi.`); updReady(); },(t+blk()-Sx.now)*1000+250); }
     else if(m==='arr'){ done.arr=true; updReady(); stat('Altyapı çalıyor: Ritim, bas ve akorlar.'); }
     else if(m==='jam') stat('Kanal canlı çalıyor. Hazırsan KAYDA AL!');
-    else stat(took?'Kaydın miks masasında. Düğmelerle oyna!':'Hazır take ile çalıyor. İstersen önce 2. adımda kayıt al.');
+    else stat(took?'Kaydın miks masasında. Düğmelerle oyna!':'Hazır kayıtla çalıyor. İstersen önce 2. adımda kayıt al.');
   }
   function restartIf(m){ if(playing&&mode===m) start(m); }
   function setMix(k){ state[k]=state[k]?0:1; $('#sw'+k[0].toUpperCase()+k.slice(1)).setAttribute('aria-pressed',state[k]?'true':'false'); touched.add(k);
@@ -843,7 +844,7 @@ const Game=(()=>{
         if(si===need){ const sl=slots.children[need]; sl.classList.add('ok'); sl.style.setProperty('--c',`var(--s${si+1})`); sl.lastChild.textContent=STAGES[si].t; b.classList.add('used'); Sx.nz(Sx.now+.01,.05,{f:2000,q:2,g:.2}); need++;
           if(need===5){ const pts=mistakes===0?2:1; reveal(''); Teams.award(pts); correct(slots,pts===2?'Hat eksiksiz! +2':'Hat tamam! +1');
             why.textContent='Her aşamada başka uzmanlar çalışır; üretim hattı ekip işidir.'; setTimeout(()=>Teams.next(),1200); } }
-        else{ mistakes++; b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),400); Teams.next(); wrong(b,'Diğer takım denesin!'); } };
+        else{ mistakes++; b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),400); Teams.next(); wrong(b,'Bundan önce yapılması gereken bir iş var!'); } };
       bank.appendChild(b); });
     const nb=el('button','btn ghost','Yeni Soru →'); nb.onclick=()=>{ if(!done) Teams.next(); next(); };
     const row=el('div','center-row'); row.append(nb);
@@ -863,8 +864,8 @@ const Game=(()=>{
     opts.forEach((p,j)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[j]}</span><span class="tx">${p.nm}</span>`);
       b.onclick=()=>{ if(done||b.classList.contains('bad')) return;
         if(p.id===sc.a){ done=true; stopT(); b.classList.add('ok'); const pts=tries===0&&!hints?2:1; Teams.award(pts); correct(b,pts===2?'Süper! +2':'Doğru! +1'); Sx.stopAll();
-          why.textContent=`${right.nm}: ${stageTxt(right)}.`; setTimeout(()=>Teams.next(),1200); }
-        else{ tries++; b.classList.add('bad'); Teams.next(); wrong(b,'Diğer takım denesin!'); } };
+          why.textContent=`${right.nm}: ${right.task}`; setTimeout(()=>Teams.next(),1200); }
+        else{ tries++; b.classList.add('bad'); Teams.next(); wrong(b,'Bu işi o yapmaz. Sorunun hangi aşamada çıktığını düşün!'); } };
       o.appendChild(b); });
     const nb=el('button','btn ghost','Yeni Soru →'); nb.onclick=()=>{ if(!done) Teams.next(); next(); };
     const row=el('div','center-row'); row.append(hb,nb);
@@ -883,21 +884,20 @@ const Review=(function(){
    stage:{nm:'Sahne Lideri',ax:'Sahne',d:'Topluluğu yönetir, sahnede güven verirsin: şeflik, yorumculuk ve sahne sistemleri sana göre.'},
    biz:{nm:'Prodüksiyon Mimarı',ax:'Yapım',d:'Projeyi baştan sona planlarsın: yapımcılık, eğitmenlik ve dijital dağıtım senin alanın.'}
   };
-  const ST=n=>{ const p=P.find(x=>x.nm===n); return p?` – ${stageTxt(p)}`:''; };
-  const POOL=[
-   {dom:'studio',q:'Kayıt tamam ama bas sesler çamurlu, vokal geride kalmış ve parça diğer şarkılara göre çok kısık. Hangi uzman devreye girer?',a:'Mix & Mastering Uzmanı',o:['Orkestra / Koro Şefi','Luthier / Enstrüman Yapımcısı','Müzik Eğitmeni']},
-   {dom:'studio',q:'Oyundaki karakter karlı yolda yürüyor ama ayak sesi duyulmuyor. Bu sesi kim üretir?',a:'Foley & Ses Tasarımcısı',o:['Dijital Müzik Dağıtım & Telif Uzmanı','Orkestra / Koro Şefi','Besteci']},
-   {dom:'studio',q:'Kayıt odasındaki yankı sözleri bulanıklaştırıyor. Odanın ses davranışını düzenleyen uzman kimdir?',a:'Akustik Uzmanı',o:['Müzik Yapımcısı (Prodüktör)','Yorumcu / Solist','Aranjör & Beatmaker']},
-   {dom:'studio',q:'Udun teli akort tutmuyor ve gövdesi çatlamış. Çalgıyı kim onarır ya da yeniden yapar?',a:'Luthier / Enstrüman Yapımcısı',o:['Ses Mühendisi / Kayıt Teknisyeni','Mix & Mastering Uzmanı','Müzik Eğitmeni']},
-   {dom:'score',q:'Filmdeki kovalama sahnesinin heyecanını artıracak orijinal müziği görüntüye bakarak kim besteler?',a:'Film & Oyun Müziği Bestecisi',o:['Foley & Ses Tasarımcısı','Müzik Eğitmeni','Sahne Ses-Işık Sistemleri Uzmanı']},
-   {dom:'score',q:'Elinde yalnızca bir ezgi ve söz var. Bu fikre ritim, bas ve akor düzeni yazıp çalan bir altyapı hazırlayan kişi kimdir?',a:'Aranjör & Beatmaker',o:['Akustik Uzmanı','Dijital Müzik Dağıtım & Telif Uzmanı','Luthier / Enstrüman Yapımcısı']},
-   {dom:'score',q:'Yeni bir şarkının sözlerini, ezgisini ve akor yürüyüşünü sıfırdan oluşturan kişi kimdir?',a:'Besteci',o:['Mix & Mastering Uzmanı','Sahne Ses-Işık Sistemleri Uzmanı','Orkestra / Koro Şefi']},
-   {dom:'stage',q:'Senfoni orkestrasında tempo kayıyor ve gruplar birbirine yetişemiyor. Provayı toparlayan kişi kimdir?',a:'Orkestra / Koro Şefi',o:['Dijital Müzik Dağıtım & Telif Uzmanı','Mix & Mastering Uzmanı','Luthier / Enstrüman Yapımcısı']},
-   {dom:'stage',q:'Konserde mikrofon ıslık çalıyor ve ışıklar şarkıyla uyumsuz. Sahne arkasında bunu kim çözer?',a:'Sahne Ses-Işık Sistemleri Uzmanı',o:['Besteci','Müzik Eğitmeni','Aranjör & Beatmaker']},
-   {dom:'stage',q:'Şarkıyı sesinin duygusuyla yorumlayıp hem stüdyoda hem sahnede dinleyiciyle buluşturan kişi kimdir?',a:'Yorumcu / Solist',o:['Akustik Uzmanı','Foley & Ses Tasarımcısı','Mix & Mastering Uzmanı']},
-   {dom:'biz',q:'Şarkın dijital platformlarda yayınlanacak ve telif payların doğru paylaşılacak. Hangi uzmandan destek alırsın?',a:'Dijital Müzik Dağıtım & Telif Uzmanı',o:['Foley & Ses Tasarımcısı','Ses Mühendisi / Kayıt Teknisyeni','Luthier / Enstrüman Yapımcısı']},
-   {dom:'biz',q:'Albümün konsepti, bütçesi, stüdyo ve sanatçı seçimi ile çalışma takvimini yöneten kişi kimdir?',a:'Müzik Yapımcısı (Prodüktör)',o:['Müzik Eğitmeni','Akustik Uzmanı','Yorumcu / Solist']},
-   {dom:'biz',q:'Öğrencilere nota okumayı ve çalgı çalmayı öğreterek geleceğin müzisyenlerini yetiştiren kişi kimdir?',a:'Müzik Eğitmeni',o:['Mix & Mastering Uzmanı','Sahne Ses-Işık Sistemleri Uzmanı','Film & Oyun Müziği Bestecisi']}
+    const POOL=[
+   {dom:'studio',q:'Kayıt tamam ama bas sesler çamurlu, vokal geride kalmış ve parça diğer şarkılara göre çok kısık. Hangi uzman devreye girer?',a:'Mix & Mastering Uzmanı',o:['Orkestra / Koro Şefi','Luthier / Enstrüman Yapımcısı','Müzik Eğitmeni'], n:'Sorun kayıtta değil, dengede. Sesleri birbirine oranlayıp parçayı güçlendirmek miks ve mastering işidir.'},
+   {dom:'studio',q:'Oyundaki karakter karlı yolda yürüyor ama ayak sesi duyulmuyor. Bu sesi kim üretir?',a:'Foley & Ses Tasarımcısı',o:['Dijital Müzik Dağıtım & Telif Uzmanı','Orkestra / Koro Şefi','Besteci'], n:'Görüntüde olmayan sesi sonradan üretir. Kar sesi çoğu zaman nişasta torbasını sıkarak kaydedilir.'},
+   {dom:'studio',q:'Kayıt odasındaki yankı sözleri bulanıklaştırıyor. Odanın ses davranışını düzenleyen uzman kimdir?',a:'Akustik Uzmanı',o:['Müzik Yapımcısı (Prodüktör)','Yorumcu / Solist','Aranjör & Beatmaker'], n:'Yankı mikrofondan değil, duvarlardan gelir. Akustik uzmanı sesin sektiği yüzeyleri panellerle yumuşatır.'},
+   {dom:'studio',q:'Udun teli akort tutmuyor ve gövdesi çatlamış. Çalgıyı kim onarır ya da yeniden yapar?',a:'Luthier / Enstrüman Yapımcısı',o:['Ses Mühendisi / Kayıt Teknisyeni','Mix & Mastering Uzmanı','Müzik Eğitmeni'], n:'Luthier (okunuşu: lütiye) çalgı yapımcısıdır. Ses mühendisi kaydı düzeltir, çatlak gövdeyi onaramaz.'},
+   {dom:'score',q:'Filmdeki kovalama sahnesinin heyecanını artıracak orijinal müziği görüntüye bakarak kim besteler?',a:'Film & Oyun Müziği Bestecisi',o:['Foley & Ses Tasarımcısı','Müzik Eğitmeni','Sahne Ses-Işık Sistemleri Uzmanı'], n:'Foley uzmanı ayak sesini, besteci ise müziği yapar. Kovalamanın hızı ezginin temposuna yansır.'},
+   {dom:'score',q:'Elinde yalnızca bir ezgi ve söz var. Bu fikre ritim, bas ve akor düzeni yazıp çalan bir altyapı hazırlayan kişi kimdir?',a:'Aranjör & Beatmaker',o:['Akustik Uzmanı','Dijital Müzik Dağıtım & Telif Uzmanı','Luthier / Enstrüman Yapımcısı'], n:'Ezgi hazırsa eksik olan düzenlemedir. Aynı şarkıyı hüzünlü ya da oynak duyuran, aranjörün seçimidir.'},
+   {dom:'score',q:'Yeni bir şarkının sözlerini, ezgisini ve akor yürüyüşünü sıfırdan oluşturan kişi kimdir?',a:'Besteci',o:['Mix & Mastering Uzmanı','Sahne Ses-Işık Sistemleri Uzmanı','Orkestra / Koro Şefi'], n:'Besteci ve söz yazarı işin başındadır; öteki uzmanlar onun yazdığı eser üzerinde çalışır.'},
+   {dom:'stage',q:'Senfoni orkestrasında tempo kayıyor ve gruplar birbirine yetişemiyor. Provayı toparlayan kişi kimdir?',a:'Orkestra / Koro Şefi',o:['Dijital Müzik Dağıtım & Telif Uzmanı','Mix & Mastering Uzmanı','Luthier / Enstrüman Yapımcısı'], n:'Kalabalık bir toplulukta herkes kendi hızını tutarsa müzik dağılır. Şef ortak vuruşu eliyle gösterir.'},
+   {dom:'stage',q:'Konserde mikrofon ıslık çalıyor ve ışıklar şarkıyla uyumsuz. Sahne arkasında bunu kim çözer?',a:'Sahne Ses-Işık Sistemleri Uzmanı',o:['Besteci','Müzik Eğitmeni','Aranjör & Beatmaker'], n:'Islık, hoparlörden çıkan sesin yeniden mikrofona girmesiyle oluşur. Sahne uzmanı ikisinin yerini ayarlar.'},
+   {dom:'stage',q:'Şarkıyı sesinin duygusuyla yorumlayıp hem stüdyoda hem sahnede dinleyiciyle buluşturan kişi kimdir?',a:'Yorumcu / Solist',o:['Akustik Uzmanı','Foley & Ses Tasarımcısı','Mix & Mastering Uzmanı'], n:'Aynı şarkı iki solistte bambaşka duyulur. Eseri yazmak bestecinin, ona ses vermek yorumcunun işidir.'},
+   {dom:'biz',q:'Şarkın dijital platformlarda yayınlanacak ve telif payların doğru paylaşılacak. Hangi uzmandan destek alırsın?',a:'Dijital Müzik Dağıtım & Telif Uzmanı',o:['Foley & Ses Tasarımcısı','Ses Mühendisi / Kayıt Teknisyeni','Luthier / Enstrüman Yapımcısı'], n:'Her dinlenme kayda geçer ve gelir hak sahiplerine bölünür. Bu kaydı tutmazsan emeğinin karşılığı kaybolur.'},
+   {dom:'biz',q:'Albümün konsepti, bütçesi, stüdyo ve sanatçı seçimi ile çalışma takvimini yöneten kişi kimdir?',a:'Müzik Yapımcısı (Prodüktör)',o:['Müzik Eğitmeni','Akustik Uzmanı','Yorumcu / Solist'], n:'Yapımcı işin tamamını yönetir: para, zaman ve ekip. Çoğu zaman kendisi çalmaz, doğru kişileri buluşturur.'},
+   {dom:'biz',q:'Öğrencilere nota okumayı ve çalgı çalmayı öğreterek geleceğin müzisyenlerini yetiştiren kişi kimdir?',a:'Müzik Eğitmeni',o:['Mix & Mastering Uzmanı','Sahne Ses-Işık Sistemleri Uzmanı','Film & Oyun Müziği Bestecisi'], n:'Bestecisi de solisti de bir öğretmenden öğrenmiştir. Üretim hattının temelinde eğitim durur.'}
   ];
   const card=$('#quizCard'), LEN=8, KEYS=['studio','score','stage','biz']; let qs,i,okN,res,sc;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(j=>ICON_STAR(j<n?'#F0B429':'#EEDDBB')).join('');
@@ -921,7 +921,7 @@ const Review=(function(){
     const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,j)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[j]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(res[i]!=null) return; const ok=t===q.a; res[i]=ok?1:0;
-        if(ok){ okN++; sc[q.dom]++; b.classList.add('ok'); correct(b,'Doğru!'); why.textContent=q.a+ST(q.a)+'.'; } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu: '+q.a); why.textContent=q.a+ST(q.a)+'.'; }
+        if(ok){ okN++; sc[q.dom]++; b.classList.add('ok'); correct(b,'Doğru!'); why.textContent=q.n; } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu: '+q.a); why.textContent=q.n; }
         radar(); nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     const nb=el('button','btn rose',i<LEN-1?'Sonraki Soru →':'Profilimi Gör ★'); nb.disabled=true; nb.dataset.primary='';

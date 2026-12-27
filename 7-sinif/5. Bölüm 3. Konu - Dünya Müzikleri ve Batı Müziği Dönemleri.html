@@ -149,6 +149,7 @@
 .mys .qm.rev{background:var(--green);box-shadow:none;font-size:max(var(--fs-min),1.6rem)}
 .mys small{font-weight:700;font-size:max(var(--fs-min),1rem);color:var(--ink-2);max-width:26rem}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -236,7 +237,7 @@
             <div><div class="kicker">Kulak Düellosu</div><h2>Bu Ezgi Hangi Diziden?</h2></div>
             <div class="seg" id="duelSeg"><button data-l="easy" class="on">Kolay</button><button data-l="hard">Usta</button></div>
           </div>
-          <div class="sub" id="duelSub">Ezgiyi dinleyin. Gerilimli yarım sesler ve “Do’ya dönme” isteği var mı?</div>
+          <div class="sub" id="duelSub">Ezgiyi dinle. Gerilimli yarım sesler ve “Do’ya dönme” isteği var mı?</div>
           <div class="duel" id="duel"></div>
           <div class="svgbox inset" id="duelBox"></div>
           <div class="rowfoot">
@@ -258,7 +259,7 @@
             <button class="btn rose" id="cRand" data-primary></button>
           </div>
           <div class="cgrid" id="cgrid"></div>
-          <div class="say" id="cSay">9 kültür, 9 farklı ses dünyası.<small>Her kartın ezgisinde o kültürün dizisini, çalgısını ve ritmini duyacaksınız.</small></div>
+          <div class="say" id="cSay">9 kültür, 9 farklı ses dünyası.<small>Her kartın ezgisinde o kültürün dizisini, çalgısını ve ritmini duyacaksın.</small></div>
         </div>
         <div class="card c-rose">
           <div class="rowhead">
@@ -839,7 +840,7 @@ function playChain(keys, {max=5, gap=.55, onEach, onStop}={}){
     runNotes(all.map((k,i)=>[mode,k,i===all.length-1?1.1:.42]), d); });
   soundButton($('#scImp'),'Doğaçla', d=>{ const L=ROWS[mode].list; let i=rnd(L.length-1); const out=[];
     for(let n=0;n<12;n++){ const st=pick([-2,-1,1,1,2]); let ni=clamp(i+st,0,L.length-1); if(ni===i) ni=clamp(i-st,0,L.length-1); i=ni; out.push([mode,L[i],n===11?1.1:pick([.28,.28,.56])]); }
-    say.innerHTML = mode==='p' ? `Pentatonik doğaçlama<small>Hangi sese basarsan bas, ezgi hep uyumlu ve sakin kalır.</small>` : `Batı gamında doğaçlama<small>Fa ve Si geçince ezgi Do’ya dönmek ister; dönmezse “bitmemiş” gibi kalır.</small>`;
+    say.innerHTML = mode==='p' ? `Pentatonik doğaçlama<small>Hangi sese basarsan bas, sesler çatışmaz. Bu dizi yalnızca Uzak Doğu’da değil, Anadolu türkülerinde de duyulur.</small>` : `Batı gamında doğaçlama<small>Fa ve Si geçince ezgi Do’ya dönmek ister; dönmezse “bitmemiş” gibi kalır.</small>`;
     runNotes(out, d); });
   soundButton($('#karar'),'Karar Duygusu', d=>{
     const up=MAJ.slice(0,7).map((k,i)=>['m',k,i===6?1.6:.42]);
@@ -868,7 +869,7 @@ function playChain(keys, {max=5, gap=.55, onEach, onStop}={}){
     [['p','Pentatonik','5 ses · Uzak Doğu'],['m','Batı gamı','7 ses · Do Majör']].forEach(([k,b,sm],i)=>{
       const e=el('button','ear'+(k==='p'?' pe':''),`<span class="no">${i?'7':'5'}</span><div><b>${b}</b><small>${sm}</small></div>`);
       e.onclick=()=>answer(k,e); duel.appendChild(e); });
-    dbox.innerHTML=`<div class="qbig" style="font-size:max(var(--fs-min),1.3rem);color:var(--ink-3);padding:1rem">Önce “Ezgiyi dinle” düğmesine basın.<br>Cevaptan sonra ezginin sesleri burada görünecek.</div>`;
+    dbox.innerHTML=`<div class="qbig" style="font-size:max(var(--fs-min),1.3rem);color:var(--ink-3);padding:1rem">Önce “Ezgiyi dinle” düğmesine bas.<br>Cevaptan sonra ezginin sesleri burada görünecek.</div>`;
     dsay.innerHTML='';
   }
   function tiles(){ return `<div class="mtiles"><div class="row">${q.mel.map((k,i)=>`<span class="mt ${q.kind==='p'?'pent':(k===5||k===11)?'half':''}" data-i="${i}">${NMS[k].replace('|',' ')}</span>`).join('')}</div>`+
@@ -969,7 +970,7 @@ const Matcher = (()=>{
       row.appendChild(nm);
       [0,1].forEach(k=>{ const i=r*2+k, S=slots[i];
         const sl=el('button','slot'+(S.res===1?' ok':S.res===2?' mid':(i===act&&!done)?' act':''), S.res? S.val : (k?'Eser ?':'Dönem ?'));
-        sl.onclick=()=>{ if(S.res||done) return; act=i; render(); say.innerHTML=`<b>${C.n}</b> için ${k?'ünlü eseri':'dönemi'} seçin.<small>Aşağıdaki kartlardan birine dokunun.</small>`; };
+        sl.onclick=()=>{ if(S.res||done) return; act=i; render(); say.innerHTML=`<b>${C.n}</b> için ${k?'ünlü eseri':'dönemi'} seç.<small>Aşağıdaki kartlardan birine dokun.</small>`; };
         row.appendChild(sl); });
       const pb=el('button','mplay'+(playingRow===r?' is-playing':''), playingRow===r?ICON_STOP:ICON_PLAY);
       pb.title='Motifi dinle'; pb.onclick=()=>{ if(playingRow===r && Audio.active){ stopAllAudio(); return; } playMotif(r); };
@@ -986,7 +987,7 @@ const Matcher = (()=>{
   }
   let workOrder=[];
   function choose(v,kind,node){
-    if(done){ toast('Tur bitti! “Yeni tur” ile tekrar oynayın.','info'); return; }
+    if(done){ toast('Tur bitti! “Yeni tur” ile tekrar oyna.','info'); return; }
     const S=slots[act], C=rows[rowOf(act)], k=act%2;
     if(k!==kind){ toast(k?'Bu kutu bir eser bekliyor!':'Bu kutu bir dönem bekliyor!','no',1500); shake(node); Audio.oops(); return; }
     const right = k? C.work : C.era;
@@ -1002,7 +1003,7 @@ const Matcher = (()=>{
       if(k && auto) setTimeout(()=>{ if(!Audio.active && Flow.cur===2) playMotif(rows.indexOf(C)); }, 700);
     } else {
       S.tries++; wrong(node, k?'Bu eser başka bir bestecinin!':'Dönem tutmadı, tekrar düşünelim!');
-      say.innerHTML = k ? `<b>${v}</b> ${C.n}’ye ait değil.<small>İpucu: motifi dinleyin (▶).</small>` : `<b>${C.n}</b> ${C.yr} yılları arasında yaşadı.<small>Bu yıllar hangi döneme düşer? ${S.tries>=2?'Zaman tünelini hatırlayın: Barok 1600–1750, Klasik 1750–1820, Romantik 1820–1900, Çağdaş 1900 sonrası.':''}</small>`;
+      say.innerHTML = k ? `<b>${v}</b> ${C.n}’ye ait değil.<small>İpucu: motifi dinle (▶).</small>` : `<b>${C.n}</b> ${C.yr} yılları arasında yaşadı.<small>Bu yıllar hangi döneme düşer? ${S.tries>=2?'Zaman tünelini hatırla: Barok 1600–1750, Klasik 1750–1820, Romantik 1820–1900, Çağdaş 1900 sonrası.':''}</small>`;
     }
   }
   function playMotif(r){
@@ -1012,18 +1013,18 @@ const Matcher = (()=>{
   }
   function hint(){ if(done||act<0) return; const S=slots[act], C=rows[rowOf(act)]; S.hinted=true;
     if(act%2===0){ say.innerHTML=`İpucu: <b>${C.n}</b> ${C.yr} yılları arasında yaşadı.<small>Barok 1600–1750 · Klasik 1750–1820 · Romantik 1820–1900 · Çağdaş 1900 sonrası</small>`; Audio.bell(79,null,.5,.08); }
-    else { say.innerHTML=`İpucu: <b>${C.n}</b> ${C.era} dönemi bestecisi.<small>Eser motifini dinleyin ve eser kartlarını düşünün.</small>`; playMotif(rowOf(act)); } }
+    else { say.innerHTML=`İpucu: <b>${C.n}</b> ${C.era} dönemi bestecisi.<small>Eser motifini dinle ve eser kartlarını düşün.</small>`; playMotif(rowOf(act)); } }
   function finish(){
     done=true; const n=first>=9?3:first>=7?2:1; stars(n);
     $('#mMedal').textContent=['','Müzik Çırağı','Dönem Ustası','Altın Besteci'][n]+` · ${first}/10 ilk denemede`;
-    say.innerHTML=`Harika! Tüm eşleştirmeler tamam.<small>Motifleri ▶ ile tekrar dinleyin ya da “Gizemli motif” oyununu deneyin.</small>`;
+    say.innerHTML=`Harika! Tüm eşleştirmeler tamam.<small>Motifleri ▶ ile tekrar dinle ya da “Gizemli motif” oyununu dene.</small>`;
     Audio.fanfare(); sparkle($('#mStars'),16);
   }
   function newRound(){
     stopAllAudio(); rows=shuffle(COMP); workOrder=shuffle(COMP.map(c=>c.work));
     slots=rows.flatMap(()=>[{tries:0,res:0},{tries:0,res:0}]); act=0; first=0; done=false; myst=null; playingRow=null;
     $('#mScore').textContent='İlk denemede: 0'; stars(0); $('#mMedal').textContent='10 kutuyu doldur, yıldızları topla!';
-    say.innerHTML=`Pembe kutu sırası sizde: <b>${rows[0].n}</b> hangi dönemin bestecisi?<small>Önce dönemi, sonra ünlü eseri seçin.</small>`;
+    say.innerHTML=`Sıra pembe kutuda: <b>${rows[0].n}</b> hangi dönemin bestecisi?<small>Önce dönemi, sonra ünlü eseri seç.</small>`;
     render();
   }
   /* Gizemli motif: kulaktan besteciyi bul (yalnızca gerçek eser motifleri) */
@@ -1034,7 +1035,7 @@ const Matcher = (()=>{
   }
   soundButton($('#mMyst'),'Gizemli Motif', d=>{
     const C=pick(COMP.filter(c=>c.id!=='rey')); myst=C; playingRow=null; render();
-    say.innerHTML=`♪ Gizemli motif çalıyor…<small>Bu motif hangi bestecinin? Soldaki besteci adına dokunun.</small>`;
+    say.innerHTML=`♪ Gizemli motif çalıyor…<small>Bu motif hangi bestecinin? Soldaki besteci adına dokun.</small>`;
     playPiece(C.mot,{onStop:d});
   });
   soundButton($('#mListen'),'Motifi Dinle', d=>{ const r=act>=0?rowOf(act):0; const C=rows[r]; myst=null; playingRow=r; render();
@@ -1064,7 +1065,7 @@ const Game = (()=>{
     let tries=0, done=false, hinted=false;
     arena.innerHTML='';
     const head=el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="pill gold">${WORLD.includes(key)?'Dünya kültürü':'Batı dönemi / tür'}</span><span class="found" id="gTurn" data-x=" · ilk denemede +2, sonra +1">${turnTxt()} · ilk denemede +2, sonra +1</span>`);
-    const st=el('div','struct inset'), disc=el('div','disc',DISC), mys=el('div','mys',`<span class="qm">?</span><small>Tür adı söylenmeden bir kesit çalacak. Dikkatle dinleyin!</small>`);
+    const st=el('div','struct inset'), disc=el('div','disc',DISC), mys=el('div','mys',`<span class="qm">?</span><small>Tür adı söylenmeden bir kesit çalacak. Dikkatle dinle!</small>`);
     st.append(disc,mys);
     const why=el('div','why','');
     const o=el('div','opts');
@@ -1080,7 +1081,7 @@ const Game = (()=>{
     const hb=el('button','btn ghost','İpucu (En Çok +1)'); hb.onclick=()=>{ if(done) return; hinted=true; $('small',mys).textContent='İpucu: '+META[key].hint; Audio.bell(79,null,.5,.08); hb.disabled=true; };
     const nb=el('button','btn ghost','Yeni Soru →'); nb.onclick=()=>{ if(!done) Teams.next(); next(); };
     const row=el('div','center-row'); row.append(snd,hb,nb);
-    arena.append(head, el('div','gq','Dinlediğiniz müzik hangi <b>kültüre</b>, <b>döneme</b> ya da <b>türe</b> ait?'), st, o, why, row);
+    arena.append(head, el('div','gq','Dinlediğin müzik hangi <b>kültüre</b>, <b>döneme</b> ya da <b>türe</b> ait?'), st, o, why, row);
   }
   return { start(){ qn=0; next(); }, started:false };
 })();
@@ -1089,38 +1090,38 @@ const Game = (()=>{
 (function review(){
   const CH='Rönesans → Barok → Klasik → Romantik → Çağdaş';
   const POOL=[
-    {q:'Batı müziği dönemlerinin doğru kronolojik sırası hangisidir?', line:true, a:CH, o:['Barok → Rönesans → Klasik → Romantik → Çağdaş','Rönesans → Klasik → Barok → Romantik → Çağdaş','Klasik → Barok → Rönesans → Çağdaş → Romantik']},
-    {q:'Barok döneminden hemen sonra hangi dönem gelir?', line:true, a:'Klasik Dönem', o:['Rönesans Dönemi','Romantik Dönem','Çağdaş Dönem']},
-    {q:'Romantik dönemden hemen önce hangi dönem vardır?', line:true, a:'Klasik Dönem', o:['Barok Dönemi','Çağdaş Dönem','Rönesans Dönemi']},
-    {q:'“Dört Mevsim” adlı eserin bestecisi kimdir?', a:'Antonio Vivaldi', o:['Frédéric Chopin','Ludwig van Beethoven','Cemal Reşit Rey']},
-    {q:'“Toccata ve Füg” eserinin bestecisi kimdir?', a:'Johann Sebastian Bach', o:['Antonio Vivaldi','Frédéric Chopin','Ludwig van Beethoven']},
-    {q:'Noktürnleriyle tanınan Romantik dönem bestecisi kimdir?', a:'Frédéric Chopin', o:['Johann Sebastian Bach','Antonio Vivaldi','Cemal Reşit Rey']},
-    {q:'9. Senfoni ve Ay Işığı Sonatı hangi bestecinindir?', a:'Ludwig van Beethoven', o:['Frédéric Chopin','Johann Sebastian Bach','Antonio Vivaldi']},
-    {q:'Türk Beşleri’nden olan, Lüküs Hayat opereti ve Onuncu Yıl Marşı’nın bestecisi kimdir?', a:'Cemal Reşit Rey', o:['Ludwig van Beethoven','Frédéric Chopin','Antonio Vivaldi']},
-    {q:'Vivaldi ve Bach hangi dönemin bestecileridir?', a:'Barok', o:['Klasik','Romantik','Çağdaş']},
-    {q:'Klavsen, süslemeli ezgiler ve sürekli bas hangi dönemin özellikleridir?', a:'Barok Dönemi', o:['Klasik Dönem','Romantik Dönem','Rönesans Dönemi']},
-    {q:'Duyguların ve hayal gücünün ön planda olduğu dönem hangisidir?', a:'Romantik Dönem', o:['Barok Dönemi','Klasik Dönem','Rönesans Dönemi']},
-    {q:'Sade, dengeli ve simetrik ezgilerin; senfoni ve sonatın geliştiği dönem hangisidir?', a:'Klasik Dönem', o:['Rönesans Dönemi','Barok Dönemi','Çağdaş Dönem']},
-    {q:'Çok sesliliğin geliştiği ve vokal müziğin öne çıktığı dönem hangisidir?', a:'Rönesans Dönemi', o:['Romantik Dönem','Klasik Dönem','Çağdaş Dönem']},
-    {q:'Yeni armoniler ve deneysel seslerin kullanıldığı, 1900’lerden günümüze uzanan dönem hangisidir?', a:'Çağdaş Dönem', o:['Klasik Dönem','Barok Dönemi','Rönesans Dönemi']},
-    {q:'Beş sesli pentatonik dizi hangi kültürün müziğinin belirgin özelliğidir?', a:'Uzak Doğu Müziği', o:['İspanyol Müziği','Balkan Müziği','Arap Müziği']},
-    {q:'Flamenko, kastanyet ve gitar hangi kültürle özdeşleşmiştir?', a:'İspanyol Müziği', o:['Latin Müziği','Yunan Müziği','Kafkas Müziği']},
-    {q:'Sitar, tanpura ve raga hangi kültürün müziğine aittir?', a:'Hint Müziği', o:['İran Müziği','Uzak Doğu Müziği','Arap Müziği']},
-    {q:'7/8 ve 9/8 gibi aksak ritimleriyle tanınan müzik hangisidir?', a:'Balkan Müziği', o:['Latin Müziği','Uzak Doğu Müziği','Hint Müziği']},
-    {q:'Buzuki ve sirtaki dansı hangi kültürün müziğine aittir?', a:'Yunan Müziği', o:['İspanyol Müziği','Kafkas Müziği','İran Müziği']},
-    {q:'Santur ve dastgah sistemi hangi kültürün müziğinde görülür?', a:'İran Müziği', o:['Hint Müziği','Yunan Müziği','Balkan Müziği']},
-    {q:'Samba, bossa nova ve tango hangi müzik kültürüne aittir?', a:'Latin Müziği', o:['İspanyol Müziği','Balkan Müziği','Kafkas Müziği']},
-    {q:'Swing ritmi ve doğaçlamayla tanınan, ABD’de doğan müzik türü hangisidir?', a:'Caz Müziği', o:['Pop Müzik','Barok Dönemi','Latin Müziği']},
-    {q:'Net 4/4 ritim ve akılda kalıcı nakaratla geniş kitlelere ulaşan tür hangisidir?', a:'Pop Müzik', o:['Caz Müziği','Rönesans Dönemi','Hint Müziği']},
+    {q:'Batı müziği dönemlerinin doğru kronolojik sırası hangisidir?', line:true, a:CH, o:['Barok → Rönesans → Klasik → Romantik → Çağdaş','Rönesans → Klasik → Barok → Romantik → Çağdaş','Klasik → Barok → Rönesans → Çağdaş → Romantik'], n:'Her dönem öncekine bir cevaptır: Barok’un süslü müziğinden sonra Klasik sadeleşti, Romantik ise duyguya yöneldi.'},
+    {q:'Barok döneminden hemen sonra hangi dönem gelir?', line:true, a:'Klasik Dönem', o:['Rönesans Dönemi','Romantik Dönem','Çağdaş Dönem'], n:'Barok 1750 dolaylarında biter. Bestecilerin süsten uzaklaşıp dengeli cümlelere geçmesiyle Klasik Dönem başlar.'},
+    {q:'Romantik dönemden hemen önce hangi dönem vardır?', line:true, a:'Klasik Dönem', o:['Barok Dönemi','Çağdaş Dönem','Rönesans Dönemi'], n:'Klasik Dönem 1820 dolaylarında biter. Beethoven bu iki dönemin köprüsü sayılır.'},
+    {q:'“Dört Mevsim” adlı eserin bestecisi kimdir?', a:'Antonio Vivaldi', o:['Frédéric Chopin','Ludwig van Beethoven','Cemal Reşit Rey'], n:'Vivaldi her mevsimi kemanlarla anlatır: ilkbaharda kuşlar, yazda fırtına. Eser Barok Dönemden kalmadır.'},
+    {q:'“Toccata ve Füg” eserinin bestecisi kimdir?', a:'Johann Sebastian Bach', o:['Antonio Vivaldi','Frédéric Chopin','Ludwig van Beethoven'], n:'Bach org ustasıydı. Füg, bir ezginin sırayla ayrı seslerde girip birbirini kovaladığı müzik biçimidir.'},
+    {q:'Noktürnleriyle tanınan Romantik dönem bestecisi kimdir?', a:'Frédéric Chopin', o:['Johann Sebastian Bach','Antonio Vivaldi','Cemal Reşit Rey'], n:'Noktürn “gece parçası” demektir. Chopin neredeyse bütün eserlerini piyano için yazdı.'},
+    {q:'9. Senfoni ve Ay Işığı Sonatı hangi bestecinindir?', a:'Ludwig van Beethoven', o:['Frédéric Chopin','Johann Sebastian Bach','Antonio Vivaldi'], n:'Beethoven 9. Senfoni’yi işitme duyusunu büyük ölçüde yitirmişken yazdı.'},
+    {q:'Türk Beşleri’nden olan, Lüküs Hayat opereti ve Onuncu Yıl Marşı’nın bestecisi kimdir?', a:'Cemal Reşit Rey', o:['Ludwig van Beethoven','Frédéric Chopin','Antonio Vivaldi'], n:'Rey, halk ezgilerini çok sesli müzikle buluşturan Türk Beşleri’ndendir. Onuncu Yıl Marşı 1933’te yazıldı.'},
+    {q:'Vivaldi ve Bach hangi dönemin bestecileridir?', a:'Barok', o:['Klasik','Romantik','Çağdaş'], n:'İkisi de 1600–1750 arasında yaşadı. Rönesans ondan önce, Klasik Dönem ondan sonra gelir.'},
+    {q:'Klavsen, süslemeli ezgiler ve sürekli bas hangi dönemin özellikleridir?', a:'Barok Dönemi', o:['Klasik Dönem','Romantik Dönem','Rönesans Dönemi'], n:'Klavseni ve hiç durmayan bas çizgisini duyarsan Barok’u düşün. Klasik Dönemde klavsenin yerini piyano alır.'},
+    {q:'Duyguların ve hayal gücünün ön planda olduğu dönem hangisidir?', a:'Romantik Dönem', o:['Barok Dönemi','Klasik Dönem','Rönesans Dönemi'], n:'Romantik besteciler kuraldan çok duygunun peşine düştü. Buradaki “romantik” yalnızca aşk demek değildir.'},
+    {q:'Sade, dengeli ve simetrik ezgilerin; senfoni ve sonatın geliştiği dönem hangisidir?', a:'Klasik Dönem', o:['Rönesans Dönemi','Barok Dönemi','Çağdaş Dönem'], n:'Cümleler soru ve cevap gibi dengelidir. “Klasik müzik” sözü ise günlük dilde bütün dönemler için kullanılır.'},
+    {q:'Çok sesliliğin geliştiği ve vokal müziğin öne çıktığı dönem hangisidir?', a:'Rönesans Dönemi', o:['Romantik Dönem','Klasik Dönem','Çağdaş Dönem'], n:'Rönesans’ta en gözde çalgı insan sesiydi. Ayrı ezgiler söyleyen partiler üst üste bindi.'},
+    {q:'Yeni armoniler ve deneysel seslerin kullanıldığı, 1900’lerden günümüze uzanan dönem hangisidir?', a:'Çağdaş Dönem', o:['Klasik Dönem','Barok Dönemi','Rönesans Dönemi'], n:'Çağdaş besteciler alışılmış akorların dışına çıktı. Bu yüzden ezgi ilk dinleyişte garip gelebilir.'},
+    {q:'Beş sesli pentatonik dizi hangi kültürün müziğinin belirgin özelliğidir?', a:'Uzak Doğu Müziği', o:['İspanyol Müziği','Balkan Müziği','Arap Müziği'], n:'Pentatonik beş ses demektir. Yalnız Uzak Doğu’ya ait değildir; Anadolu’da ve blues müziğinde de duyulur.'},
+    {q:'Flamenko, kastanyet ve gitar hangi kültürle özdeşleşmiştir?', a:'İspanyol Müziği', o:['Latin Müziği','Yunan Müziği','Kafkas Müziği'], n:'Flamenko, İspanya’nın Endülüs bölgesinde doğdu. Latin müziği ise Latin Amerika’nındır; aradaki okyanusu unutma.'},
+    {q:'Sitar, tanpura ve raga hangi kültürün müziğine aittir?', a:'Hint Müziği', o:['İran Müziği','Uzak Doğu Müziği','Arap Müziği'], n:'Tanpura hiç susmayan dem sesini tutar, sitar üstünde gezinir. Raga da Hint müziğinin ezgi kalıbıdır.'},
+    {q:'7/8 ve 9/8 gibi aksak ritimleriyle tanınan müzik hangisidir?', a:'Balkan Müziği', o:['Latin Müziği','Uzak Doğu Müziği','Hint Müziği'], n:'Balkan oyun havaları 2’li ve 3’lü adımlarla aksar. Aynı aksak ölçüler Türk müziğinde de çok kullanılır.'},
+    {q:'Buzuki ve sirtaki dansı hangi kültürün müziğine aittir?', a:'Yunan Müziği', o:['İspanyol Müziği','Kafkas Müziği','İran Müziği'], n:'Buzuki bağlamaya benzeyen uzun saplı bir çalgıdır. Sirtaki yavaş başlar, gittikçe hızlanır.'},
+    {q:'Santur ve dastgah sistemi hangi kültürün müziğinde görülür?', a:'İran Müziği', o:['Hint Müziği','Yunan Müziği','Balkan Müziği'], n:'Santurun tellerine ince tokmaklarla vurulur. Dastgah, bizdeki makam gibi ezgiye yol gösteren düzendir.'},
+    {q:'Samba, bossa nova ve tango hangi müzik kültürüne aittir?', a:'Latin Müziği', o:['İspanyol Müziği','Balkan Müziği','Kafkas Müziği'], n:'Samba ile bossa nova Brezilya’da, tango Arjantin ve Uruguay’da doğdu. Ortak yanları senkoplu ritimdir.'},
+    {q:'Swing ritmi ve doğaçlamayla tanınan, ABD’de doğan müzik türü hangisidir?', a:'Caz Müziği', o:['Pop Müzik','Barok Dönemi','Latin Müziği'], n:'Swing, eşit yazılan notaları uzun-kısa, sallanır gibi çalmaktır. Doğaçlamada ezgi o anda bestelenir.'},
+    {q:'Net 4/4 ritim ve akılda kalıcı nakaratla geniş kitlelere ulaşan tür hangisidir?', a:'Pop Müzik', o:['Caz Müziği','Rönesans Dönemi','Hint Müziği'], n:'Pop “popüler” sözünden gelir. Değişmeyen dört vuruş ve tekrar eden nakarat, şarkıyı kolayca akılda bırakır.'},
   ];
   const AUD=[
-    {q:'Dinlediğiniz müzik hangi döneme ait?', au:'barok', a:'Barok Dönemi', o:['Klasik Dönem','Romantik Dönem','Rönesans Dönemi']},
-    {q:'Dinlediğiniz müzik hangi döneme ait?', au:'klasik', a:'Klasik Dönem', o:['Barok Dönemi','Çağdaş Dönem','Romantik Dönem']},
-    {q:'Dinlediğiniz müzik hangi türe ait?', au:'caz', a:'Caz Müziği', o:['Pop Müzik','Klasik Dönem','Latin Müziği']},
-    {q:'Dinlediğiniz müzik hangi türe ait?', au:'pop', a:'Pop Müzik', o:['Caz Müziği','Romantik Dönem','Balkan Müziği']},
-    {q:'Dinlediğiniz müzik hangi kültüre ait?', au:'uzak', a:'Uzak Doğu Müziği', o:['Hint Müziği','Arap Müziği','İspanyol Müziği']},
-    {q:'Dinlediğiniz müzik hangi kültüre ait?', au:'ispanyol', a:'İspanyol Müziği', o:['Kafkas Müziği','Yunan Müziği','Latin Müziği']},
-    {q:'Dinlediğiniz müzik hangi kültüre ait?', au:'hint', a:'Hint Müziği', o:['İran Müziği','Uzak Doğu Müziği','Arap Müziği']},
+    {q:'Dinlediğin müzik hangi döneme ait?', au:'barok', a:'Barok Dönemi', o:['Klasik Dönem','Romantik Dönem','Rönesans Dönemi'], n:'Klavsenin çıtırtılı sesi ve durmadan yürüyen bas çizgisi Barok’u ele verir.'},
+    {q:'Dinlediğin müzik hangi döneme ait?', au:'klasik', a:'Klasik Dönem', o:['Barok Dönemi','Çağdaş Dönem','Romantik Dönem'], n:'Kısa bir soru cümlesi, ardından dengeli bir cevap duyulur. Piyano sade ve berraktır.'},
+    {q:'Dinlediğin müzik hangi türe ait?', au:'caz', a:'Caz Müziği', o:['Pop Müzik','Klasik Dönem','Latin Müziği'], n:'Vuruşlar sallanır, bas adım adım yürür. Bu, swing ritmidir.'},
+    {q:'Dinlediğin müzik hangi türe ait?', au:'pop', a:'Pop Müzik', o:['Caz Müziği','Romantik Dönem','Balkan Müziği'], n:'Davul dört vuruşu hiç şaşırmadan sayar, ezgi sürekli geri döner. Popun iki belirgin izi budur.'},
+    {q:'Dinlediğin müzik hangi kültüre ait?', au:'uzak', a:'Uzak Doğu Müziği', o:['Hint Müziği','Arap Müziği','İspanyol Müziği'], n:'Yalnızca beş ses dolaşıyor, yarım ses yok. Bu yüzden ezgi bir yere varmak için acele etmez.'},
+    {q:'Dinlediğin müzik hangi kültüre ait?', au:'ispanyol', a:'İspanyol Müziği', o:['Kafkas Müziği','Yunan Müziği','Latin Müziği'], n:'La-Sol-Fa-Mi diye inen gitar akorlarını ve kastanyeti dinle.'},
+    {q:'Dinlediğin müzik hangi kültüre ait?', au:'hint', a:'Hint Müziği', o:['İran Müziği','Uzak Doğu Müziği','Arap Müziği'], n:'Arkada hiç susmayan tek bir ses var; sitar onun üstünde kayarak ilerliyor.'},
   ];
   const card=$('#quizCard'), LEN=10; let qs, i, okN, res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#A85B00':'#EEDDE3')).join('');
@@ -1135,20 +1136,21 @@ const Game = (()=>{
     if(q.au){ const w=el('div','qbig'), b=el('button','btn xl rose'); b.dataset.primary=''; w.appendChild(b); vis.appendChild(w); soundButton(b,'Müziği Dinle', d=>playPiece(q.au,{onStop:d})); }
     else if(q.line) vis.innerHTML=`<div class="qline">${['Rönesans','Barok','Klasik','Romantik','Çağdaş'].map(()=>'<span>?</span>').join('<i>→</i>')}</div>`;
     else vis.innerHTML='<div class="qbig">?</div>';
-    const o=el('div','opts');
+    const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       if(t.length>34) $('.tx',b).style.fontSize='.98rem';
       b.onclick=()=>{ if(res[i]!=null) return;
         const ok=t===q.a; res[i]=ok?1:0;
         if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); }
-        else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu işaretlendi'); }
+        else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b, q.a.length<30 ? `Doğrusu: ${q.a}` : 'Doğrusu işaretli; nedenini oku'); }
+        why.textContent=q.n;
         if(q.line) vis.innerHTML=`<div class="qline">${['Rönesans','Barok','Klasik','Romantik','Çağdaş'].map(x=>`<span>${x}</span>`).join('<i>→</i>')}</div>`;
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     const nb=el('button','btn rose', i<LEN-1?'Sonraki soru →':'Sonucu gör ★'); nb.disabled=true; if(!q.au) nb.dataset.primary='';
     nb.onclick=()=>{ if(res[i]==null) return; i++; i<LEN ? draw() : finish(); };
     const row=el('div','center-row'); row.append(nb);
-    card.append(hd, el('div','gq',q.q), vis, o, row);
+    card.append(hd, el('div','gq',q.q), vis, o, why, row);
   }
   function finish(){
     stopAllAudio(); const n = okN>=9?3:okN>=7?2:1; stars(n);

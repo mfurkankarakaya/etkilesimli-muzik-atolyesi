@@ -168,6 +168,10 @@
 .done-banner{flex:1;min-height:var(--esnek);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6rem}
 .done-banner .medal{width:6rem;height:6rem;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:none;flex:none}
 .done-banner .medal svg{width:3.6rem;height:3.6rem}
+/* Çıkış sorusunda "neden" açıklaması ve sıradaki soru düğmesi */
+.whyrow{display:flex;align-items:center;gap:.8rem;flex:none;margin-top:.7rem;padding:.55rem .6rem .55rem .9rem;border-radius:var(--r-sm);background:var(--gold-s);border:1px solid var(--gold-e)}
+.whyrow p{flex:1;min-width:0;margin:0;font-size:max(var(--fs-min),1.08rem);font-weight:600;line-height:1.35;color:var(--ink)}
+.whyrow .btn{flex:none}
 </style>
 </head>
 <body>
@@ -214,8 +218,8 @@
             <p>Önce bedenimizi, nefesimizi ve sesimizi hazırlayalım.</p>
           </div>
           <div class="qs">
-            <div class="qbox"><span class="qm">?</span><div class="big-q">İstiklâl Marşı'nı söz ve müziğiyle birlikte söyleyebiliyor musunuz?</div></div>
-            <div class="qbox"><span class="qm">?</span><div class="big-q">İstiklâl Marşı söylenirken nerelerde nefes alınması gerektiğini biliyor musunuz?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">İstiklâl Marşı'nı söz ve müziğiyle birlikte söyleyebiliyor musun?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">İstiklâl Marşı söylenirken nerelerde nefes alınması gerektiğini biliyor musun?</div></div>
         </div>
         </div>
 
@@ -288,7 +292,7 @@
         <div class="card c-sky">
           <div class="kicker k-sky">Marşın Doğuşu</div>
           <h2>Bir Milletin Ortak Sesi</h2>
-          <p>Kartlara dokunun, hikâye açılsın.</p>
+          <p>Kartlara dokun, hikâye açılsın.</p>
           <div class="timeline" id="timeline"></div>
         </div>
         <div class="card c-gold">
@@ -333,7 +337,7 @@
           <div class="lyr-head">
             <div>
               <div class="kicker">Sözler</div>
-              <div class="sub" style="font-weight:600">Bir dizeye dokunursanız yalnızca o dize çalar.</div>
+              <div class="sub" style="font-weight:600">Bir dizeye dokunursan yalnızca o dize çalar.</div>
             </div>
             <div class="seg" id="verseSeg"><button data-v="0" class="on">1. Kıta</button><button data-v="1">2. Kıta</button></div>
           </div>
@@ -347,7 +351,7 @@
           <div class="tempo">
             <button id="tDown">−</button><div class="v" id="tVal">112<small>BPM</small></div><button id="tUp">+</button>
           </div>
-          <div class="tempo-hint" id="tHint">Kitapta: ♩ = 108–120</div>
+          <div class="tempo-hint" id="tHint">Marşın hızı: ♩ = 108–120</div>
           <div class="ctl-lbl">Sesler</div>
           <div class="tg-grid">
             <button class="toggle on" data-tg="melody">Ezgi<span class="sw"></span></button>
@@ -388,7 +392,7 @@
         <div class="card c-green">
           <div class="kicker k-green">Öz Değerlendirme</div>
           <h2>Kendimizi Değerlendirelim</h2>
-          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları sayıp ilgili kutuya dokunun.</p>
+          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları say, ilgili kutuya dokun.</p>
           <div id="selfRows"></div>
         </div>
       </div>
@@ -642,7 +646,7 @@ const Sing = (()=>{
 
   const tv=$('#tVal');
   const setT=v=>{ Player.bpm=Math.max(80,Math.min(132,v)); tv.innerHTML=`${Player.bpm}<small>BPM</small>`;
-    $('#tHint').textContent = Player.bpm<108 ? 'Öğrenme hızı (kitaptan yavaş)' : Player.bpm>120 ? 'Kitaptaki hızdan hızlı' : 'Kitaptaki hız aralığında ♩ = 108–120'; };
+    $('#tHint').textContent = Player.bpm<108 ? 'Öğrenme hızı (asıl hızından yavaş)' : Player.bpm>120 ? 'Asıl hızından hızlı' : 'Asıl hızında: ♩ = 108–120'; };
   $('#tDown').onclick=()=>setT(Player.bpm-4); $('#tUp').onclick=()=>setT(Player.bpm+4); setT(112);
 
   // Ses anahtarları — çalarken de anında etkili
@@ -772,7 +776,7 @@ const Game = (()=>{
       stopAllAudio(); done=false; tries=0; qn++;
       answer=Math.floor(Math.random()*4);
       arena.innerHTML='';
-      arena.append(el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="found">Ezgiyi dinleyin: hangi dizenin ezgisi?</span>`));
+      arena.append(el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="found">Ezgiyi dinle: hangi dizenin ezgisi?</span>`));
       const row=el('div','center-row'); const play=el('button','btn xl rose'); play.dataset.primary=''; row.append(play); arena.append(row);
       soundButton(play,'Ezgiyi Çal', d=>Player.play({...rangeLine(0,answer),countIn:2},d,{forceMelody:true,noAcc:true,noBreath:true}));
       const opts=el('div','opts');
@@ -782,7 +786,7 @@ const Game = (()=>{
         o.onclick=()=>{
           if(done || o.classList.contains('no')) return;
           if(l===answer){ o.classList.add('ok'); done=true; stopAllAudio(); Teams.award(tries===0?2:1); correct(o, tries===0?'İlk denemede! +2':'Doğru! +1'); }
-          else { o.classList.add('no'); tries++; wrong(o,'Tekrar dinleyin!'); Teams.next(); }
+          else { o.classList.add('no'); tries++; wrong(o,'Tekrar dinle!'); Teams.next(); }
         };
         opts.appendChild(o);
       }
@@ -794,8 +798,21 @@ const Game = (()=>{
   return { start(){ mode==='hunt'?hunt.start():ear.start(); }, started:false };
 })();
 
+/* Cevaptan sonra 1 cümlelik "neden" gösterir; sıradaki soruya öğretmen ya da öğrenci düğmeyle geçer (Boşluk tuşu da çalışır). */
+const whyRow = (txt, next, more) => {
+  const r=el('div','whyrow',`<p><b>Neden?</b> ${txt}</p>`), b=el('button','btn',more?'Sıradaki Soru →':'Sonucu Gör →');
+  $$('.scene.on [data-primary]').forEach(x=>x.removeAttribute('data-primary')); b.dataset.primary=''; b.onclick=next; r.append(b); return r;
+};
+
 /* ---------- 5) PEKİŞTİR ---------- */
 (function review(){
+  const WHY=[
+    'Marşın sözlerini, yani şiirini Mehmet Âkif Ersoy yazdı; Zeki Üngör ise bu şiiri besteledi.',
+    'Bugün söylediğimiz ezgiyi Zeki Üngör besteledi; Mehmet Âkif Ersoy ise marşın sözlerini yazan şairdir.',
+    'TBMM marşı 12 Mart 1921\'de kabul etti; 23 Nisan 1920 Meclis\'in açılışı, 29 Ekim 1923 Cumhuriyet\'in ilanıdır.',
+    'Nefesi sözün anlamı tamamlanınca alırız; kelimenin ortasında alırsak hem söz hem ezgi bölünür.',
+    'Marşımızı saygı için ayakta ve hazır ol duruşunda söyleriz; dik durunca daha rahat nefes alırız.',
+  ];
   const Q=[
     ['İstiklâl Marşı\'nın sözleri kime aittir?',['Mehmet Âkif Ersoy','Zeki Üngör','Neşet Ertaş','Âşık Veysel'],0],
     ['Bugün söylediğimiz İstiklâl Marşı\'nın bestecisi kimdir?',['Ahmet Adnan Saygun','Zeki Üngör','Mehmet Âkif Ersoy','Muhsin Ertuğrul'],1],
@@ -821,11 +838,12 @@ const Game = (()=>{
     opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(locked) return; locked=true; const ok=k===ans; res[i]=ok;
         b.classList.add(ok?'ok':'no');
-        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[ans].classList.add('ok'); wrong(b,'Doğrusu yeşil olan!'); }
-        setTimeout(()=>{ i++; Teams.next(); draw(); }, 1600); };
+        const go=()=>{ Audio.stopAll(); i++; Teams.next(); draw(); }, because=()=>foot.replaceWith(whyRow(WHY[i],go,i<Q.length-1));
+        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); setTimeout(go,1600); }
+        else { o.children[ans].classList.add('ok'); wrong(b,'Bu sefer olmadı, nedenine bak!'); because(); } };
       o.appendChild(b); });
     card.append(o);
-    card.append(el('p',null,`<span class="sub" style="display:block;margin-top:.9rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`));
+    const foot=el('p',null,`<span class="sub" style="display:block;margin-top:.9rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`); card.append(foot);
   }
   draw();
   const S=['Bedenimi şarkı söylemeye hazır hâle getirdim.','Marşı nefes yerlerine dikkat ederek söyledim.','Marşı ritmine ve ezgisine dikkat ederek söyledim.','Marşı doğru duruşla, saygıyla söyledim.'];

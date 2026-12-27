@@ -182,6 +182,7 @@
 .gbadge b{display:block;font-size:max(var(--fs-min),1.7rem);line-height:1.1}
 .gbadge small{display:block;font-size:max(var(--fs-min),.95rem);font-weight:600;opacity:.9;}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -305,7 +306,7 @@
           <div class="edet inset" id="edet"></div>
           <div class="rowfoot">
             <button class="btn rose" id="ePlay"></button>
-            <div class="say" id="eSay" style="font-size:max(var(--fs-min),1rem)">Rozetlere dokunursanız çalgı tek başına çalar.</div>
+            <div class="say" id="eSay" style="font-size:max(var(--fs-min),1rem)">Rozetlere dokunursan çalgı tek başına çalar.</div>
           </div>
         </div>
       </div>
@@ -933,9 +934,9 @@ const ENS = {
 (function discover(){
   const grid=$('#igrid'), say=$('#iSay');
   const TT={tr:'Türk Müziği Çalgıları', bati:'Klasik Batı Müziği Çalgıları', td:'Türk Dünyası Çalgıları'};
-  const INTRO={tr:'Türk müziğinde telli, yaylı, üflemeli ve vurmalı çalgılar bir arada.<small>Bir karta dokunun: çalgı tanıtılsın ve çalsın.</small>',
+  const INTRO={tr:'Türk müziğinde telli, yaylı, üflemeli ve vurmalı çalgılar bir arada.<small>Bir karta dokun: çalgı tanıtılsın ve çalsın.</small>',
     bati:'Klasik Batı müziği çalgılarının çoğu orkestrada yer alır.<small>Yaylılar, tahta ve bakır üflemeliler, vurmalılar ve tuşlular.</small>',
-    td:'Orta Asya’dan Kafkasya’ya Türk Dünyası’nın çalgıları.<small>Her kartta çalgının yaşadığı bölge yazıyor; dokunun, dinleyin!</small>'};
+    td:'Orta Asya’dan Kafkasya’ya Türk Dünyası’nın çalgıları.<small>Her kartta çalgının yaşadığı bölge yazıyor; dokun, dinle!</small>'};
   let cu='tr', sel=null, flt=null;
   function legend(){ const L=TABS[cu].map(id=>INS[id]), fl=$('#fleg'); fl.innerHTML='';
     FK.forEach(k=>{ const n=L.filter(x=>x.f===k).length; if(!n) return;
@@ -976,11 +977,11 @@ const ENS = {
       solo(id,{onStop:()=>c.classList.remove('on')}); $$('.ichip',edet).forEach(x=>x.classList.toggle('on',x===c));
       esay.innerHTML=`<b>${INS[id].n}</b> · ${FAM[INS[id].f].n}<small>${INS[id].d}</small>`; });
     $$('#tSeg button',edet).forEach(b=>b.onclick=()=>{ stopAllAudio(); sub=b.dataset.s; show('turk'); $('#ePlay').click(); });
-    esay.innerHTML='Rozetlere dokunursanız çalgı tek başına çalar.';
+    esay.innerHTML='Rozetlere dokunursan çalgı tek başına çalar.';
   }
   soundButton($('#ePlay'),'Topluluğu Dinle', d=>{ const D=cur();
     playPiece(D.p,{onStop:()=>{ $$('.ens',elist).forEach(b=>b.classList.remove('play')); d(); }});
-    esay.innerHTML=`▶ <b>${ens==='turk'?D.n:ENS[ens].n}</b> çalıyor…<small>Kadrodaki çalgıları duymaya çalışın.</small>`; });
+    esay.innerHTML=`▶ <b>${ens==='turk'?D.n:ENS[ens].n}</b> çalıyor…<small>Kadrodaki çalgıları duymaya çalış.</small>`; });
   show('bando');
 })();
 
@@ -1017,12 +1018,12 @@ const Stage = (()=>{
   }
   function select(id){
     if(done) return; selId = selId===id ? null : id; render();
-    if(selId){ const X=INS[id]; say.innerHTML=`<b>${X.n}</b> seçildi · ${FAM[X.f].n}<small>Şimdi bu çalgının ait olduğu topluluğun sahnesine dokunun.</small>`; if(auto) solo(id); }
-    else say.innerHTML='Bir çalgı kartı seçin.';
+    if(selId){ const X=INS[id]; say.innerHTML=`<b>${X.n}</b> seçildi · ${FAM[X.f].n}<small>Şimdi bu çalgının ait olduğu topluluğun sahnesine dokun.</small>`; if(auto) solo(id); }
+    else say.innerHTML='Bir çalgı kartı seç.';
   }
   function drop(k,node){
-    if(done){ toast('Sahneler tamam! “Yeni sahne” ile tekrar oynayın.','info'); return; }
-    if(!selId){ toast('Önce aşağıdan bir çalgı kartı seçin!','info',1400); shake(deck); return; }
+    if(done){ toast('Sahneler tamam! “Yeni sahne” ile tekrar oyna.','info'); return; }
+    if(!selId){ toast('Önce aşağıdan bir çalgı kartı seç!','info',1400); shake(deck); return; }
     if(placed[k].length===3){ toast('Bu sahne dolu!','no'); return; }
     const id=selId, X=INS[id];
     if(home(id)===k){
@@ -1036,26 +1037,26 @@ const Stage = (()=>{
       if(SK.every(x=>placed[x].length===3)) setTimeout(finish, 700);
     } else {
       tries[id]=(tries[id]||0)+1; wrong(node, `${X.n} bu sahneye ait değil!`);
-      say.innerHTML=`<b>${X.n}</b> ${STG[k].n} sahnesinde yer almıyor.<small>${FAM[X.f].n} bir çalgı. ${tries[id]>=2?'İpucu: doğru sahne yeşil yanıp sönüyor!':'Topluluk ipuçlarını okuyun.'}</small>`;
+      say.innerHTML=`<b>${X.n}</b> ${STG[k].n} sahnesinde yer almıyor.<small>${FAM[X.f].n} bir çalgı. ${tries[id]>=2?'İpucu: doğru sahne yeşil yanıp sönüyor!':'Topluluk ipuçlarını oku.'}</small>`;
       if(tries[id]>=2) hint(true);
     }
   }
   function hint(silent){
-    if(done) return; if(!selId){ toast('Önce bir çalgı kartı seçin!','info'); return; }
+    if(done) return; if(!selId){ toast('Önce bir çalgı kartı seç!','info'); return; }
     const k=home(selId); hinted[selId]=true;
     $$('.stg',stages).forEach(s=>s.classList.toggle('hint',s.dataset.k===k));
     if(!silent){ Audio.bell(79,null,.5,.08); say.innerHTML=`İpucu: <b>${INS[selId].n}</b> → yeşil yanıp sönen sahne.<small>${homeTxt(selId)}.</small>`; }
   }
   function playStage(k){
     playingK=k; render();
-    say.innerHTML=`▶ <b>${STG[k].n}</b> çalıyor: ${sets[k].map(id=>INS[id].n).join(' · ')}<small>Kurduğunuz topluluğun ortak tınısını dinleyin.</small>`;
+    say.innerHTML=`▶ <b>${STG[k].n}</b> çalıyor: ${sets[k].map(id=>INS[id].n).join(' · ')}<small>Kurduğun topluluğun ortak tınısını dinle.</small>`;
     playPiece(STG[k].p,{onStop:()=>{ if(playingK===k){ playingK=null; render(); } }});
   }
   function finish(){
     if(done || !SK.every(x=>placed[x].length===3)) return;
     done=true; const n=first>=14?3:first>=11?2:1; stars(n);
     $('#sMedal').textContent=['','Sahne Çırağı','Sahne Ustası','Altın Şef'][n]+` · ${first}/15 ilk denemede`;
-    say.innerHTML=`Harika! 5 topluluğun sahnesi kuruldu.<small>“Kurulan sahneleri çal” ile hepsini art arda dinleyin.</small>`;
+    say.innerHTML=`Harika! 5 topluluğun sahnesi kuruldu.<small>“Kurulan sahneleri çal” ile hepsini art arda dinle.</small>`;
     Audio.fanfare(); sparkle($('#sStars'),16);
   }
   function newRound(){
@@ -1063,11 +1064,11 @@ const Stage = (()=>{
     cards=shuffle(SK.flatMap(k=>sets[k])); placed={}; SK.forEach(k=>placed[k]=[]);
     selId=null; first=0; tries={}; hinted={}; done=false; playingK=null;
     $('#sScore').textContent='İlk denemede: 0'; stars(0); $('#sMedal').textContent='15 çalgıyı yerleştir, yıldızları topla!';
-    say.innerHTML='Bir çalgı kartı seçin, sonra o çalgının topluluğunun sahnesine dokunun.<small>Her sahneye 3 çalgı yerleşecek.</small>';
+    say.innerHTML='Bir çalgı kartı seç, sonra o çalgının topluluğunun sahnesine dokun.<small>Her sahneye 3 çalgı yerleşecek.</small>';
     render();
   }
   soundButton($('#sListen'),'Seçili Kartı Dinle', d=>{
-    if(!selId){ toast('Önce bir çalgı kartı seçin!','info'); setTimeout(d,0); return; }
+    if(!selId){ toast('Önce bir çalgı kartı seç!','info'); setTimeout(d,0); return; }
     solo(selId,{onStop:d}); });
   soundButton($('#sAll'),'Kurulan Sahneleri Çal', d=>{
     const list=SK.filter(k=>placed[k].length===3);
@@ -1114,7 +1115,7 @@ const Game = (()=>{
     opts.forEach((id,i)=>{ const X=INS[id];
       const b=el('button','opt '+FAM[X.f].cls,`<span class="no">${'ABCD'[i]}</span><span class="ii">${ico(X.ic)}</span><span class="tx">${X.n}</span>`);
       b.onclick=()=>{ if(done||b.classList.contains('bad')) return;
-        if(id===intr){ done=true; stopAllAudio(); b.classList.add('ok'); Teams.award(tries===0?2:1); correct(b, tries===0?'Yabancıyı buldunuz! +2':'Doğru! +1');
+        if(id===intr){ done=true; stopAllAudio(); b.classList.add('ok'); Teams.award(tries===0?2:1); correct(b, tries===0?'Yabancıyı buldun! +2':'Doğru! +1');
           why.textContent=`${homeTxt(intr)}; “${g.n}” grubuna ait değildir.`; setTimeout(()=>Teams.next(),900); }
         else { tries++; b.classList.add('bad'); Teams.next(); wrong(b, `${X.n} bu gruba ait! Diğer takım denesin.`); } };
       o.appendChild(b); });
@@ -1132,34 +1133,34 @@ const Game = (()=>{
 /* ---------- 5) PEKİŞTİR: Çalgılar ve topluluklar çıkış testi ---------- */
 (function review(){
   const POOL=[
-    {q:'Yay çekilerek çalınan Türk Dünyası çalgısı hangisidir?', a:'Kılkobız', o:['Dombıra','Balaban','Nağara'], v:'kilkobiz'},
-    {q:'Aşağıdakilerden hangisi Türk Dünyası çalgısı değildir?', a:'Obua', o:['Dombıra','Kopuz','Kılkobız']},
-    {q:'Dombıra hangi çalgı ailesindendir?', a:'Telli / Tezeneli', o:['Yaylı','Üflemeli','Vurmalı'], v:'dombira'},
-    {q:'Balaban hangi çalgı ailesindendir?', a:'Üflemeli', o:['Yaylı','Telli / Tezeneli','Tuşlu'], v:'balaban'},
-    {q:'Nağara hangi çalgı ailesindendir?', a:'Vurmalı', o:['Üflemeli','Yaylı','Tuşlu'], v:'nagara'},
-    {q:'Tar, balaban ve nağara en çok hangi ülkenin müziğinde kullanılır?', a:'Azerbaycan', o:['Japonya','İspanya','Brezilya']},
-    {q:'Dombıra ve kılkobız hangi ülkenin müziğiyle özdeşleşmiştir?', a:'Kazakistan', o:['İtalya','Meksika','Hindistan']},
-    {q:'Bando hangi çalgı ailelerinden oluşur?', a:'Üflemeli ve vurmalı', o:['Yaylı ve telli','Yalnızca tuşlu','Yalnızca yaylı']},
-    {q:'Saksafon, kontrbas ve baterinin birlikte çaldığı, doğaçlamanın önemli olduğu topluluk hangisidir?', a:'Caz Topluluğu', o:['Mehter','Bando','Türk Sanat Müziği Topluluğu']},
-    {q:'Elektro gitar, bas gitar, klavye ve bateri hangi topluluğun çalgılarıdır?', a:'Pop Müzik Topluluğu', o:['Klasik Batı Orkestrası','Mehter','Türk Halk Müziği Topluluğu']},
-    {q:'Klasik Batı müziği orkestrasını kim yönetir?', a:'Orkestra şefi', o:['Solist','Davulcu','Seyirci']},
-    {q:'Mehter takımında kullanılan çalgı hangisidir?', a:'Kös', o:['Viyolonsel','Arp','Piyano'], v:'kos'},
-    {q:'Ney hangi çalgı ailesindendir?', a:'Üflemeli', o:['Telli / Tezeneli','Yaylı','Vurmalı'], v:'ney'},
-    {q:'Kanun hangi çalgı ailesindendir?', a:'Telli / Tezeneli', o:['Tuşlu','Yaylı','Üflemeli'], v:'kanun'},
-    {q:'Kudüm hangi topluluğun usul tutan çalgısıdır?', a:'Türk Sanat Müziği Topluluğu', o:['Pop Müzik Topluluğu','Caz Topluluğu','Bando'], v:'kudum'},
-    {q:'Viyolonsel hangi çalgı ailesindendir?', a:'Yaylı', o:['Üflemeli','Vurmalı','Tuşlu'], v:'viyolonsel'},
-    {q:'Piyano, org ve akordeon hangi çalgı ailesindendir?', a:'Tuşlu', o:['Yaylı','Vurmalı','Üflemeli'], v:'piyano'},
-    {q:'Aşağıdakilerden hangisi yaylı çalgı değildir?', a:'Ud', o:['Kemençe','Keman','Kabak Kemane']},
-    {q:'Aşağıdakilerden hangisi vurmalı bir çalgıdır?', a:'Timpani', o:['Fagot','Arp','Viyola'], v:'timpani'},
-    {q:'Aşağıdakilerden hangisi bakır üflemeli bir orkestra çalgısıdır?', a:'Korno', o:['Obua','Fagot','Viyola'], v:'korno'},
-    {q:'Türk Halk Müziği topluluğunun en yaygın telli çalgısı hangisidir?', a:'Bağlama', o:['Arp','Elektro Gitar','Tar'], v:'baglama'},
-    {q:'Türklerin en eski telli çalgılarından olan ve Kırgızlarda “komuz” adıyla yaşayan çalgı hangisidir?', a:'Kopuz', o:['Garmon','Balaban','Nağara'], v:'kopuz'},
+    {q:'Yay çekilerek çalınan Türk Dünyası çalgısı hangisidir?', a:'Kılkobız', o:['Dombıra','Balaban','Nağara'], v:'kilkobiz', n:'Kılkobızın telleri de yayı da at kılındandır. Dombıra telli olsa da yayla değil, parmakla çalınır.'},
+    {q:'Aşağıdakilerden hangisi Türk Dünyası çalgısı değildir?', a:'Obua', o:['Dombıra','Kopuz','Kılkobız'], n:'Obua, Klasik Batı orkestrasının tahta üflemelisidir. Ötekiler Orta Asya’nın telli ve yaylı çalgılarıdır.'},
+    {q:'Dombıra hangi çalgı ailesindendir?', a:'Telli / Tezeneli', o:['Yaylı','Üflemeli','Vurmalı'], v:'dombira', n:'İki teli parmakla çekilir. Yay kullanılmadığı için yaylı sayılmaz.'},
+    {q:'Balaban hangi çalgı ailesindendir?', a:'Üflemeli', o:['Yaylı','Telli / Tezeneli','Tuşlu'], v:'balaban', n:'Ucundaki çift kamış nefesle titreşir. Zurna gibi üflenir, ama sesi çok daha yumuşaktır.'},
+    {q:'Nağara hangi çalgı ailesindendir?', a:'Vurmalı', o:['Üflemeli','Yaylı','Tuşlu'], v:'nagara', n:'Derisine elle vurulur. Aileyi belirleyen, çalgının neden yapıldığı değil, sesin nasıl çıkarıldığıdır.'},
+    {q:'Tar, balaban ve nağara en çok hangi ülkenin müziğinde kullanılır?', a:'Azerbaycan', o:['Japonya','İspanya','Brezilya'], n:'Üçü Azerbaycan topluluklarının temelidir: Tar ezgiyi, balaban uzun sesleri, nağara ritmi taşır.'},
+    {q:'Dombıra ve kılkobız hangi ülkenin müziğiyle özdeşleşmiştir?', a:'Kazakistan', o:['İtalya','Meksika','Hindistan'], n:'Dombıra ile kılkobız Kazak destan anlatıcılarının çalgılarıdır.'},
+    {q:'Bando hangi çalgı ailelerinden oluşur?', a:'Üflemeli ve vurmalı', o:['Yaylı ve telli','Yalnızca tuşlu','Yalnızca yaylı'], n:'Bando yürüyerek ve açık havada çalar. Üflemeli ve vurmalıların sesi uzağa gider, taşınmaları da kolaydır.'},
+    {q:'Saksafon, kontrbas ve baterinin birlikte çaldığı, doğaçlamanın önemli olduğu topluluk hangisidir?', a:'Caz Topluluğu', o:['Mehter','Bando','Türk Sanat Müziği Topluluğu'], n:'Saksafon ezgiyi, kontrbas yürüyen bas çizgisini, bateri ritmi verir. Doğaçlama cazın kalbidir.'},
+    {q:'Elektro gitar, bas gitar, klavye ve bateri hangi topluluğun çalgılarıdır?', a:'Pop Müzik Topluluğu', o:['Klasik Batı Orkestrası','Mehter','Türk Halk Müziği Topluluğu'], n:'Elektro gitar, bas gitar ve klavye sesini elektrikle duyurur. Bu kadro pop şarkılarına eşlik eder.'},
+    {q:'Klasik Batı müziği orkestrasını kim yönetir?', a:'Orkestra şefi', o:['Solist','Davulcu','Seyirci'], n:'Onlarca çalgıcının birbirini duyup aynı anda girmesi zordur. Şef hızı, girişleri ve gürlüğü eliyle gösterir.'},
+    {q:'Mehter takımında kullanılan çalgı hangisidir?', a:'Kös', o:['Viyolonsel','Arp','Piyano'], v:'kos', n:'Kös, mehterin dev davuludur; sesi uzaktan duyulsun diye büyük yapılırdı. Ötekiler Klasik Batı çalgılarıdır.'},
+    {q:'Ney hangi çalgı ailesindendir?', a:'Üflemeli', o:['Telli / Tezeneli','Yaylı','Vurmalı'], v:'ney', n:'Kamışın kenarına üflersin, içindeki hava titreşir. Boş bir şişenin ağzına üfleyince çıkan ses gibi.'},
+    {q:'Kanun hangi çalgı ailesindendir?', a:'Telli / Tezeneli', o:['Tuşlu','Yaylı','Üflemeli'], v:'kanun', n:'Dizde yatık durduğu için tuşlu sanılabilir. Oysa telleri parmağa takılan mızraplarla çekilir.'},
+    {q:'Kudüm hangi topluluğun usul tutan çalgısıdır?', a:'Türk Sanat Müziği Topluluğu', o:['Pop Müzik Topluluğu','Caz Topluluğu','Bando'], v:'kudum', n:'Küçük çift kâsesiyle usulün düm ve teklerini vurur. Usul, Türk müziğinin ritim kalıbıdır.'},
+    {q:'Viyolonsel hangi çalgı ailesindendir?', a:'Yaylı', o:['Üflemeli','Vurmalı','Tuşlu'], v:'viyolonsel', n:'Kemanın büyük kardeşidir: Oturarak ve yayla çalınır, sesi daha kalındır.'},
+    {q:'Piyano, org ve akordeon hangi çalgı ailesindendir?', a:'Tuşlu', o:['Yaylı','Vurmalı','Üflemeli'], v:'piyano', n:'Üçünde de sesi parmakla bastığın tuş başlatır. Orgda hava, piyanoda çekiç çalışsa da ortak yanları tuştur.'},
+    {q:'Aşağıdakilerden hangisi yaylı çalgı değildir?', a:'Ud', o:['Kemençe','Keman','Kabak Kemane'], n:'Udun yayı yoktur, telleri mızrapla çekilir. Kemençe, keman ve kabak kemane ise yayla çalınır.'},
+    {q:'Aşağıdakilerden hangisi vurmalı bir çalgıdır?', a:'Timpani', o:['Fagot','Arp','Viyola'], v:'timpani', n:'Timpani derisine tokmakla vurulan orkestra davuludur. Fagot üflenir, arp çekilir, viyola yayla çalınır.'},
+    {q:'Aşağıdakilerden hangisi bakır üflemeli bir orkestra çalgısıdır?', a:'Korno', o:['Obua','Fagot','Viyola'], v:'korno', n:'Korno bakır borusuna üflenerek çalınır. Obua ile fagot da üflemelidir, ama tahta üflemeli grubundadır.'},
+    {q:'Türk Halk Müziği topluluğunun en yaygın telli çalgısı hangisidir?', a:'Bağlama', o:['Arp','Elektro Gitar','Tar'], v:'baglama', n:'Bağlama türkülere en çok eşlik eden çalgıdır. Tar da tellidir, ama Azerbaycan ve İran müziğinde yaygındır.'},
+    {q:'Türklerin en eski telli çalgılarından olan ve Kırgızlarda “komuz” adıyla yaşayan çalgı hangisidir?', a:'Kopuz', o:['Garmon','Balaban','Nağara'], v:'kopuz', n:'Adlar akrabadır: kopuz, komuz. Bağlamanın da bu çalgının soyundan geldiği kabul edilir.'},
   ];
   const AUDP=['davul','darbuka','timpani','trampet','yanflut','trompet','klarnet','ney','zurna','keman','viyolonsel','kemence','baglama','ud','arp','piyano','org','akordeon','dombira','kilkobiz','tuba','saksafon'];
   function audQ(){ const id=pick(AUDP), X=INS[id];
-    if(Math.random()<.5) return {q:'Duyduğunuz çalgı hangi aileden?', au:id, a:FAM[X.f].n, o:shuffle(FK.filter(f=>f!==X.f)).slice(0,3).map(f=>FAM[f].n)};
+    if(Math.random()<.5) return {q:'Duyduğun çalgı hangi aileden?', au:id, n:`${X.n}: ${FAM[X.f].how} Sesin nasıl başladığına kulak ver.`, a:FAM[X.f].n, o:shuffle(FK.filter(f=>f!==X.f)).slice(0,3).map(f=>FAM[f].n)};
     const others=shuffle(AUDP.filter(x=>INS[x].f!==X.f)).slice(0,3).map(x=>INS[x].n);
-    return {q:'Duyduğunuz çalgı hangisi?', au:id, a:X.n, o:others}; }
+    return {q:'Duyduğun çalgı hangisi?', au:id, n:`${X.n}: ${X.d}`, a:X.n, o:others}; }
   const card=$('#quizCard'), LEN=10; let qs, i, okN, res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#A85B00':'#EEDDE3')).join('');
   function start(){ stopAllAudio();
@@ -1178,20 +1179,21 @@ const Game = (()=>{
     const vb=el('div','svgbox inset');
     if(q.au){ const w=el('div','qbig'), b=el('button','btn xl rose'); b.dataset.primary=''; w.appendChild(b); vb.appendChild(w); soundButton(b,'Çalgıyı Dinle', d=>solo(q.au,{onStop:d})); }
     else vb.innerHTML=vis(q,false);
-    const o=el('div','opts');
+    const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       if(t.length>30) $('.tx',b).style.fontSize='1rem';
       b.onclick=()=>{ if(res[i]!=null) return;
         const ok=t===q.a; res[i]=ok?1:0;
         if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); }
-        else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu işaretlendi'); }
+        else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b, q.a.length<30 ? `Doğrusu: ${q.a}` : 'Doğrusu işaretli; nedenini oku'); }
+        why.textContent=q.n;
         if(q.au||q.v){ vb.innerHTML=vis(q,true); setTimeout(()=>solo(q.au||q.v),350); }
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     const nb=el('button','btn rose', i<LEN-1?'Sonraki soru →':'Sonucu gör ★'); nb.disabled=true; if(!q.au) nb.dataset.primary='';
     nb.onclick=()=>{ if(res[i]==null) return; i++; i<LEN ? draw() : finish(); };
     const row=el('div','center-row'); row.append(nb);
-    card.append(hd, el('div','gq',q.q), vb, o, row);
+    card.append(hd, el('div','gq',q.q), vb, o, why, row);
   }
   function finish(){
     stopAllAudio(); const n=okN>=9?3:okN>=7?2:1; stars(n);

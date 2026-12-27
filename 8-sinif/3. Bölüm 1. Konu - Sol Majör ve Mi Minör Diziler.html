@@ -38,6 +38,13 @@
 .bk.fs{fill:var(--err);stroke:#fff;stroke-width:3} .bk.ok{fill:var(--green-d)} .bk.bad{fill:var(--err-d)}
 .kl{font-size:22px;fill:var(--ink-2);text-anchor:middle;font-weight:600;pointer-events:none}
 .bkl{font-size:21px;fill:#fff;text-anchor:middle;font-weight:700;pointer-events:none;display:none} .bkl.on{display:block}
+/* Tam ses / yarım ses yayları (klavyenin üstünde) */
+.stp path{fill:none;stroke:var(--plum);stroke-width:3.5;stroke-linecap:round} .stp circle{fill:var(--plum)}
+.stp text{font-size:22px;font-weight:700;fill:#fff;text-anchor:middle}
+.stp.y path{stroke:var(--sky)} .stp.y circle{fill:var(--sky)}
+.stp.x path{stroke:var(--err);stroke-dasharray:7 6} .stp.x circle{stroke:var(--err);stroke-width:5}
+.lg{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;font-size:.92em;line-height:1} .lg.y{background:var(--sky)}
+.say small{display:block;font-size:max(var(--fs-min),.92rem);font-weight:600;color:var(--ink-2);line-height:1.35}
 /* Isınma */
 .warm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 /* Keşfet */
@@ -93,6 +100,7 @@
 .opt.ok{background:var(--green-s);border-color:var(--green);box-shadow:none} .opt.ok .no{background:var(--green)}
 .opt.bad{background:var(--err-s);border-color:var(--err);box-shadow:none} .opt.bad .no{background:var(--err)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .qprog{display:flex;gap:.35rem;align-items:center}
@@ -157,7 +165,7 @@
             <p>Aynı Sol dizisini iki farklı biçimde dinleyelim.</p>
           </div>
           <div class="qs">
-            <div class="qbox"><span class="qm">?</span><div class="big-q">Hangi dizi daha parlak ve doğal duyuluyor?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">Klavyede hangi iki komşu beyaz tuşun arasında siyah tuş yok?</div></div>
             <div class="qbox"><span class="qm">?</span><div class="big-q">İki dizide hangi nota birbirinden farklı?</div></div>
           </div>
         </div>
@@ -172,7 +180,7 @@
         <div class="card c-plum">
           <div class="rowhead"><div><div class="kicker">Klavye</div><h2>Fa mı, Fa# mı?</h2></div><span class="pill gold">Tek Tuşla A/B</span></div>
           <div class="svgbox inset" id="wKeys"></div>
-          <div class="rowfoot"><div class="say" id="wSay2" style="font-size:max(var(--fs-min),1.08rem)">Önce A'yı, sonra B'yi dinle ve farkı bul.</div><button class="btn" id="wAB" data-primary></button></div>
+          <div class="rowfoot"><div class="say" id="wSay2" style="font-size:max(var(--fs-min),1.08rem)"></div><button class="btn" id="wAB" data-primary></button></div>
         </div>
       </div>
     </section>
@@ -182,7 +190,7 @@
       <div class="grid lab">
         <div class="card c-plum bar">
           <div class="barrow">
-            <div><div class="kicker">Dizek + Klavye Laboratuvarı</div><h2>Dizeyi Seç, Tuşlara Dokun!</h2></div>
+            <div><div class="kicker">Dizek + Klavye Laboratuvarı</div><h2>Diziyi Seç, Tuşlara Dokun!</h2></div>
             <div class="seg" id="dSeg"><button data-d="maj" class="on">Sol Majör</button><button data-d="min">Mi Minör</button></div>
             <span class="pill rose" id="dSig">Donanım: 1 diyez (Fa#)</span>
             <span class="pill gold" id="dMood"></span>
@@ -233,8 +241,8 @@
       <div class="grid game">
         <div style="display:grid;gap:.8rem">
           <div class="game-top">
-            <div><div class="kicker k-gold">Takım Yarışması</div><h2 id="gameTitle">Donanım Kilidi &amp; Duygu Dedektifi</h2></div>
-            <div class="seg" id="gameSeg" style="margin-left:auto"><button data-g="mix" class="on">Karışık Tur</button><button data-g="emo">Duygu Dedektifi</button><button data-g="lock">Donanım Kilidi</button></div>
+            <div><div class="kicker k-gold">Takım Yarışması</div><h2 id="gameTitle">Donanım Kilidi &amp; Dizi Dedektifi</h2></div>
+            <div class="seg" id="gameSeg" style="margin-left:auto"><button data-g="mix" class="on">Karışık Tur</button><button data-g="emo">Dizi Dedektifi</button><button data-g="lock">Donanım Kilidi</button></div>
           </div>
           <div class="teams" id="teams"></div>
         </div>
@@ -297,6 +305,9 @@ const stOf=m=>dpos(m)-dpos(64);
 const msTo=t=>Math.max(0,(t-Audio.now)*1000);
 const endAt=te=>Audio.later(()=>Audio.stopAll(),msTo(te)+350);
 const seq=(a,l=1)=>a.map(m=>[m,l]);
+/* Majör dizinin kuralı (yarım ses sayısı): tam tam yarım tam tam tam yarım */
+const MAJ_RULE=[2,2,1,2,2,2,1];
+const TY=s=>`<i class="lg${s==='Y'?' y':''}" style="font-style:normal">${s}</i>`, tyRow=r=>[...r].map(TY).join(' ');
 /* Kitaptaki iki eser (ilk dört ölçü): [midi, uzunluk (sekizlik)] */
 const SONGS={
   sev:{nm:'Sevinçle', key:'Sol Majör', ts:'9/8', G:[2,2,2,3], sp:.27, bars:[
@@ -378,16 +389,21 @@ function scaleStaff(box,notes,o={}){
 /* ---------- Klavye çizimi (Mi4–Sol5) ---------- */
 function keyboard(box,lo,hi,o={}){
   const wh=[],bl=[]; for(let m=lo;m<=hi;m++) (BLK.includes(m%12)?bl:wh).push(m);
-  const VW=760, VH=250, ww=VW/wh.length, bw=ww*.6, bh=150; let s='';
+  const VW=760, VH=250, ww=VW/wh.length, bw=ww*.6, bh=150, TS=o.steps?74:0; let s='';
   wh.forEach((m,i)=>{ s+=`<rect class="wk" data-m="${m}" x="${i*ww+2}" y="6" width="${ww-4}" height="${VH-12}" rx="10"/><text class="kl" x="${i*ww+ww/2}" y="${VH-26}">${nm(m)}</text>`; });
   bl.forEach(m=>{ const i=wh.indexOf(m-1), x=(i+1)*ww-bw/2; s+=`<rect class="bk" data-m="${m}" x="${x}" y="6" width="${bw}" height="${bh}" rx="8"/><text class="bkl" data-lm="${m}" x="${x+bw/2}" y="${bh-12}">${nm(m)}</text>`; });
-  box.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet">${s}</svg>`;
+  box.innerHTML=`<svg viewBox="0 ${-TS} ${VW} ${VH+TS}" preserveAspectRatio="xMidYMid meet">${s}<g class="stg"></g></svg>`;
+  const cx=m=>BLK.includes(m%12)?(wh.indexOf(m-1)+1)*ww:wh.indexOf(m)*ww+ww/2;
   const svg=box.firstChild, K=m=>svg.querySelector(`[data-m="${m}"]`);
   svg.addEventListener('pointerdown',e=>{ const r=e.target.closest('[data-m]'); if(r){ e.preventDefault(); o.onKey&&o.onKey(+r.dataset.m,r); } });
   const api={ svg, K,
     lit(m,on=true){ const k=K(m); k&&k.classList.toggle('lit',on); },
     mark(list){ svg.querySelectorAll('.mk,.fs').forEach(e=>e.classList.remove('mk','fs')); svg.querySelectorAll('.bkl.on').forEach(e=>e.classList.remove('on'));
       list.forEach(m=>{ const k=K(m); if(!k) return; k.classList.add(m%12===6?'fs':'mk'); if(m%12===6){ const t=svg.querySelector(`[data-lm="${m}"]`); t&&t.classList.add('on'); } }); },
+    /* Ardışık iki ses arası: T = tam ses, Y = yarım ses; rule verilirse kurala uymayan adım kırmızı olur */
+    steps(list,rule){ const g=svg.querySelector('.stg'); if(!g) return; g.innerHTML='';
+      if(list) g.innerHTML=list.slice(1).map((m,i)=>{ const a=cx(Math.min(m,list[i])), b=cx(Math.max(m,list[i])), h=Math.abs(m-list[i]), c=(a+b)/2;
+        return `<g class="stp ${h===1?'y':''} ${rule&&rule[i]!==h?'x':''}"><path d="M${a+3} 0Q${c} -72 ${b-3} 0"/><circle cx="${c}" cy="-42" r="17"/><text x="${c}" y="-34">${h===1?'Y':'T'}</text></g>`; }).join(''); },
     flash(m,c){ const k=K(m); if(!k) return; k.classList.add(c); setTimeout(()=>k.classList.remove(c),700); },
     clear(){ svg.querySelectorAll('.lit,.ok,.bad').forEach(e=>e.classList.remove('lit','ok','bad')); } };
   return api;
@@ -413,29 +429,32 @@ function playSong(sg,o={}){
 (function warm(){
   const A=MAJ.map(m=>m===78?77:m), B=MAJ;
   let ver='b', st, kb;
-  const kb2=keyboard($('#wKeys'),64,79,{onKey:m=>{ tapNote(m); kb2.flash(m,'lit'); }});
+  const kb2=keyboard($('#wKeys'),64,79,{steps:true,onKey:m=>{ tapNote(m); kb2.flash(m,'lit'); }});
   const draw=v=>{ ver=v; $$('#wSeg button').forEach(b=>b.classList.toggle('on',b.dataset.w===v));
     st=scaleStaff($('#wStaff'),v==='a'?A:B,{key:v==='b',fNat:77});
-    kb2.mark(v==='b'?B:A);
+    kb2.mark(v==='b'?B:A); kb2.steps(v==='b'?B:A,MAJ_RULE);
     kb2.svg.querySelectorAll('.wk.fs,.bk.fs').forEach(k=>k.classList.remove('fs'));
     const k=kb2.K(v==='b'?78:77); k&&k.classList.add('fs');
-    $('#wSay').textContent=v==='a'?'A: Donanımda diyez yok, yedinci ses Fa (natürel). Dizi tuhaf duyulur.':'B: Donanımda Fa# var, yedinci ses Fa#. Dizi parlak ve tamdır: Sol Majör.'; };
+    $('#wSay').textContent=v==='a'?'A: Donanım boş, yedinci ses Fa. Kırmızı kesikli iki adım kurala uymuyor: Mi–Fa yarım ses, Fa–Sol tam ses.':'B: Donanımda Fa# var. Artık Mi–Fa# tam ses, Fa#–Sol yarım ses: kural tamamlandı, bu dizi Sol Majör.'; };
   const playVer=(v,t0,done)=>{ const L=v==='a'?A:B; return playNotes(seq(L,1),.34,{t0,cb:(i,on)=>{ st&&st.lit(i,on); kb2.lit(L[i],on); }}); };
   $$('#wSeg button').forEach(b=>b.onclick=()=>{ stopAllAudio(); draw(b.dataset.w); Audio.begin(()=>{ st.clear(); kb2.clear(); }); endAt(playVer(b.dataset.w,Audio.now+.15)); });
   soundButton($('#wAB'),'A / B Dinle',d=>{ Audio.begin(()=>{ st.clear(); kb2.clear(); d(); });
     draw('a'); const t1=playVer('a',Audio.now+.2);
     Audio.later(()=>{ draw('b'); },msTo(t1+.1));
     endAt(playVer('b',t1+.5)); });
+  $('#wSay2').innerHTML=`Majör kuralı: ${tyRow('TTYTTTY')}<small>${TY('T')} tam ses: arada bir tuş var. ${TY('Y')} yarım ses: arada tuş yok.</small>`;
   draw('b');
 })();
 
 /* ---------- 2) KEŞFET: dizek + klavye laboratuvarı ---------- */
 (function discover(){
-  let key='maj', st, T={maj:{L:MAJ,t:'Sol Majör Dizisi',mood:'Neşeli · Parlak',say:'Sol Majör: Sol – La – Si – Do – Re – Mi – Fa# – Sol. Kırmızı tuş Fa#.'},min:{L:MIN,t:'Mi Minör Dizisi',mood:'Hüzünlü · Duygusal',say:'Mi Minör: Mi – Fa# – Sol – La – Si – Do – Re – Mi. Fa# ikinci basamakta.'}};
-  const kb=keyboard($('#dKeys'),64,79,{onKey:(m,r)=>{ tapNote(m); kb.flash(m,'lit'); const i=T[key].L.indexOf(m); $('#dSay').textContent=i>=0?`${nm(m)}: dizinin ${i+1}. sesi${m%12===6?' — donanımdaki diyezli ses!':''}`:`${nm(m)}: bu dizide yok`; if(i>=0&&st){ st.lit(i,true); setTimeout(()=>st.lit(i,false),500); } }});
+  let key='maj', st, T={
+    maj:{L:MAJ,t:'Sol Majör Dizisi',mood:'Bitiş Sesi: Sol',say:`Sol Majör: ${tyRow('TTYTTTY')}<small>Fa çalınsaydı Mi–Fa yarım ses olurdu. Fa# ile Mi–Fa# tam ses, Fa#–Sol yarım ses olur.</small>`},
+    min:{L:MIN,t:'Mi Minör Dizisi',mood:'Bitiş Sesi: Mi',say:`Mi Minör: ${tyRow('TYTTYTT')}<small>Tuşlar Sol Majör ile aynı, başlangıç farklı: dizi Mi'den başladığı için Fa# ikinci ses olur.</small>`}};
+  const kb=keyboard($('#dKeys'),64,79,{steps:true,onKey:(m,r)=>{ tapNote(m); kb.flash(m,'lit'); const i=T[key].L.indexOf(m); $('#dSay').textContent=i>=0?`${nm(m)}: dizinin ${i+1}. sesi${m%12===6?' — donanımdaki diyezli ses!':''}`:`${nm(m)}: bu dizide yok`; if(i>=0&&st){ st.lit(i,true); setTimeout(()=>st.lit(i,false),500); } }});
   const draw=k=>{ key=k; const d=T[k]; $$('#dSeg button').forEach(b=>b.classList.toggle('on',b.dataset.d===k));
-    $('#dTitle').textContent=d.t; $('#dMood').textContent=d.mood; $('#dSay').textContent=d.say;
-    st=scaleStaff($('#dStaff'),d.L,{key:true}); kb.mark(d.L); };
+    $('#dTitle').textContent=d.t; $('#dMood').textContent=d.mood; $('#dSay').innerHTML=d.say;
+    st=scaleStaff($('#dStaff'),d.L,{key:true}); kb.mark(d.L); kb.steps(d.L); };
   $$('#dSeg button').forEach(b=>b.onclick=()=>{ stopAllAudio(); draw(b.dataset.d); });
   soundButton($('#dPlay'),'Diziyi Çal',d=>{ const L=T[key].L; Audio.begin(()=>{ st.clear(); kb.clear(); d(); });
     endAt(playNotes(seq(L,1),.38,{cb:(i,on)=>{ st.lit(i,on); kb.lit(L[i],on); }})); });
@@ -452,7 +471,7 @@ const Apply=(function apply(){
   $$('#sSeg button').forEach(b=>b.onclick=()=>{ stopAllAudio(); cur=b.dataset.s; draw(); });
   soundButton($('#sPlay'),'Dinle ve Takip Et',d=>{ Audio.begin(()=>{ stf.clear(); d(); }); endAt(playSong(sg(),{cb:(b,n,on)=>stf.lit(b,n,on)})); });
   /* Duygu oylaması */
-  const showVotes=()=>{ const v=votes[cur]; $('#vRes').innerHTML=`Sınıf oyları → <b style="color:var(--gold-d)">Neşeli ${v[0]}</b> · <b style="color:var(--plum-d)">Hüzünlü ${v[1]}</b>`+(v[0]+v[1]===0?'<br>Dinle, sonra hissini seç. Herkes aynı hissetmeyebilir!':''); };
+  const showVotes=()=>{ const v=votes[cur]; $('#vRes').innerHTML=`Sınıf oyları → <b style="color:var(--gold-d)">Neşeli ${v[0]}</b> · <b style="color:var(--plum-d)">Hüzünlü ${v[1]}</b>`+(v[0]+v[1]===0?'<br>Dinle, sonra hissini seç. Herkes farklı hissedebilir; doğru ya da yanlış cevap yoktur!':''); };
   $('#vJoy').onclick=()=>{ votes[cur][0]++; showVotes(); Audio.bell(84,null,.4,.08); };
   $('#vSad').onclick=()=>{ votes[cur][1]++; showVotes(); Audio.bell(70,null,.5,.08); };
   /* Donanımı unutulmuş ölçü: Fa'yı bul */
@@ -479,7 +498,7 @@ const Apply=(function apply(){
   return { get cur(){ return cur; }, votes, get fixed(){ return fixed; }, get ri(){ return ri; } };
 })();
 
-/* ---------- 4) OYUN: Donanım Kilidi & Duygu Dedektifi ---------- */
+/* ---------- 4) OYUN: Donanım Kilidi & Dizi Dedektifi ---------- */
 const Game=(()=>{
   const arena=$('#arena'); let qn=0, mode='mix', lastK=null, curRight=null, stage='';
   Teams.render();
@@ -488,27 +507,27 @@ const Game=(()=>{
   $$('#gameSeg button').forEach(b=>b.onclick=()=>{ $$('#gameSeg button').forEach(x=>x.classList.toggle('on',x===b)); mode=b.dataset.g; qn=0; next(); });
   const header=label=>el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="pill gold">${label}</span><span class="found" id="gTurn" data-x=" · ilk denemede +2, sonra +1">${turnTxt()} · ilk denemede +2, sonra +1</span>`);
   const nextBtn=st=>{ const b=el('button','btn ghost','Yeni Soru →'); b.onclick=()=>{ if(!st.fin) Teams.next(); next(); }; return b; };
-  /* Aşama 1: Neşeli mi, hüzünlü mü? */
+  /* Aşama 1: Ezgi hangi seste bitti? (her ezgi kendi dizisinin bitiş sesinde biter) */
   const PH=[
-    ['maj',SONGS.sev.bars[0]],['maj',SONGS.sev.bars[1]],['maj',SONGS.sev.bars[3]],['maj',seq(MAJ)],['maj',seq([...MAJ].reverse())],['maj',seq([67,71,74,79,74,71,67])],
-    ['min',SONGS.min.bars[0]],['min',SONGS.min.bars[1]],['min',SONGS.min.bars[2]],['min',SONGS.min.bars[3]],['min',seq(MIN)],['min',seq([...MIN].reverse())],['min',seq([64,67,71,76,71,67,64])]];
-  const OPT={maj:'Sol Majör (Neşeli, Parlak)',min:'Mi Minör (Hüzünlü, Duygusal)'};
+    ['maj',SONGS.sev.bars[1]],['maj',SONGS.sev.bars[3]],['maj',[...SONGS.sev.bars[0],...SONGS.sev.bars[1]]],['maj',seq(MAJ)],['maj',seq([...MAJ].reverse())],['maj',seq([67,71,74,79,74,71,67])],
+    ['min',[...SONGS.min.bars[0],...SONGS.min.bars[1]]],['min',seq(MIN)],['min',seq([...MIN].reverse())],['min',seq([64,67,71,76,71,67,64])],['min',seq([71,69,67,66,64])]];
+  const OPT={maj:'Sol Majör (Sol sesinde biter)',min:'Mi Minör (Mi sesinde biter)'};
   function emoQ(){
     let ph; do{ ph=pick(PH); }while(ph[1]===lastK&&Math.random()<.8); lastK=ph[1]; arena.innerHTML='';
-    const box=el('div','svgbox inset'), why=el('div','why',''); const kb=keyboard(box,64,79,{});
+    const box=el('div','svgbox inset'), why=el('div','why','İpucu: Ezginin bittiği sesi dinle, klavyede en son yanan tuşa bak.'); const kb=keyboard(box,64,79,{steps:true});
     let tries=0, done=false, st={fin:false}; curRight=OPT[ph[0]]; stage='emo';
     const snd=el('button','btn rose'); snd.dataset.primary='';
     const sp=ph[1].length===8||ph[1].length===7?.36:.27;
-    soundButton(snd,'Melodiyi Dinle',d=>{ Audio.begin(()=>{ kb.clear(); d(); }); endAt(playNotes(ph[1],sp,{cb:(i,on,m)=>m&&kb.lit(m,on)})); });
+    soundButton(snd,'Ezgiyi Dinle',d=>{ Audio.begin(()=>{ kb.clear(); d(); }); endAt(playNotes(ph[1],sp,{cb:(i,on,m)=>m&&kb.lit(m,on)})); });
     const o=el('div','opts'); o.style.gridTemplateColumns='repeat(2,1fr)';
     ['maj','min'].forEach((k,i)=>{ const b=el('button','opt',`<span class="no">${'AB'[i]}</span><span class="tx">${OPT[k]}</span>`);
       b.onclick=()=>{ if(done||b.classList.contains('bad')) return;
-        if(k===ph[0]){ done=true; b.classList.add('ok'); Teams.award(tries===0?2:1); correct(b,tries===0?'Süper! +2':'Doğru! +1'); stopAllAudio(); kb.mark(ph[0]==='maj'?MAJ:MIN);
-          why.textContent=ph[0]==='maj'?'Sol Majör: parlak ve neşeli tını, donanımda Fa#.':'Mi Minör: hüzünlü ve duygusal tını, donanımda Fa#.'; st.fin=true; setTimeout(()=>Teams.next(),900); }
+        if(k===ph[0]){ done=true; b.classList.add('ok'); Teams.award(tries===0?2:1); correct(b,tries===0?'Süper! +2':'Doğru! +1'); stopAllAudio(); kb.mark(ph[0]==='maj'?MAJ:MIN); kb.steps(ph[0]==='maj'?MAJ:MIN);
+          why.textContent=ph[0]==='maj'?'Ezgi Sol sesinde bitti: Sol Majör. Dizi, Sol sesinden başlayınca T T Y T T T Y diye ilerler.':'Ezgi Mi sesinde bitti: Mi Minör. Dizi, Mi sesinden başlayınca T Y T T Y T T diye ilerler.'; st.fin=true; setTimeout(()=>Teams.next(),900); }
         else{ tries++; b.classList.add('bad'); Teams.next(); wrong(b,'Diğer takım denesin!'); } };
       o.appendChild(b); });
     const row=el('div','center-row'); row.append(snd,nextBtn(st));
-    arena.append(header('Duygu Dedektifi'),el('div','gq','Çalan melodi <b>hangi dizeden</b> geliyor?'),box,o,why,row);
+    arena.append(header('Dizi Dedektifi'),el('div','gq','Çalan ezgi <b>hangi diziden</b>?'),box,o,why,row);
     setTimeout(()=>{ if(!Audio.active&&snd.isConnected&&Flow.cur===3) snd.click(); },450);
   }
   /* Aşama 2: Fa# yerine Fa çalındı, doğru tuşu yakala */
@@ -516,41 +535,43 @@ const Game=(()=>{
     const k=pick(['maj','min']), L=k==='maj'?MAJ:MIN, bad=L.map(m=>m%12===6?m-1:m); arena.innerHTML='';
     const box=el('div','svgbox inset'), why=el('div','why',''); let tries=0, done=false, st={fin:false}; stage='lock'; curRight='Fa#';
     const snd=el('button','btn rose'); snd.dataset.primary='';
-    const kb=keyboard(box,64,79,{onKey:(m,r)=>{ if(done) return; tapNote(m);
-      if(m%12===6){ done=true; kb.flash(m,'ok'); r.classList.add('ok'); Teams.award(tries===0?2:1); correct(r,tries===0?'Fa# yakalandı! +2':'Doğru! +1'); stopAllAudio(); kb.mark(L);
-        why.textContent=`Doğru! ${k==='maj'?'Sol Majör':'Mi Minör'} dizisinde donanımdaki Fa# çalınmalıydı.`;
+    const kb=keyboard(box,64,79,{steps:true,onKey:(m,r)=>{ if(done) return; tapNote(m);
+      if(m%12===6){ done=true; kb.flash(m,'ok'); r.classList.add('ok'); Teams.award(tries===0?2:1); correct(r,tries===0?'Fa# yakalandı! +2':'Doğru! +1'); stopAllAudio(); kb.mark(L); kb.steps(L);
+        why.textContent=k==='maj'?'Doğru! Fa# ile Mi–Fa# tam ses, Fa#–Sol yarım ses olur; Sol Majör dizisi tamamlanır.':'Doğru! Fa# ile Mi–Fa# tam ses, Fa#–Sol yarım ses olur; Mi Minör dizisi tamamlanır.';
         st.fin=true; Audio.begin(()=>{ kb.clear(); }); endAt(playNotes(seq(L),.3,{t0:Audio.now+.5,cb:(i,on)=>kb.lit(L[i],on)})); setTimeout(()=>Teams.next(),1200); }
-      else{ tries++; r.classList.add('bad'); setTimeout(()=>r.classList.remove('bad'),500); Teams.next(); wrong(r,'Bu Fa# değil. Diğer takım denesin!'); } }});
+      else{ tries++; r.classList.add('bad'); setTimeout(()=>r.classList.remove('bad'),500); Teams.next(); wrong(r,'Bu Fa değil. Fa, dizeğin 1. aralığında ve 5. çizgisinde!'); } }});
     soundButton(snd,'Diziyi Dinle',d=>{ Audio.begin(()=>{ kb.clear(); d(); }); endAt(playNotes(seq(bad),.34,{cb:(i,on)=>kb.lit(bad[i],on)})); });
     const row=el('div','center-row'); row.append(snd,nextBtn(st));
     arena.append(header('Donanım Kilidi'),el('div','gq',`<b>${k==='maj'?'Sol Majör':'Mi Minör'}</b> dizisi çalındı ama <b>Fa#</b> yerine <b>Fa</b> çalındı. Klavyede doğru tuşa bas!`),box,why,row);
     setTimeout(()=>{ if(!Audio.active&&snd.isConnected&&Flow.cur===3) snd.click(); },450);
   }
-  function next(){ stopAllAudio(); qn++; const kd=mode==='mix'?(Math.random()<.55?'emo':'lock'):mode; $('#gameTitle').textContent=kd==='emo'?'Duygu Dedektifi':'Donanım Kilidi'; kd==='emo'?emoQ():lockQ(); }
+  function next(){ stopAllAudio(); qn++; const kd=mode==='mix'?(Math.random()<.55?'emo':'lock'):mode; $('#gameTitle').textContent=kd==='emo'?'Dizi Dedektifi':'Donanım Kilidi'; kd==='emo'?emoQ():lockQ(); }
   return { start(){ qn=0; next(); }, started:false, get right(){ return curRight; }, get stage(){ return stage; } };
 })();
 
 /* ---------- 5) PEKİŞTİR: çıkış testi ve özet ---------- */
 const Review=(function review(){
   const POOL=[
-    {q:'Tek diyezli dizilerin donanımında hangi nota diyezlidir?', a:'Fa', o:['Do','Sol','Re']},
-    {q:'Sol Majör dizisinde hangi nota diyezle çalınır?', a:'Fa', o:['Si','Re','La']},
-    {q:'Sol Majör dizisinin sesleri hangi sıradadır?', a:'Sol – La – Si – Do – Re – Mi – Fa# – Sol', o:['Sol – La – Si – Do – Re – Mi – Fa – Sol','Mi – Fa# – Sol – La – Si – Do – Re – Mi','Do – Re – Mi – Fa – Sol – La – Si – Do']},
-    {q:'Mi Minör dizisinin sesleri hangi sıradadır?', a:'Mi – Fa# – Sol – La – Si – Do – Re – Mi', o:['Mi – Fa – Sol – La – Si – Do – Re – Mi','Sol – La – Si – Do – Re – Mi – Fa# – Sol','La – Si – Do – Re – Mi – Fa – Sol – La']},
-    {q:'Sol Majör ve Mi Minör dizilerinin donanımı hakkında hangisi doğrudur?', a:'İkisinde de tek diyez (Fa#) vardır', o:['Sol Majör\'de bir, Mi Minör\'de iki diyez vardır','İkisinde de donanım boştur','İkisinde de tek bemol vardır']},
-    {q:'Klavyede Fa# sesini hangi tuş verir?', a:'Fa\'nın sağındaki siyah tuş', o:['Fa\'nın solundaki siyah tuş','Sol\'ün sağındaki beyaz tuş','Mi\'nin solundaki beyaz tuş']},
-    {q:'"Sevinçle" şarkısı hangi ölçü ve dizededir?', a:'9/8\'lik · Sol Majör', o:['5/8\'lik · Sol Majör','9/8\'lik · Mi Minör','5/8\'lik · Mi Minör']},
-    {q:'"Mi Minör Ezgi" hangi ölçüde yazılmıştır?', a:'5/8\'lik', o:['9/8\'lik','4/4\'lük','7/8\'lik']},
-    {q:'Mi Minör dizisi çoğunlukla nasıl bir duygu verir?', a:'Hüzünlü, duygusal', o:['Neşeli, parlak','Heyecanlı, coşkulu','Hiçbir duygu vermez']},
-    {q:'Sol Majör dizisinin ilgili minör dizisi hangisidir?', a:'Mi Minör', o:['La Minör','Re Minör','Si Minör']},
-    {q:'Donanımda Fa# varsa sayfadaki Fa notaları nasıl çalınır?', a:'Fa# olarak', o:['Fa (natürel) olarak','Mi olarak','Sol olarak']},
-    {q:'Çalan melodi hangi dizeden geliyor?', ear:'maj', a:'Sol Majör (neşeli, parlak)', o:['Mi Minör (hüzünlü, duygusal)']},
-    {q:'Çalan melodi hangi dizeden geliyor?', ear:'min', a:'Mi Minör (hüzünlü, duygusal)', o:['Sol Majör (neşeli, parlak)']},
+    {q:'Tek diyezli dizilerin donanımında hangi nota diyezlidir?', a:'Fa', o:['Do','Sol','Re'], n:'Diyezler donanıma hep aynı sırayla girer ve ilk gelen Fa’dır. Tek diyez gördüğünde bu yüzden Fa# dersin.'},
+    {q:'Sol Majör dizisinde hangi nota diyezle çalınır?', a:'Fa', o:['Si','Re','La'], n:'Yedinci ses Fa, Sol’e bir tam ses uzaktır. Diyez onu Sol’e yaklaştırır, ezgi de eve dönebilir.'},
+    {q:'Sol Majör dizisinin sesleri hangi sıradadır?', a:'Sol – La – Si – Do – Re – Mi – Fa# – Sol', o:['Sol – La – Si – Do – Re – Mi – Fa – Sol','Mi – Fa# – Sol – La – Si – Do – Re – Mi','Do – Re – Mi – Fa – Sol – La – Si – Do'], n:'Sol’den başlayıp Sol’de biter ve yedinci sesi Fa#’tir. Fa natürel olsaydı son adım geniş kalırdı.'},
+    {q:'Mi Minör dizisinin sesleri hangi sıradadır?', a:'Mi – Fa# – Sol – La – Si – Do – Re – Mi', o:['Mi – Fa – Sol – La – Si – Do – Re – Mi','Sol – La – Si – Do – Re – Mi – Fa# – Sol','La – Si – Do – Re – Mi – Fa – Sol – La'], n:'Mi’den başlayıp Mi’de biter, ikinci sesi Fa#’tir. Sol’den başlayan aynı sesler Sol Majör olurdu.'},
+    {q:'Sol Majör ve Mi Minör dizilerinin donanımı hakkında hangisi doğrudur?', a:'İkisinde de tek diyez (Fa#) vardır', o:['Sol Majör\'de bir, Mi Minör\'de iki diyez vardır','İkisinde de donanım boştur','İkisinde de tek bemol vardır'], n:'İki dizi aynı yedi sesi paylaşır. Aynı mahallede oturan iki komşu gibi: Sokak ortak, evler ayrı.'},
+    {q:'Klavyede Fa# sesini hangi tuş verir?', a:'Fa\'nın sağındaki siyah tuş', o:['Fa\'nın solundaki siyah tuş','Sol\'ün sağındaki beyaz tuş','Mi\'nin solundaki beyaz tuş'], n:'Diyez yarım ses inceltir; klavyede inceye gitmek sağa gitmektir.'},
+    {q:'“Sevinçle” şarkısı hangi ölçü ve dizidedir?', a:'9/8\'lik · Sol Majör', o:['5/8\'lik · Sol Majör','9/8\'lik · Mi Minör','5/8\'lik · Mi Minör'], n:'Dokuz sekizliği 2 + 2 + 2 + 3 diye say. Ezgi Sol’de dinlenir ve Fa# kullanır.'},
+    {q:'“Mi Minör Ezgi” hangi ölçüde yazılmıştır?', a:'5/8\'lik', o:['9/8\'lik','4/4\'lük','7/8\'lik'], n:'Beş sekizlik 2 + 3 diye gruplanır: bir kısa, bir uzun adım.'},
+    {q:'Aynı sesleri kullanan Sol Majör ile Mi Minör\'ü ne ayırır?', a:'Bitiş sesleri: Sol ve Mi', o:['Donanımları','Ölçüleri','Çalınma hızları'], n:'Sesler ve donanım ortaktır. Ezgi nerede dinleniyorsa dizi adını oradan alır.'},
+    {q:'Sol Majör dizisinde neden Fa yerine Fa# çalınır?', a:'Fa#–Sol yarım ses olsun diye', o:['Fa#–Sol tam ses olsun diye','Dizi daha hızlı çalınsın diye','Klavyede Fa tuşu olmadığı için'], n:'Majör dizide yedinci ses son sese yarım ses uzaktır. Bu yakınlık ezgiyi Sol’e çeker.'},
+    {q:'Klavyede Mi ile Fa# arasındaki uzaklık nedir?', a:'Tam ses', o:['Yarım ses','İki tam ses','Aynı ses'], n:'Mi–Fa yarım sestir. Diyez bir yarım ses daha ekler: iki yarım, bir tam ses eder.'},
+    {q:'Sol Majör dizisinin ilgili minör dizisi hangisidir?', a:'Mi Minör', o:['La Minör','Re Minör','Si Minör'], n:'Majörün altıncı sesi, ilgili minörün başlangıcıdır. Sol’den say: Sol, La, Si, Do, Re, Mi.'},
+    {q:'Donanımda Fa# varsa sayfadaki Fa notaları nasıl çalınır?', a:'Fa# olarak', o:['Fa (natürel) olarak','Mi olarak','Sol olarak'], n:'Donanım satır başındaki kalıcı bir uyarıdır. Yanında ayrıca ♯ yazmasa da bütün Fa’lar Fa# olur.'},
+    {q:'Çalan ezgi hangi diziden? Bittiği sese dikkat et!', ear:'maj', a:'Sol Majör (Sol sesinde biter)', o:['Mi Minör (Mi sesinde biter)'], n:'Ezgi Sol’de durdu ve tamamlandı. Neşeli mi, hüzünlü mü olduğu kişiye göre değişir; bitiş sesi değişmez.'},
+    {q:'Çalan ezgi hangi diziden? Bittiği sese dikkat et!', ear:'min', a:'Mi Minör (Mi sesinde biter)', o:['Sol Majör (Sol sesinde biter)'], n:'Ezgi Mi’de dinlendi. Sesler Sol Majör’le aynıydı, ev farklıydı.'},
   ];
-  const EARQ={maj:[SONGS.sev.bars[0],SONGS.sev.bars[1],seq(MAJ)], min:[SONGS.min.bars[0],seq(MIN),SONGS.min.bars[3]]};
+  const EARQ={maj:[[...SONGS.sev.bars[0],...SONGS.sev.bars[1]],SONGS.sev.bars[1],seq(MAJ)], min:[[...SONGS.min.bars[0],...SONGS.min.bars[1]],seq(MIN),seq([71,69,67,66,64])]};
   const card=$('#quizCard'), LEN=8; let qs,i,okN,res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#F0B429':'#EEDDBB')).join('');
-  const demo=(list,sp=.3)=>{ if(Audio.active){ stopAllAudio(); return; } Audio.begin(()=>{}); endAt(playNotes(list,sp)); };
+  const demo=(list,sp=.3,kb=null)=>{ if(Audio.active){ stopAllAudio(); return; } Audio.begin(()=>kb&&kb.clear()); endAt(playNotes(list,sp,{cb:(i,on,m)=>kb&&m&&kb.lit(m,on)})); };
   function start(){ qs=shuffle(POOL).slice(0,LEN).map(q=>({...q,opts:shuffle([q.a,...q.o])})); i=0; okN=0; res=[]; stars(0);
     $('#qMedal').textContent='Donanım Kilidi Ustası rozeti'; $('#qMedalSub').textContent='Testi bitir, yıldızlarını topla!'; draw(); }
   function draw(){
@@ -558,13 +579,14 @@ const Review=(function review(){
     const pr=el('div','qprog'); for(let k=0;k<LEN;k++) pr.appendChild(el('i',k===i?'cur':res[k]===1?'ok':res[k]===0?'no':''));
     const hd=el('div','rowhead',`<div><div class="kicker">Çıkış Testi</div><h2>Soru ${i+1} / ${LEN}</h2></div>`); hd.append(pr);
     const vis=el('div','svgbox inset'); card.append(hd,el('div','gq',q.q),vis);
-    if(q.ear){ vis.innerHTML=`<div class="qbig" style="cursor:pointer"><span style="display:inline-flex;align-items:center;gap:1rem"><span style="width:4rem;height:4rem;display:inline-block">${ICON_PLAY}</span>Melodiyi Dinle</span></div>`;
-      const pickE=pick(EARQ[q.ear]); vis.onclick=()=>demo(pickE,pickE.length>6?.3:.36); }
+    if(q.ear){ vis.innerHTML=`<div class="qbig" style="cursor:pointer"><span style="display:inline-flex;align-items:center;gap:1rem"><span style="width:4rem;height:4rem;display:inline-block">${ICON_PLAY}</span>Ezgiyi Dinle</span></div>`;
+      const pickE=pick(EARQ[q.ear]); let kb=null; vis.onclick=()=>{ kb=kb||keyboard(vis,64,79,{}); demo(pickE,pickE.length>6?.3:.36,kb); }; }
     else vis.innerHTML='<div class="qbig">?</div>';
     const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(res[i]!=null) return; const ok=t===q.a; res[i]=ok?1:0;
-        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu: '+q.a); }
+        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b, q.a.length<34 ? 'Doğrusu: '+q.a : 'Doğrusu işaretli; nedenini oku'); }
+        why.textContent=q.n;
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     if(q.opts.length<4) o.style.gridTemplateColumns=`repeat(${q.opts.length},1fr)`;
@@ -577,15 +599,15 @@ const Review=(function review(){
     const n=okN>=8?3:okN>=6?2:1; stars(n);
     $('#qMedal').textContent=['','Diyez Gözlemcisi','Donanım Kilidi Ustası','Sol Majör – Mi Minör Ustası'][n]+' rozeti kazanıldı!'; $('#qMedalSub').textContent=`${okN} / ${LEN} doğru · ${n} yıldız`;
     card.innerHTML='';
-    const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2rem">${okN} / ${LEN} doğru!</h2><p>Tek diyezli donanımda Fa# vardır.<br>Sol Majör parlak, Mi Minör hüzünlü duyulur.</p>`);
+    const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2rem">${okN} / ${LEN} doğru!</h2><p>Tek diyezli donanımda Fa# vardır.<br>Sol Majör Sol sesinde, Mi Minör Mi sesinde biter.</p>`);
     const again=el('button','btn','Yeni Sorularla Çöz'); again.dataset.primary=''; again.onclick=start; ban.append(again); card.append(ban);
     Audio.fanfare(); setTimeout(()=>sparkle(ban.querySelector('.medal'),18),50);
   }
   const SUM=[
     {c:'', ic:'♯', b:'Tek Diyez: Fa#', s:'Sol Majör ve Mi Minör dizilerinin donanımında tek diyez vardır.', l:seq(MAJ.slice(5)),sp:.4},
-    {c:'sm-rose', ic:'Sol', b:'Sol Majör', s:'Sol – La – Si – Do – Re – Mi – Fa# – Sol. Neşeli, parlak.', l:seq(MAJ),sp:.3},
-    {c:'sm-gold', ic:'Mi', b:'Mi Minör', s:'Mi – Fa# – Sol – La – Si – Do – Re – Mi. Hüzünlü, duygusal.', l:seq(MIN),sp:.3},
-    {c:'sm-green', ic:'♪', b:'Duygu Farkı', s:'Aynı donanım, farklı bitiş sesi: parlak ya da hüzünlü tını.', l:[...seq([71,69,67]),[0,.5],...seq([71,69,66,64])],sp:.3},
+    {c:'sm-rose', ic:'Sol', b:'Sol Majör', s:'Sol – La – Si – Do – Re – Mi – Fa# – Sol. Diziliş: T T Y T T T Y.', l:seq(MAJ),sp:.3},
+    {c:'sm-gold', ic:'Mi', b:'Mi Minör', s:'Mi – Fa# – Sol – La – Si – Do – Re – Mi. Diziliş: T Y T T Y T T.', l:seq(MIN),sp:.3},
+    {c:'sm-green', ic:'♪', b:'Bitiş Sesi', s:'Aynı sesler, aynı donanım; biri Sol sesinde, öteki Mi sesinde biter.', l:[...seq([71,69,67]),[0,.5],...seq([71,69,66,64])],sp:.3},
   ];
   SUM.forEach(t=>{ const b=el('button','sumt '+t.c,`<span class="ic">${t.ic}</span><b>${t.b}</b><span class="d">${t.s}</span>`); b.onclick=()=>demo(t.l,t.sp); $('#sumgrid').appendChild(b); });
   Object.values(SONGS).forEach(sg=>{ const d=el('div','',`<b>${sg.nm}</b>${sg.key} · ${sg.ts}'lik`); d.onclick=()=>{ if(Audio.active){ stopAllAudio(); return; } Audio.begin(()=>{}); endAt(playSong(sg,{})); }; $('#ftable').appendChild(d); });

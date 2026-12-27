@@ -233,6 +233,10 @@ svg .slotbg.set{stroke-dasharray:none;stroke:var(--plum-sh)}
   .hcard{padding:3px 5px;gap:4px} .hcard svg{width:26px;height:18px} .hcard b{font-size:11.5px} .hcard small{font-size:11px} .nowbox{min-width:0;min-height:36px;padding:3px 8px}
   .motifrow .mstaff{width:120px;height:44px}
 }
+/* Çıkış sorusunda "neden" açıklaması ve sıradaki soru düğmesi */
+.whyrow{display:flex;align-items:center;gap:.8rem;flex:none;margin-top:.7rem;padding:.55rem .6rem .55rem .9rem;border-radius:var(--r-sm);background:var(--gold-s);border:1px solid var(--gold-e)}
+.whyrow p{flex:1;min-width:0;margin:0;font-size:max(var(--fs-min),1.08rem);font-weight:600;line-height:1.35;color:var(--ink)}
+.whyrow .btn{flex:none}
 </style>
 </head>
 <body>
@@ -278,7 +282,7 @@ svg .slotbg.set{stroke-dasharray:none;stroke:var(--plum-sh)}
             <p>Çevremizdeki sesleri dinleyip karşılaştıralım.</p>
           </div>
           <div class="qs">
-            <div class="qbox"><span class="qm">?</span><div class="big-q">Gözünüzü kapatın ve dinleyin: Sınıfta duyduğunuz en hafif ses hangisi?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">Gözünü kapat ve dinle: Sınıfta duyduğun en hafif ses hangisi?</div></div>
             <div class="qbox"><span class="qm">?</span><div class="big-q">Yaprak hışırtısı mı daha güçlüdür, gök gürültüsü mü? Neden?</div></div>
           </div>
         </div>
@@ -342,7 +346,7 @@ svg .slotbg.set{stroke-dasharray:none;stroke:var(--plum-sh)}
             <div><div class="kicker">Dinamik Orkestra Şefi</div><h2>Her ölçüye gürlüğünü sen ver!</h2></div>
             <div class="nowbox" id="condNow"></div>
           </div>
-          <p class="sub" style="margin-top:-.3rem">Aşağıdan bir işaret seçin, sonra bir ölçüye dokunun. Aynı işaretle yeniden dokunursanız silinir; boş ölçü, önceki gürlüğü sürdürür.</p>
+          <p class="sub" style="margin-top:-.3rem">Aşağıdan bir işaret seç, sonra bir ölçüye dokun. Aynı işaretle yeniden dokunursan silinir; boş ölçü, önceki gürlüğü sürdürür.</p>
           <div class="svgbox" id="condBox"></div>
           <div class="dpal" id="dpal"><span class="lb">İşaret<br>seç:</span></div>
         </div>
@@ -396,7 +400,7 @@ svg .slotbg.set{stroke-dasharray:none;stroke:var(--plum-sh)}
         <div class="card c-green">
           <div class="kicker k-green">Öz Değerlendirme</div>
           <h2>Kendimizi değerlendirelim</h2>
-          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları sayıp ilgili kutuya dokunun.</p>
+          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları say, ilgili kutuya dokun.</p>
           <div id="selfRows"></div>
         </div>
       </div>
@@ -727,7 +731,7 @@ function voice(m, t, len, out){
     order.forEach(i=>{
       const used=slots.includes(i);
       const b=el('button','lcard'+(sel===i?' sel':'')+(used?' used':'')+(playing===i?' playing':''),`<span class="ic">${lifeIcon(i)}</span><b>${LIFE[i].n}</b><small>${sel===i?'✓ seçildi':'▶ dinle'}</small>`);
-      b.onclick=()=>{ sel=i; playLife(i); render(); say.innerHTML=`${LIFE[i].n}<small>Şimdi bu sesi uygun basamağa yerleştirin.</small>`; };
+      b.onclick=()=>{ sel=i; playLife(i); render(); say.innerHTML=`${LIFE[i].n}<small>Şimdi bu sesi uygun basamağa yerleştir.</small>`; };
       cardsEl.appendChild(b);
     });
     slotsEl.innerHTML='';
@@ -740,7 +744,7 @@ function voice(m, t, len, out){
         if(isOk) { playOne(k); return; }
         if(sel!=null){ const prev=slots.indexOf(sel); if(prev>=0) slots[prev]=null; slots[k]=sel; sel=null; Audio.piano(60+k*2,null,.25,.5,'ui',.8); }
         else if(v!=null){ slots[k]=null; sel=v; }
-        else { toast('Önce yukarıdan bir ses seçin','info'); return; }
+        else { toast('Önce yukarıdan bir ses seç','info'); return; }
         render();
       };
       slotsEl.appendChild(s);
@@ -749,19 +753,19 @@ function voice(m, t, len, out){
   }
   function playOne(k){ const v=slots[k]; if(v==null) return; playLife(v); }
   $('#lifeCheck').onclick=()=>{
-    if(slots.some(v=>v==null)){ toast('Önce bütün basamakları doldurun!','info'); return; }
+    if(slots.some(v=>v==null)){ toast('Önce bütün basamakları doldur!','info'); return; }
     const bad=[]; slots.forEach((v,k)=>{ if(v===k) ok.add(k); else bad.push(k); });
     if(!bad.length){ render(); Audio.fanfare(); sparkle(slotsEl,20); toast('Fısıltıdan gök gürültüsüne!','ok',1800);
       say.innerHTML='Harika! Sesler hafiften güçlüye sıralandı.<small>Basamaklarda gürlük işaretleri belirdi: pp · p · mf · f · ff</small>'; return; }
     bad.forEach(k=>slots[k]=null); render();
     bad.forEach(k=>shake(slotsEl.children[k])); wrong(slotsEl, `${5-bad.length} doğru, ${bad.length} ses yerine döndü`);
-    say.innerHTML='Yeşil basamaklar doğru!<small>Geri dönen sesleri yeniden dinleyip yerleştirin.</small>';
+    say.innerHTML='Yeşil basamaklar doğru!<small>Geri dönen sesleri yeniden dinleyip yerleştir.</small>';
   };
   $('#lifeReset').onclick=()=>{ stopAllAudio(); order=shuffle([0,1,2,3,4]); sel=null; slots=Array(5).fill(null); ok.clear(); render();
     say.innerHTML='Bir sese dokun, dinle; sonra aşağıdaki basamağa yerleştir.<small>1. basamak en hafif, 5. basamak en güçlü ses.</small>'; };
   soundButton($('#lifePlay'),'Sırayla dinle', done=>{
     const seq=slots.map((v,k)=>[v,k]).filter(([v])=>v!=null);
-    if(!seq.length){ toast('Önce sesleri basamaklara yerleştirin!','info'); setTimeout(done,0); return; }
+    if(!seq.length){ toast('Önce sesleri basamaklara yerleştir!','info'); setTimeout(done,0); return; }
     Audio.begin(()=>{ $$('.slot',slotsEl).forEach(s=>s.classList.remove('lit')); done(); });
     let t=Audio.now+.1, ms=100;
     seq.forEach(([v,k])=>{ const d=SFX[LIFE[v].id](t);
@@ -848,7 +852,7 @@ const Discover = (()=>{
 
   const now=$('#nowBox'), say=$('#motifSay'), mstaff=$('#motifStaff');
   function setNow(x){
-    if(x==null){ now.style.background=''; now.innerHTML=`<span class="sym">?</span><span class="inf">Bir karta dokunun<small>Aynı ezgi, farklı gürlükte çalar.</small></span>`; mstaff.innerHTML=miniStaff(MOTIF,null); return; }
+    if(x==null){ now.style.background=''; now.innerHTML=`<span class="sym">?</span><span class="inf">Bir karta dokun<small>Aynı ezgi, farklı gürlükte çalar.</small></span>`; mstaff.innerHTML=miniStaff(MOTIF,null); return; }
     if(typeof x==='number'){ const d=DYN[x];
       now.innerHTML=`<span class="sym dm" style="background:${d.c};${d.light?'color:var(--ink);text-shadow:none':''}">${d.k}</span><span class="inf">${d.it}<small>${d.tr} çal / söyle</small></span>`;
       mstaff.innerHTML=miniStaff(MOTIF,d.k); return; }
@@ -868,7 +872,7 @@ const Discover = (()=>{
     const beat = typeof x==='number' ? .5 : .6, t=Audio.now+.08;
     const r=playShape(MOTIF, t, beat, pts, 'piano');
     let b=0; MOTIF.forEach(([m,l])=>{ Audio.later(()=>Bus.emit('note',m), b*beat*1000+80); b+=l; });
-    say.innerHTML = typeof x==='number' ? `${DYN[x].it} (${DYN[x].k})<small>Dalga ve gösterge ne kadar büyüdü?</small>` : `${CHG[x].it}<small>Dalgayı izleyin: ${x==='cresc'?'giderek büyüyor!':'giderek küçülüyor!'}</small>`;
+    say.innerHTML = typeof x==='number' ? `${DYN[x].it} (${DYN[x].k})<small>Dalga ve gösterge ne kadar büyüdü?</small>` : `${CHG[x].it}<small>Dalgayı izle: ${x==='cresc'?'giderek büyüyor!':'giderek küçülüyor!'}</small>`;
     Audio.later(()=>stopAllAudio(), r.dur*1000+700);
   }
   const stairs=$('#stairs');
@@ -950,7 +954,7 @@ const Cond = (()=>{
   }
   function setNow(pl){
     const key = pl ? `${pl.s}|${pl.e}` : 'none'; if(key===nowKey) return; nowKey=key;
-    if(!pl){ now.innerHTML=`<span class="sym dm" style="background:var(--grape)">♩</span><span class="inf">Şef sizsiniz!<small>Planı yapın, sonra “Planımı çal”.</small></span>`; return; }
+    if(!pl){ now.innerHTML=`<span class="sym dm" style="background:var(--grape)">♩</span><span class="inf">Şef sensin!<small>Planı yap, sonra “Planımı çal”.</small></span>`; return; }
     if(pl.s===pl.e){ const d=DYN[pl.s]; now.innerHTML=`<span class="sym dm" style="background:${d.c};${d.light?'color:var(--ink);text-shadow:none':''}">${d.k}</span><span class="inf">Şimdi: ${d.it}<small>${d.tr}</small></span>`; return; }
     const h=pl.e>pl.s?'cresc':'decresc', c=CHG[h];
     now.innerHTML=`<span class="sym" style="background:${c.c}">${hairSVG(h,{color:'#fff',w:80,h:50,sw:6})}</span><span class="inf">${c.it}: <span class="dm">${DYN[pl.s].k} → ${DYN[pl.e].k}</span><small>${c.tr}</small></span>`;
@@ -1071,7 +1075,7 @@ const Game = (()=>{
         o.onclick=()=>{
           if(done || o.classList.contains('no')) return;
           if(lv===ans){ o.classList.add('ok'); done=true; stopAllAudio(); hp.innerHTML=`2 · Gizli gürlük: <span class="dm">${D.k}</span>`; Teams.award(tries===0?2:1); correct(o, tries===0?'İlk denemede! +2':'Doğru! +1'); }
-          else { o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinleyin! Sıra: ${Teams.name(Teams.turn)}`); $('#lvTurn').innerHTML=`${turnTxt()} · ilk denemede +2, sonra +1`; }
+          else { o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinle! Sıra: ${Teams.name(Teams.turn)}`); $('#lvTurn').innerHTML=`${turnTxt()} · ilk denemede +2, sonra +1`; }
         };
         opts.appendChild(o); });
       arena.append(info,ref,opts);
@@ -1094,7 +1098,7 @@ const Game = (()=>{
       const info=el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="found" id="chTurn">${turnTxt()} · ilk denemede +2, sonra +1</span><span class="pill" style="background:var(--sun-s);color:var(--gold-d);border-color:var(--sun-e)">Çalgı: ${INST[inst]}</span>`);
       info.append(levelSeg(level,'Kolay (< >)','Zor (4 seçenek)',l=>{ level=l; start(); }));
       const ref=el('div','refrow');
-      const hp=el('span','refpill hid','Ezgiyi dinleyin: ses nasıl değişiyor?');
+      const hp=el('span','refpill hid','Ezgiyi dinle: ses nasıl değişiyor?');
       const play=el('button','btn rose'); play.dataset.primary='';
       soundButton(play,'Dinle', d=>{
         Audio.begin(()=>{ hp.classList.remove('on'); Bus.emit('note',null); d(); });
@@ -1109,7 +1113,7 @@ const Game = (()=>{
         o.onclick=()=>{
           if(done || o.classList.contains('no')) return;
           if(sh===ans){ o.classList.add('ok'); done=true; stopAllAudio(); hp.textContent=`Doğru cevap: ${S.nm}`; Teams.award(tries===0?2:1); correct(o, tries===0?'İlk denemede! +2':'Doğru! +1'); }
-          else { o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinleyin! Sıra: ${Teams.name(Teams.turn)}`); $('#chTurn').innerHTML=`${turnTxt()} · ilk denemede +2, sonra +1`; }
+          else { o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinle! Sıra: ${Teams.name(Teams.turn)}`); $('#chTurn').innerHTML=`${turnTxt()} · ilk denemede +2, sonra +1`; }
         };
         opts.appendChild(o); });
       arena.append(info,ref,opts);
@@ -1119,31 +1123,57 @@ const Game = (()=>{
   return { start(){ mode==='level'?lvG.start():chG.start(); }, started:false };
 })();
 
+/* Cevaptan sonra 1 cümlelik "neden" gösterir; sıradaki soruya öğretmen ya da öğrenci düğmeyle geçer (Boşluk tuşu da çalışır). */
+const whyRow = (txt, next, more) => {
+  const r=el('div','whyrow',`<p><b>Neden?</b> ${txt}</p>`), b=el('button','btn',more?'Sıradaki Soru →':'Sonucu Gör →');
+  $$('.scene.on [data-primary]').forEach(x=>x.removeAttribute('data-primary')); b.dataset.primary=''; b.onclick=next; r.append(b); return r;
+};
+
 /* ---------- 5) PEKİŞTİR ---------- */
 (function review(){
   const mk = (q, right, wrongs, extra={}) => { const opts=shuffle([right,...wrongs]); return { q, opts, ans:opts.indexOf(right), ...extra }; };
   const others = (pool, right, k) => shuffle(pool.filter(x=>x!==right)).slice(0,k);
   const SYMS = DYN.map(d=>symHTML(d.k));
+  /* Yanlış cevapta gösterilecek tek cümlelik nedenler */
+  const D=k=>`<span class="dm">${k}</span>`;
+  const MEANW=[`${D('p')} (piano) hafif demektir; harf ikiye çıkınca (${D('pp')}) ses daha da hafifler.`,
+    `${D('p')}, “hafif” anlamına gelen piano sözcüğünün ilk harfidir; ${D('f')} ise tersine güçlü demektir.`,
+    `${D('m')} (mezzo) orta, ${D('f')} (forte) güçlü demektir; ikisi birlikte orta gürlüğü gösterir.`,
+    `${D('f')}, “güçlü” anlamına gelen forte sözcüğünün ilk harfidir; ${D('p')} ise tersine hafif demektir.`,
+    `${D('f')} (forte) güçlü demektir; harf ikiye çıkınca (${D('ff')}) ses daha da güçlenir.`];
+  const ITW=[`İtalyancada “-issimo” eki “çok” anlamı katar; ${D('pp')} bu yüzden pianissimo, yani çok hafif demektir.`,
+    `${D('p')}, piano sözcüğünün ilk harfidir; piano İtalyancada hafif demektir.`,
+    `${D('m')} mezzo (orta), ${D('f')} forte (güçlü) sözcüğünün ilk harfidir; ikisi birlikte mezzo forte olur.`,
+    `${D('f')}, forte sözcüğünün ilk harfidir; forte İtalyancada güçlü demektir.`,
+    `İtalyancada “-issimo” eki “çok” anlamı katar; ${D('ff')} bu yüzden fortissimo, yani çok güçlü demektir.`];
+  const HAIRW={cresc:'Çizgiler soldan sağa doğru açılıyor; bu, sesin giderek güçlendiğini gösterir ve adı crescendodur.',
+    decresc:'Çizgiler soldan sağa doğru kapanıyor; bu, sesin giderek hafiflediğini gösterir ve adı decrescendodur.'};
+  const LIFEW=[`Yaprak hışırtısı güçlükle duyulur; bu yüzden en hafif basamak olan ${D('pp')} uygundur.`,
+    `Kuş cıvıltısı hafif ama rahatça duyulan bir sestir; bu yüzden ${D('p')} uygundur.`,
+    `Günlük konuşma ne fısıltı ne bağırıştır; bu orta gürlüğü ${D('mf')} gösterir.`,
+    `Okul zili uzaktan duyulsun diye güçlü çalar; bu yüzden ${D('f')} uygundur.`,
+    `Gök gürültüsü bu seslerin en güçlüsüdür; bu yüzden en gür basamak olan ${D('ff')} uygundur.`];
+  const SIRA=['pp','p','mf','f','ff'].map(D).join(' – ');
   const G = {
-    meaning(){ const i=rnd(5); return mk(`${symHTML(DYN[i].k)} işareti ne anlama gelir?`, DYN[i].tr, others(DYN.map(d=>d.tr),DYN[i].tr,3)); },
-    symbol(){ const i=rnd(5); return mk(`“<b>${DYN[i].tr}</b>” çalmamızı isteyen işaret hangisidir?`, SYMS[i], others(SYMS,SYMS[i],3)); },
-    italian(){ const i=rnd(5); return mk(`${symHTML(DYN[i].k)} kısaltması hangi İtalyanca terimden gelir?`, DYN[i].it, others(DYN.map(d=>d.it),DYN[i].it,3)); },
+    meaning(){ const i=rnd(5); return mk(`${symHTML(DYN[i].k)} işareti ne anlama gelir?`, DYN[i].tr, others(DYN.map(d=>d.tr),DYN[i].tr,3), {why:MEANW[i]}); },
+    symbol(){ const i=rnd(5); return mk(`“<b>${DYN[i].tr}</b>” çalmamızı isteyen işaret hangisidir?`, SYMS[i], others(SYMS,SYMS[i],3), {why:MEANW[i]}); },
+    italian(){ const i=rnd(5); return mk(`${symHTML(DYN[i].k)} kısaltması hangi İtalyanca terimden gelir?`, DYN[i].it, others(DYN.map(d=>d.it),DYN[i].it,3), {why:ITW[i]}); },
     extreme(){ const set=shuffle([0,1,2,3,4]).slice(0,4), loud=Math.random()<.5, a=loud?Math.max(...set):Math.min(...set);
-      return mk(`Hangisi <b>${loud?'en gür (en güçlü)':'en hafif'}</b> basamaktır?`, SYMS[a], set.filter(x=>x!==a).map(x=>SYMS[x])); },
+      return mk(`Hangisi <b>${loud?'en gür (en güçlü)':'en hafif'}</b> basamaktır?`, SYMS[a], set.filter(x=>x!==a).map(x=>SYMS[x]), {why:`Hafiften güçlüye sıra ${SIRA} biçimindedir; bu seçeneklerin en ${loud?'gürü':'hafifi'} ${D(DYN[a].k)} olur.`}); },
     order(){ const set=shuffle([0,1,2,3,4]).slice(0,4).sort((a,b)=>a-b), f=s=>s.map(x=>DYN[x].k).join(' – ');
       const w=new Set(); while(w.size<3){ const p=shuffle(set); if(f(p)!==f(set)) w.add(f(p)); }
-      return mk('Hafiften güçlüye doğru sıralama hangisidir?', `<span class="dm">${f(set)}</span>`, [...w].map(x=>`<span class="dm">${x}</span>`)); },
+      return mk('Hafiften güçlüye doğru sıralama hangisidir?', `<span class="dm">${f(set)}</span>`, [...w].map(x=>`<span class="dm">${x}</span>`), {why:`${D('p')} harfi çoğaldıkça ses hafifler, ${D('f')} harfi çoğaldıkça güçlenir; tam sıra ${SIRA} biçimindedir.`}); },
     hairName(){ const h=pick(['cresc','decresc']), o=h==='cresc'?'decresc':'cresc';
-      return mk('Bu gürlük işaretinin adı nedir?', CHG[h].it, [CHG[o].it,'Forte','Piano'], {svg:hairSVG(h,{w:200,h:90,sw:7})}); },
+      return mk('Bu gürlük işaretinin adı nedir?', CHG[h].it, [CHG[o].it,'Forte','Piano'], {svg:hairSVG(h,{w:200,h:90,sw:7}), why:HAIRW[h]}); },
     hairMean(){ const h=pick(['cresc','decresc']);
-      return mk('Bu işaret, sesin nasıl değişeceğini söyler?', h==='cresc'?'Ses giderek güçlenir':'Ses giderek hafifler', [h==='cresc'?'Ses giderek hafifler':'Ses giderek güçlenir','Ses hep aynı kalır','Ses birden susar'], {svg:hairSVG(h,{w:200,h:90,sw:7})}); },
+      return mk('Bu işaret, sesin nasıl değişeceğini söyler?', h==='cresc'?'Ses giderek güçlenir':'Ses giderek hafifler', [h==='cresc'?'Ses giderek hafifler':'Ses giderek güçlenir','Ses hep aynı kalır','Ses birden susar'], {svg:hairSVG(h,{w:200,h:90,sw:7}), why:HAIRW[h]}); },
     life(){ const i=rnd(5), far=[0,1,2,3,4].filter(j=>Math.abs(j-i)>=2);
-      return mk(`<b>${LIFE[i].n}</b> hangi gürlük basamağına en uygundur?`, SYMS[i], others(far.map(j=>SYMS[j]),null,3), {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="${LIFE[i].c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LIFE[i].ic}</svg>`}); },
+      return mk(`<b>${LIFE[i].n}</b> hangi gürlük basamağına en uygundur?`, SYMS[i], others(far.map(j=>SYMS[j]),null,3), {svg:`<svg viewBox="0 0 24 24" fill="none" stroke="${LIFE[i].c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LIFE[i].ic}</svg>`, why:LIFEW[i]}); },
     earLevel(){ const a=pick([0,1,3,4]), mel=genMel(4);
-      return mk('Önce <b>referans</b> <span class="dm">mf</span>, ardından gizli gürlük çalacak. Gizli gürlük hangisi?', SYMS[a], others(SYMS,SYMS[a],3), {ear:{pts:[a,a],ref:true,mel}}); },
+      return mk('Önce <b>referans</b> <span class="dm">mf</span>, ardından gizli gürlük çalacak. Gizli gürlük hangisi?', SYMS[a], others(SYMS,SYMS[a],3), {ear:{pts:[a,a],ref:true,mel}, why:`Gizli ses, referans ${D('mf')} sesinden ${['çok daha hafifti','biraz daha hafifti','','biraz daha güçlüydü','çok daha güçlüydü'][a]}; bu basamağın işareti ${D(DYN[a].k)} olur.`}); },
     earChange(){ const h=pick(['cresc','decresc']), mel=genMel(7), pts=h==='cresc'?[0,4]:[4,0];
-      return mk('Ezgiyi dinleyin. Ses nasıl değişiyor?', h==='cresc'?'Crescendo: giderek güçleniyor':'Decrescendo: giderek hafifliyor',
-        [h==='cresc'?'Decrescendo: giderek hafifliyor':'Crescendo: giderek güçleniyor','Hep aynı gürlükte kalıyor','Önce güçlenip sonra hafifliyor'], {ear:{pts,ref:false,mel}}); },
+      return mk('Ezgiyi dinle. Ses nasıl değişiyor?', h==='cresc'?'Crescendo: giderek güçleniyor':'Decrescendo: giderek hafifliyor',
+        [h==='cresc'?'Decrescendo: giderek hafifliyor':'Crescendo: giderek güçleniyor','Hep aynı gürlükte kalıyor','Önce güçlenip sonra hafifliyor'], {ear:{pts,ref:false,mel}, why:h==='cresc'?'Ezgi çok hafif başlayıp çok güçlü bitti; sesin giderek güçlenmesine crescendo denir.':'Ezgi çok güçlü başlayıp çok hafif bitti; sesin giderek hafiflemesine decrescendo denir.'}); },
   };
   const newRound = () => shuffle(['meaning','symbol','italian','extreme','order','hairName','hairMean','life','earLevel','earChange']).slice(0,5).map(k=>G[k]());
   const card=$('#quizCard'); let Q=newRound(), i=0, res=[];
@@ -1175,11 +1205,12 @@ const Game = (()=>{
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(locked) return; locked=true; const ok=k===q.ans; res[i]=ok; stopAllAudio();
         b.classList.add(ok?'ok':'no');
-        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[q.ans].classList.add('ok'); wrong(b,'Doğrusu yeşil olan!'); }
-        setTimeout(()=>{ i++; Teams.next(); draw(); }, 1700); };
+        const go=()=>{ Audio.stopAll(); i++; Teams.next(); draw(); }, because=()=>foot.replaceWith(whyRow(q.why,go,i<Q.length-1));
+        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); setTimeout(go,1700); }
+        else { o.children[q.ans].classList.add('ok'); wrong(b,'Bu sefer olmadı, nedenine bak!'); because(); } };
       o.appendChild(b); });
     card.append(o);
-    card.append(el('p',null,`<span class="sub" style="display:block;margin-top:.7rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`));
+    const foot=el('p',null,`<span class="sub" style="display:block;margin-top:.7rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`); card.append(foot);
   }
   draw();
   const S=['Gürlük basamaklarını hafiften güçlüye sıralayabiliyorum.','Gürlük işaretlerinin (pp, p, mf, f, ff) anlamını biliyorum.','Dinlediğim müzikte crescendo ve decrescendoyu ayırt edebiliyorum.','Bir ezgiye kendi gürlük planımı yapabiliyorum.'];

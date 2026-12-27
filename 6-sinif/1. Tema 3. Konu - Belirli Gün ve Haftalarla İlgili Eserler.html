@@ -287,7 +287,7 @@ svg .sg.hl{filter:drop-shadow(0 0 7px rgba(249,115,22,.95));animation:sgblink 1s
           <div class="cals" id="cals"></div>
           <div class="quote" id="tQuote"><span class="qm">“</span><div><b>Öğretmenler! Cumhuriyet sizden fikri hür, vicdanı hür, irfanı hür nesiller ister.</b><small>Mustafa Kemal Atatürk · öğretmenlere sesleniş</small></div></div>
           <div class="rowfoot">
-            <div class="say" id="calSay">Üç önemli gün, üç farklı duygu!<small>Bir yaprağa dokunun ya da takvimi baştan sona dinleyelim.</small></div>
+            <div class="say" id="calSay">Üç önemli gün, üç farklı duygu!<small>Bir yaprağa dokun ya da takvimi baştan sona dinleyelim.</small></div>
             <button class="btn ghost" id="calTour"></button>
           </div>
         </div>
@@ -899,7 +899,7 @@ const Board = (()=>{
     for(let b=0;b<bars;b++){ const mt=t0+b*ml; for(let k=0;k<4;k++) Audio.click(mt+k*spq*1.5,k===0,'click'); sched(mt,spq);
       Audio.pad(HOS.drone, mt, ml, .03, 'acc');
       for(let k=0;k<12;k++) Audio.later(()=>tick(k), msTo(mt+k*spq/2)); }
-    Audio.later(()=>{ const h=hits, tr=tries; stopAllAudio(); toast(tr?`Döngü bitti! İsabet ${h} / ${tr}`:'Döngü bitti! Pedlere vurarak eşlik edin.','ok',2000); $('#bdScore').textContent=tr?`İsabet ${h} / ${tr}`:'İsabet 0'; }, msTo(t0+bars*ml)+200);
+    Audio.later(()=>{ const h=hits, tr=tries; stopAllAudio(); toast(tr?`Döngü bitti! İsabet ${h} / ${tr}`:'Döngü bitti! Pedlere vurarak eşlik et.','ok',2000); $('#bdScore').textContent=tr?`İsabet ${h} / ${tr}`:'İsabet 0'; }, msTo(t0+bars*ml)+200);
   });
   build();
   return { tick, clear, sync, unsync, sched, get guide(){ return guide; } };
@@ -939,7 +939,7 @@ const Kar = (()=>{
     $$('#karSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
     $('#karTitle').textContent=song.title; $('#karCredit').textContent=`${song.credit} · ${song.kind} · ${song.meter.join('/')}'lük ölçü · ${song.day} ${song.dayName}`;
     $('#tLbl').textContent = song.beatQ>1 ? 'Eşlik temposu (♩. / dk)' : 'Eşlik temposu (♩ / dk)';
-    $('#bdSay').textContent = id==='hos' ? 'Hoş Gelişler Ola · 4 vuruş × 3 sekizlik: GÜM-ta-ŞAK — karaokeyle senkron!' : 'Hoş Gelişler Ola’nın 12/8 akışı · döngüyle çalışın (karaoke senkronu yalnız bu marşta)';
+    $('#bdSay').textContent = id==='hos' ? 'Hoş Gelişler Ola · 4 vuruş × 3 sekizlik: GÜM-ta-ŞAK — karaokeyle senkron!' : 'Hoş Gelişler Ola’nın 12/8 akışı · döngüyle çalış (karaoke senkronu yalnız bu marşta)';
     drawBeats(); setT(bpm[id]); status(order[0]); showOcc(0,true); signsLegend();
   }
   function status(o){ meas.textContent=`Ölçü ${o.mi+1} / ${song.measures.length}`; pass.textContent=o.lbl;
@@ -971,7 +971,7 @@ const Kar = (()=>{
         $$(`#karSvg [data-k="${key}"], #karLy [data-k="${key}"]`).forEach(e=>e.classList.add('cur')); lastKey=key; lamp.classList.remove('on'); Bus.emit('note',MIDI(n.p)); },
       onBreath:(key)=>{ const b=$(`#karSvg .br[data-k="${key}"]`); b && b.classList.add('on'); const l=$(`#karLy .lb[data-b="${key}"]`); l && l.classList.add('on'); lamp.classList.add('on'); setTimeout(()=>lamp.classList.remove('on'),700); }
     });
-    Audio.later(()=>{ stopAllAudio(); idx=0; Audio.fanfare(); toast('Harika söylediniz!','ok',1600); showOcc(0,true); status(order[0]); }, msTo(end)+400);
+    Audio.later(()=>{ stopAllAudio(); idx=0; Audio.fanfare(); toast('Harika söyledin!','ok',1600); showOcc(0,true); status(order[0]); }, msTo(end)+400);
   });
   $$('#karTone button').forEach(b=>b.onclick=()=>{ Tone.kind=b.dataset.k; $$('#karTone button').forEach(x=>x.classList.toggle('on',x===b)); if(!Audio.active) tone(65,null,.6,.8,'ui'); });
   const setT=v=>{ bpm[song.id]=clamp(v,56,150); $('#tVal').innerHTML=`${bpm[song.id]}<small>BPM</small>`; const d=bpm[song.id]-song.bpm;
@@ -1012,7 +1012,7 @@ const Game = (()=>{
     let selD=null, selK=null, answered=false;
     arena.innerHTML='';
     const h=header('Kulaktan Ayırt Etme',' · iki doğru +2, bir doğru +1');
-    const qtx=el('div','gq','Ezgiyi dinleyin: Hangi <b>belirli gün ya da haftanın</b> eseri? Türü <b>marş</b> mı, <b>çocuk şarkısı</b> mı?');
+    const qtx=el('div','gq','Ezgiyi dinle: Hangi <b>belirli gün ya da haftanın</b> eseri? Türü <b>marş</b> mı, <b>çocuk şarkısı</b> mı?');
     const lamps=el('div','lamps'); for(let i=0;i<8;i++) lamps.appendChild(el('i'));
     const row=el('div','center-row'); const play=el('button','btn rose xl'); play.dataset.primary='';
     soundButton(play,'Ezgiyi Dinle', d=>{ Audio.begin(()=>{ $$('i',lamps).forEach(x=>x.classList.remove('on')); Bus.emit('note',null); d(); }); let g=0;
@@ -1024,7 +1024,7 @@ const Game = (()=>{
       b.onclick=()=>{ if(answered) return; selD=D.sid; $$('.opt',dO).forEach(x=>x.classList.toggle('sel',x===b)); Audio.bell(76,null,.4,.07); check(); }; dO.appendChild(b); });
     ['Marş','Çocuk Şarkısı'].forEach(k=>{ const b=el('button','opt',`<span class="no">${KIND_IC[k]}</span><span class="tx">${k}<small>${k==='Marş'?'kararlı, yürüyüş ritmi':'sevgi dolu, akıcı ezgi'}</small></span>`); b.dataset.v=k;
       b.onclick=()=>{ if(answered) return; selK=k; $$('.opt',kO).forEach(x=>x.classList.toggle('sel',x===b)); Audio.bell(79,null,.4,.07); check(); }; kO.appendChild(b); });
-    const rev=el('div','reveal inset'); rev.innerHTML='<div class="hint">İpucu: Marşlar kararlı, adım atılır gibi bir ritimle; çocuk şarkıları daha yumuşak ve akıcı bir ezgiyle söylenir.<br>Ölçüyü ve duyguyu dinleyin!</div>';
+    const rev=el('div','reveal inset'); rev.innerHTML='<div class="hint">İpucu: Marşlar kararlı, adım atılır gibi bir ritimle; çocuk şarkıları daha yumuşak ve akıcı bir ezgiyle söylenir.<br>Ölçüyü ve duyguyu dinle!</div>';
     function check(){ if(!selD || !selK || answered) return; answered=true; stopAllAudio();
       const okD=selD===sid, okK=selK===sg.kind, pts=(okD?1:0)+(okK?1:0);
       [[dO,selD,sid],[kO,selK,sg.kind]].forEach(([box,s,r])=>$$('.opt',box).forEach(x=>{ x.classList.remove('sel'); if(x.dataset.v===r) x.classList.add('ok'); else if(x.dataset.v===s) x.classList.add('bad'); }));
@@ -1032,7 +1032,7 @@ const Game = (()=>{
       else if(pts===1){ Teams.award(1); Audio.success(); toast(okD?'Gün doğru, tür yanlış! +1':'Tür doğru, gün yanlış! +1','info',1600); }
       else wrong(play,`Bu, ${sg.day} için “${sg.title}”!`);
       rev.innerHTML=''; rev.classList.remove('inset');
-      const cap=el('div','rowhead',`<div class="sub"><b style="color:var(--indigo)">${sg.title}</b> · ${sg.day} ${sg.dayName} · ${sg.kind} · ${sg.meter.join('/')}'lük ölçü</div>`);
+      const cap=el('div','rowhead',`<div class="sub"><b style="color:var(--indigo)">${sg.title}</b> · ${sg.day} ${sg.dayName} · ${sg.kind} · ${sg.meter.join('/')}'lük ölçü<br>${sg.kind==='Marş'?'Vuruşlar adım atar gibi düzenli ve güçlüydü.':'Ezgi yumuşak ve akıcıydı; yürütmekten çok sallandırıyordu.'}</div>`);
       const rb=el('button','btn ghost'); soundButton(rb,'Nota ile Tekrar Dinle', d=>{ Audio.begin(()=>{ Bus.emit('note',null); H.reset(); d(); }); H.reset();
         const end=scheduleOrder(sg, ms.map(mi=>({mi,v})), {bpm:sg.bpm, t0:Audio.now+.25, onNote:(k,n)=>H.note(k,n), onBreath:k=>H.breath(k)}); Audio.later(()=>stopAllAudio(), msTo(end)+350); }); cap.append(rb);
       const box=el('div','svgbox inset'); box.innerHTML=renderSystem(sg,ms,{W:1500,S:22,v}); const H=noteHi(()=>box);
@@ -1050,7 +1050,7 @@ const Game = (()=>{
     const my=tok, sid=pickSong(), sg=SONGS[sid], st=pick(sg.stz), L=st.l; let pos=0, tries=0, done=false;
     arena.innerHTML='';
     const h=header('Söz ve Ezgi Tamamlama',' · hatasız +2, hatalı +1');
-    const qtx=el('div','gq',`<b>${sg.title}</b> · ${sg.day} ${sg.dayName} · <b>${st.nm}</b> — Karışık dizeleri <b>doğru sıraya</b> dizin, sonra ezgiyle dinleyin!`);
+    const qtx=el('div','gq',`<b>${sg.title}</b> · ${sg.day} ${sg.dayName} · <b>${st.nm}</b> — Karışık dizeleri <b>doğru sıraya</b> dizin, sonra ezgiyle dinle!`);
     const ord=el('div','ord'), slots=el('div','slots'), pool=el('div','pool');
     L.forEach((d,k)=>slots.appendChild(el('div','slot',`<span class="no">${k+1}</span><span class="st">…</span>`)));
     shuffle(L.map((_,k)=>k)).forEach((k,j)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[j]}</span><span class="tx">${L[k].t}</span>`);
@@ -1058,13 +1058,13 @@ const Game = (()=>{
         if(k===pos){ b.classList.add('used'); const sl=slots.children[pos]; sl.classList.add('fill'); sl.querySelector('.st').textContent=L[k].t; Audio.bell(72+[0,2,4,7][pos],null,.5,.09); sparkle(sl,6); pos++;
           if(pos===L.length){ done=true; const pts=tries===0?2:1; Teams.award(pts); correct(sl, tries===0?'Dizeler yerinde! +2':'Tamamlandı! +1'); toast('Şimdi ezgiyle dinleyelim!','info',1400);
             setTimeout(()=>{ if(my===tok){ Teams.next(); listen.click(); } }, 1100); } }
-        else { tries++; b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),650); Teams.next(); wrong(b,'Bu dize sırada değil!'); } };
+        else { tries++; b.classList.add('bad'); setTimeout(()=>b.classList.remove('bad'),650); Teams.next(); wrong(b,pos?`“${L[pos-1].t}” dizesinden sonra ne geliyor?`:'Bu bölüm hangi sözle başlıyor?'); } };
       pool.appendChild(b); });
     ord.append(slots,pool);
     const row=el('div','center-row');
     const hint=el('button','btn ghost'); soundButton(hint,'İpucu: 1. Dizeyi Dinle', d=>{ Audio.begin(()=>{ Bus.emit('note',null); d(); }); playSet(sg, L[0].ms.map(mi=>({mi,v:L[0].v}))); });
     const listen=el('button','btn rose'); listen.dataset.primary='';
-    soundButton(listen,'Ezgiyle Dinle', d=>{ if(!done){ toast('Önce dizeleri sıralayın!','info'); d(); return; }
+    soundButton(listen,'Ezgiyle Dinle', d=>{ if(!done){ toast('Önce dizeleri sırala!','info'); d(); return; }
       const {items, owner}=stanzaItems(L);
       Audio.begin(()=>{ $$('.slot',slots).forEach(s=>s.classList.remove('cur')); Bus.emit('note',null); d(); });
       playSet(sg, items, {onMeasure:(it,ii)=>{ $$('.slot',slots).forEach((s,k)=>s.classList.toggle('cur',k===owner[ii])); }}); });
@@ -1093,21 +1093,23 @@ const Game = (()=>{
   ];
   const card=$('#matchCard'); let pairs, sel=null, found=0, miss=0;
   function stars(n){ $('#stars').innerHTML=[0,1,2].map(i=>ICON_STAR(i<n?'#EAB308':'#E5E7EB')).join(''); }
+  /* Yanlış eşleştirmede seçilen kart için ipucu */
+  const IP={d29:'1923’te o gün bir yönetim biçimi ilan edildi.', d10:'O gün saat 09.05’te Ata’mızı anarız.', d24:'Atatürk bu günde Başöğretmenliği kabul etti.', '128':'Üstteki sayı 12: Sekizlikleri üçerli grupla.', '44':'Üstteki sayı, bir ölçüde kaç vuruş olduğunu söyler.', seg:'Yer imi gibidir: Aynı işareti bulunca oraya dönersin.', rep:'İki nokta kapı gibidir: Aradaki bölüme geri dönersin.', tri:'Üzerindeki 3’e bak: Bir vuruşu üçe bölersin.', fl:'Bemol sesi kalınlaştırır, diyez inceltir.', cd:'Hedef tahtasına benzer: Seni bitişe götürür.', sh:'Diyez sesi inceltir; Do biraz yükselince bir üst sese yaklaşır.', dt:'Nota olduğundan daha uzun sürer. Ne kadar uzun?', nh:'Bir makam adıdır; hangi şarkıda duyduğunu düşün.'};
   function deal(){ const days=shuffle(POOL.slice(0,3)).slice(0,1+rnd(2)), rest=shuffle(POOL.slice(3)).slice(0,5-days.length);
     pairs=[...days,...rest]; sel=null; found=0; miss=0; draw(); stars(0); $('#medalTxt').textContent='Sahne Yıldızı rozeti'; $('#medalSub').textContent='Kartları eşleştir, yıldızlarını topla!'; }
   function draw(){
     card.innerHTML='';
     const hd=el('div','rowhead',`<div><div class="kicker">Sahne Arkası Çıkış Kartı</div><h2>Eser, Gün, Ölçü ve İşareti Eşleştir!</h2></div>`);
     const r=el('div','center-row'); r.append(el('span','pill green',`<span id="mFound">${found}</span> / 5 eşleşme`)); const nb=el('button','btn ghost','Yeni Kartlar'); nb.onclick=deal; r.append(nb); hd.append(r);
-    card.append(hd, el('div','sub','Önce soldan bir karta, sonra sağdan onun anlamına dokunun. Doğru eşleştiren takım puan alır!'));
+    card.append(hd, el('div','sub','Önce soldan bir karta, sonra sağdan onun anlamına dokun. Doğru eşleştiren takım puan alır!'));
     const m=el('div','match'), Lc=el('div','mcol'), Rc=el('div','mcol');
     shuffle(pairs).forEach(p=>{ const b=el('button','mc l',p.a); b.dataset.id=p.id; b.onclick=()=>{ $$('.mc.l',Lc).forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=p.id; Audio.bell(76,null,.5,.08); }; Lc.appendChild(b); });
     shuffle(pairs).forEach(p=>{ const b=el('button','mc r',`<span>${p.b}</span><span class="ok">${ICON_CHECK}</span>`); b.dataset.id=p.id;
-      b.onclick=()=>{ if(!sel){ toast('Önce soldan bir kart seçin','info'); return; }
+      b.onclick=()=>{ if(!sel){ toast('Önce soldan bir kart seç','info'); return; }
         const lb=$(`.mc.l[data-id="${sel}"]`,Lc);
         if(sel===p.id){ b.classList.add('done'); lb.classList.remove('sel'); lb.classList.add('done'); lb.insertAdjacentHTML('beforeend',`<span class="ok">${ICON_CHECK}</span>`); found++; sel=null; $('#mFound').textContent=found; Teams.award(1); correct(b,'Eşleşti! +1'); Teams.next();
           if(found===5) setTimeout(finish,700); }
-        else { miss++; wrong(b,'Bu anlam başka bir kartın!'); Teams.next(); } };
+        else { miss++; wrong(b,'Bu anlam başka bir kartın!'); $('.sub',card).innerHTML=`<b>İpucu:</b> ${IP[sel]}`; Teams.next(); } };
       Rc.appendChild(b); });
     m.append(Lc,Rc); card.append(m);
   }

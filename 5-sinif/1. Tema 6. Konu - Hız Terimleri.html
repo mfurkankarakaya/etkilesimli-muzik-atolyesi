@@ -206,6 +206,10 @@ svg .fp.stamp .shape{animation:stamp .32s cubic-bezier(.3,1.6,.5,1)}
   .tg-row{grid-template-columns:repeat(2,minmax(0,1fr))} .toggle{white-space:normal}
   .songpick{grid-template-columns:34px minmax(0,1fr) 34px}
 }
+/* Çıkış sorusunda "neden" açıklaması ve sıradaki soru düğmesi */
+.whyrow{display:flex;align-items:center;gap:.8rem;flex:none;margin-top:.7rem;padding:.55rem .6rem .55rem .9rem;border-radius:var(--r-sm);background:var(--gold-s);border:1px solid var(--gold-e)}
+.whyrow p{flex:1;min-width:0;margin:0;font-size:max(var(--fs-min),1.08rem);font-weight:600;line-height:1.35;color:var(--ink)}
+.whyrow .btn{flex:none}
 </style>
 </head>
 <body>
@@ -263,7 +267,7 @@ svg .fp.stamp .shape{animation:stamp .32s cubic-bezier(.3,1.6,.5,1)}
           </div>
           <div class="svgbox inset" id="laneBox"></div>
           <div class="rowfoot">
-            <div class="say" id="wSay">Bir yürüyüş türüne dokunun.<small>Siz de yerinizde aynı hızda adım atın!</small></div>
+            <div class="say" id="wSay">Bir yürüyüş türüne dokun.<small>Sen de yerinde aynı hızda adım at!</small></div>
             <button class="toggle" data-set="tune">Ezgi de Çalsın<span class="sw"></span></button>
             <button class="toggle" data-set="metro">Metronom<span class="sw"></span></button>
           </div>
@@ -360,8 +364,8 @@ svg .fp.stamp .shape{animation:stamp .32s cubic-bezier(.3,1.6,.5,1)}
           <div class="kicker k-green">Benim Hızım</div>
           <h3 style="margin:0">En Çok Hangi Hızda Müzik Dinlemeyi Seversin?</h3>
           <div class="prefs" id="prefs"></div>
-          <div class="fav" id="fav">Tercihinize dokunun, sınıfça sayalım!</div>
-          <div class="ctl-lbl" style="margin-top:.2rem">Öz Değerlendirme · Parmak Kaldıranları Sayın</div>
+          <div class="fav" id="fav">Tercihine dokun, sınıfça sayalım!</div>
+          <div class="ctl-lbl" style="margin-top:.2rem">Öz Değerlendirme · Parmak Kaldıranları Say</div>
           <div id="selfRows"></div>
         </div>
       </div>
@@ -430,7 +434,7 @@ const T = [
   {n:'Andante',  tr:'Yavaş', mean:'Yavaş – yürüyüş hızında', bpm:76,  rng:[66,84],
    c:'#33B5FF', a:'#0F7FC2', d:'#0A5E91', s:'#E0F3FF', e:'#AEE0FF', ic:'walk',
    warm:'Sakin Yürüyüş', warmSay:'Sakin sakin yürüyoruz… Bu hız <b>Andante</b>!', warmSm:'Yürüyüş hızında, yavaş.',
-   heart:'Dinlenirken kalbimiz de sakin atar.', move:'Yavaş yavaş yürüyelim, kollarımızı salınalım.'},
+   heart:'Dinlenirken kalbimiz de sakin atar.', move:'Yavaş yavaş yürüyelim, kollarımızı sallayalım.'},
   {n:'Moderato', tr:'Orta',  mean:'Orta hızda',              bpm:108, rng:[100,118],
    c:'#17794C', a:'#0A8C60', d:'#066A48', s:'#DDF8EE', e:'#A6EBD2', ic:'bike',
    warm:'Tempolu Yürüyüş · Bisiklet', warmSay:'Ne yavaş ne hızlı… Bu hız <b>Moderato</b>!', warmSm:'Orta hızda, tempolu.',
@@ -555,7 +559,7 @@ const Warm = (()=>{
   modes.firstChild.dataset.primary='';
   function idle(){
     mode=-1; $$('.mode',modes).forEach(b=>b.classList.remove('on'));
-    $('#wSay').innerHTML='Bir yürüyüş türüne dokunun.<small>Siz de yerinizde aynı hızda adım atın!</small>';
+    $('#wSay').innerHTML='Bir yürüyüş türüne dokun.<small>Sen de yerinde aynı hızda adım at!</small>';
     const p=$('#wTempo'); p.textContent='Hız seçilmedi'; p.style.cssText='';
     $('#wHeartTxt').textContent='Dinlenirken yavaş, koşunca hızlı.';
   }
@@ -574,7 +578,7 @@ const Warm = (()=>{
     $$('.mode',modes).forEach((b,j)=>b.classList.toggle('on',j===i));
     const p=$('#wTempo'); p.textContent=`${t.n} · ♩ ${t.bpm}`; p.style.cssText=tv(t);
     $('#wCount').textContent='Adım: 0';
-    $('#wSay').innerHTML=`${t.warmSay}<small>${t.warmSm} Siz de yerinizde aynı hızda adım atın!</small>`;
+    $('#wSay').innerHTML=`${t.warmSay}<small>${t.warmSm} Sen de yerinde aynı hızda adım at!</small>`;
     $('#wHeartTxt').textContent=t.heart;
   }
   function toggle(i){ if(Player.running && mode===i){ stopAllAudio(); return; } start(i); }
@@ -632,7 +636,7 @@ const Disc = (()=>{
   // Şimdi çalan
   const now=$('#dNow');
   function setNow(i){
-    if(i<0){ now.innerHTML=`<span class="dot" style="background:var(--edge)"></span><span class="inf">Bir hız kartına dokunun<small>Sarkaç ve ibre hıza göre hareket eder.</small></span>`; return; }
+    if(i<0){ now.innerHTML=`<span class="dot" style="background:var(--edge)"></span><span class="inf">Bir hız kartına dokun<small>Sarkaç ve ibre hıza göre hareket eder.</small></span>`; return; }
     const t=T[i]; now.innerHTML=`<span class="dot" style="background:${t.c}"></span><span class="big" style="color:${t.a}">${t.n}</span><span class="inf">♩ = ${t.bpm}<small>${t.mean}</small></span>`;
   }
   setNow(-1);
@@ -739,7 +743,7 @@ const Statue = (()=>{
   }
   function ding(){ Audio.init(); const t=Audio.now+.03; [[88,0],[84,.2],[88,.4],[84,.6]].forEach(([mm,d])=>Audio.bell(mm,t+d,1.2,.17)); }
   function freeze(){
-    if(!playing){ toast('Önce müziği başlatın!','info'); return; }
+    if(!playing){ toast('Önce müziği başlat!','info'); return; }
     frozen=true; statues++; stopAllAudio();
     stage.classList.add('frozen'); ov.classList.add('on'); ding(); updState();
   }
@@ -776,7 +780,7 @@ const Game = (()=>{
     hint.onclick=()=>{ Player.start({ song:null, bpm:T[1].bpm, forceClick:true, onCycle:c=>c<2 }); toast('Moderato: ♩ = 108','info',1200); };
     const nx=el('button','btn','Yeni Soru →'); nx.onclick=()=>{ Teams.next(); ask(); };
     row.append(mys,play,hint,nx);
-    const rev=el('div','reveal','Ezgiyi dinleyin, sonra doğru hız kartına dokunun.');
+    const rev=el('div','reveal','Ezgiyi dinle, sonra doğru hız kartına dokun.');
     const opts=el('div','tans');
     T.forEach((t,i)=>{ const o=el('button','ans',`<span class="key">${i+1}</span><span class="ic">${IC[t.ic]}</span><b>${t.n}</b><small>${t.mean}</small>`);
       o.style.cssText=tv(t); o.onclick=()=>answer(i,o,rev); opts.appendChild(o); });
@@ -790,11 +794,17 @@ const Game = (()=>{
       $('#gMys').textContent=`${T[i].n} · ♩ = ${cur.bpm}`;
       rev.innerHTML=`<b>${SONGS[cur.si].n}</b> ezgisi <b style="color:${T[i].a}">${T[i].n}</b> hızında çaldı: ${T[i].mean.toLowerCase()}.`;
     } else {
-      o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinleyin! Sıra: ${Teams.name(Teams.turn)}`); updTurn();
+      o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinle! Sıra: ${Teams.name(Teams.turn)}`); updTurn();
     }
   }
   return { start, started:false, key:i=>{ const o=$$('#arena .ans')[i]; o && o.click(); } };
 })();
+
+/* Cevaptan sonra 1 cümlelik "neden" gösterir; sıradaki soruya öğretmen ya da öğrenci düğmeyle geçer (Boşluk tuşu da çalışır). */
+const whyRow = (txt, next, more) => {
+  const r=el('div','whyrow',`<p><b>Neden?</b> ${txt}</p>`), b=el('button','btn',more?'Sıradaki Soru →':'Sonucu Gör →');
+  $$('.scene.on [data-primary]').forEach(x=>x.removeAttribute('data-primary')); b.dataset.primary=''; b.onclick=next; r.append(b); return r;
+};
 
 /* ---------- 5) PEKİŞTİR: Hız Kartları Çıkış Bileti ---------- */
 const Exit = (()=>{
@@ -803,22 +813,28 @@ const Exit = (()=>{
   const demo = i => Player.start({ song:ARP, bpm:T[i].bpm, acc:false });
   /* --- Dinamik soru üretici (Math.random) --- */
   const SCENES=[
-    ['Anne, bebeğini uyutmak için ninni söylüyor.',0],
-    ['Parkta sakin sakin yürüyüşe çıktık.',0],
-    ['Bisiklete ne yavaş ne hızlı, rahatça biniyoruz.',1],
-    ['Okula tempolu adımlarla yürüyoruz.',1],
-    ['Bayram şenliğinde neşeyle zıplayıp koşuyoruz!',2],
-    ['Yakalamaç oynarken hızla koşuyoruz!',2],
+    ['Anne, bebeğini uyutmak için ninni söylüyor.',0,'Ninni, bebeği sakinleştirmek için yavaş söylenir; yavaş hızın terimi Andante\'dir.'],
+    ['Parkta sakin sakin yürüyüşe çıktık.',0,'Sakin yürürken adımlarımız yavaş ve düzenlidir; Andante de “yürüyüş hızında” demektir.'],
+    ['Bisiklete ne yavaş ne hızlı, rahatça biniyoruz.',1,'“Ne yavaş ne hızlı” sözü orta hızı anlatır; orta hızın terimi Moderato\'dur.'],
+    ['Okula tempolu adımlarla yürüyoruz.',1,'Tempolu adım sakin yürüyüşten hızlı, koşudan yavaştır; bu orta hıza Moderato denir.'],
+    ['Bayram şenliğinde neşeyle zıplayıp koşuyoruz!',2,'Neşeyle zıplayıp koşarken adımlarımız sıklaşır; hızlı ve neşeli müziğin terimi Allegro\'dur.'],
+    ['Yakalamaç oynarken hızla koşuyoruz!',2,'Hızla koşarken adımlarımız çok sık olur; hızlı müziğin terimi Allegro\'dur.'],
   ];
+  /* Yanlış cevapta gösterilecek tek cümlelik nedenler */
+  const MEANW=['Andante yürüyüş hızında, yavaş demektir; Moderato orta, Allegro ise hızlıdır.',
+    'Moderato orta hız demektir: Andante\'den hızlı, Allegro\'dan yavaştır.',
+    'Allegro hızlı ve neşeli demektir; Andante yavaş, Moderato ise orta hızdadır.'];
+  const TERMW=T.map(t=>`${t.n} “${t.mean.toLocaleLowerCase('tr')}” demektir; Forte ise hızı değil, sesin gürlüğünü anlatır.`);
+  const DIRW=['Andante\'dir','Moderato\'dur','Allegro\'dur'];
   const mk = (q, right, wrongs, extra={}) => { const opts=shuffle([right,...wrongs]); return { q, opts, ans:opts.indexOf(right), ...extra }; };
   const otherNames = i => T.filter((_,j)=>j!==i).map(t=>t.n);
   const G = {
-    meaning(){ const i=rnd(3); return mk(`<b>${T[i].n}</b> hız terimi ne anlama gelir?`, T[i].mean, [...T.filter((_,j)=>j!==i).map(t=>t.mean),'Yüksek sesle, gürültülü']); },
-    term(){ const i=rnd(3); return mk(`<b>“${T[i].mean}”</b> anlamına gelen hız terimi hangisidir?`, T[i].n, [...otherNames(i),'Forte']); },
-    order(){ const f=Math.random()<.5; return mk(`Bu terimlerden hangisi <b>en ${f?'hızlı':'yavaş'}</b> çalınır?`, f?'Allegro':'Andante', f?['Andante','Moderato']:['Moderato','Allegro']); },
-    scene(){ const [txt,i]=pick(SCENES); return mk(`${txt} Hangi hız terimi uygundur?`, T[i].n, otherNames(i)); },
-    bpm(){ const i=rnd(3), b=randIn(T[i].rng); return mk(`Metronom dakikada <b>${b}</b> kez “tik” diyor. Bu hız hangisine en yakın?`, T[i].n, otherNames(i), {metro:b}); },
-    ear(){ const i=rnd(3), si=rnd(SONGS.length); return mk(`Dinleyin: <b>${SONGS[si].n}</b> hangi hızda çalıyor?`, T[i].n, otherNames(i), {ear:{si,bpm:T[i].bpm}}); },
+    meaning(){ const i=rnd(3); return mk(`<b>${T[i].n}</b> hız terimi ne anlama gelir?`, T[i].mean, [...T.filter((_,j)=>j!==i).map(t=>t.mean),'Yüksek sesle, gürültülü'], {why:MEANW[i]}); },
+    term(){ const i=rnd(3); return mk(`<b>“${T[i].mean}”</b> anlamına gelen hız terimi hangisidir?`, T[i].n, [...otherNames(i),'Forte'], {why:TERMW[i]}); },
+    order(){ const f=Math.random()<.5; return mk(`Bu terimlerden hangisi <b>en ${f?'hızlı':'yavaş'}</b> çalınır?`, f?'Allegro':'Andante', f?['Andante','Moderato']:['Moderato','Allegro'], {why:`Yavaştan hızlıya sıra Andante – Moderato – Allegro'dur; en ${f?'hızlısı Allegro':'yavaşı Andante'} olur.`}); },
+    scene(){ const [txt,i,why]=pick(SCENES); return mk(`${txt} Hangi hız terimi uygundur?`, T[i].n, otherNames(i), {why}); },
+    bpm(){ const i=rnd(3), b=randIn(T[i].rng); return mk(`Metronom dakikada <b>${b}</b> kez “tik” diyor. Bu hız hangisine en yakın?`, T[i].n, otherNames(i), {metro:b, why:`Bu derste Andante ${T[0].rng.join('–')}, Moderato ${T[1].rng.join('–')}, Allegro ${T[2].rng.join('–')} vuruştur; ${b} sayısı ${T[i].n} aralığına girer.`}); },
+    ear(){ const i=rnd(3), si=rnd(SONGS.length); return mk(`Dinle: <b>${SONGS[si].n}</b> hangi hızda çalıyor?`, T[i].n, otherNames(i), {ear:{si,bpm:T[i].bpm}, why:`Vuruşlar ${['yürüyüş adımı gibi sakindi','ne yavaş ne hızlıydı','koşu adımı gibi sıktı'][i]}; bu hızın terimi ${DIRW[i]}.`}); },
   };
   const newRound = () => shuffle(['meaning','term','order','scene','scene','bpm','ear','ear']).slice(0,5).map(k=>G[k]());
   /* --- Eşleştirme --- */
@@ -827,7 +843,7 @@ const Exit = (()=>{
   function drawMatch(){
     card.append(el('div','kicker','Çıkış Bileti · 1. Adım'));
     card.append(el('div','rowhead',`<h2>Hız Kartlarını Anlamlarıyla Eşleştir</h2><span class="pill">${matched.size} / 3</span>`));
-    card.append(el('p','sub','Önce bir terime, sonra onun anlamına dokunun. Doğru eşleşince o hızı dinleriz!'));
+    card.append(el('p','sub','Önce bir terime, sonra onun anlamına dokun. Doğru eşleşince o hızı dinleriz!'));
     const m=el('div','match');
     m.append(el('div','hd','Hız Terimi'), el('div','hd','Anlamı'));
     for(let r=0;r<3;r++){
@@ -840,7 +856,7 @@ const Exit = (()=>{
       if(mok) mb.style.cssText=tv(mt);
       mb.onclick=()=>{
         if(matched.has(mi)) return;
-        if(sel<0){ toast('Önce bir terim seçin','info'); shake(mb); return; }
+        if(sel<0){ toast('Önce bir terim seç','info'); shake(mb); return; }
         if(sel===mi){ matched.add(mi); sel=-1; draw(); correct(card.querySelector('.match'),`${mt.n}: ${mt.mean}`); demo(mi);
           if(matched.size===3) setTimeout(()=>{ Audio.fanfare(); toast('Hepsi eşleşti!','ok',1600); },1300); }
         else wrong(mb,'Bu anlam başka bir terime ait!');
@@ -860,7 +876,7 @@ const Exit = (()=>{
     const prog=el('div','quiz-prog'); Q.forEach((_,k)=>prog.appendChild(el('i', k<qi?(res[k]?'ok':'no'):k===qi?'on':''))); card.append(prog);
     if(qi>=Q.length){
       const ok=res.filter(Boolean).length;
-      const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2rem;margin:0">${ok} / ${Q.length} doğru!</h2><p>Andante, Moderato ve Allegro artık kulağımızda! Şarkılarımızı dinlerken hızlarını tahmin etmeyi unutmayın.</p>`);
+      const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2rem;margin:0">${ok} / ${Q.length} doğru!</h2><p>Andante, Moderato ve Allegro artık kulağımızda! Şarkılarımızı dinlerken hızlarını tahmin etmeyi unutma.</p>`);
       const again=el('button','btn','Yeniden Başla'); again.onclick=startMatch; ban.append(again);
       card.append(ban); Audio.fanfare(); setTimeout(()=>sparkle(ban.querySelector('.medal'),18),50); return;
     }
@@ -877,11 +893,12 @@ const Exit = (()=>{
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(locked) return; locked=true; const ok=k===q.ans; res[qi]=ok; stopAllAudio();
         b.classList.add(ok?'ok':'no');
-        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[q.ans].classList.add('ok'); wrong(b,'Doğrusu yeşil olan!'); }
-        setTimeout(()=>{ qi++; Teams.next(); draw(); }, 1700); };
+        const go=()=>{ Audio.stopAll(); qi++; Teams.next(); draw(); }, because=()=>foot.replaceWith(whyRow(q.why,go,qi<Q.length-1));
+        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); setTimeout(go,1700); }
+        else { o.children[q.ans].classList.add('ok'); wrong(b,'Bu sefer olmadı, nedenine bak!'); because(); } };
       o.appendChild(b); });
     card.append(o);
-    card.append(el('div','sub',`Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan`));
+    const foot=el('div','sub',`Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan`); card.append(foot);
   }
   startMatch();
   /* --- Benim hızım (tercih oylaması) --- */
@@ -892,7 +909,7 @@ const Exit = (()=>{
     const mx=Math.max(...prefs), tot=prefs.reduce((a,b)=>a+b,0);
     $$('.pref',pWrap).forEach((b,i)=>{ b.querySelector('.n').textContent=prefs[i]; b.querySelector('.bar i').style.width=(mx?prefs[i]/mx*100:0)+'%'; });
     const top=T.filter((_,i)=>prefs[i]===mx).map(t=>t.n);
-    $('#fav').innerHTML = !tot ? 'Tercihinize dokunun, sınıfça sayalım!' : top.length>1 ? `Berabere: <b>${top.join(' ve ')}</b>!` : `Sınıfımızın favorisi: <b>${top[0]}</b>!`;
+    $('#fav').innerHTML = !tot ? 'Tercihine dokun, sınıfça sayalım!' : top.length>1 ? `Berabere: <b>${top.join(' ve ')}</b>!` : `Sınıfımızın favorisi: <b>${top[0]}</b>!`;
   }
   /* --- Öz değerlendirme --- */
   const S=['Andante, moderato ve allegroyu ayırt edebiliyorum.','Bir ezginin hızını kulaktan tahmin edebiliyorum.','Müziğin hızına uygun hareket edebiliyorum.'];

@@ -6,8 +6,8 @@
    İçindekiler
    1  Jetonlar            6  Düğmeler ve kontroller   11 Tam ekran uyarısı
    2  Temel               7  Takımlar                 12 Yatay telefon düzeni
-   3  İskelet             8  Ortak ders bileşenleri   13 Hareketi azalt
-   4  Ders akışı          9  Geri bildirim
+   3  İskelet             8  Ortak ders bileşenleri   13 Dikey telefon düzeni
+   4  Ders akışı          9  Geri bildirim            14 Hareketi azalt
    5  Kart ve yazı        10 Piyano
    ===================================================================== */
 
@@ -355,11 +355,99 @@ p{font-size:max(var(--fs-min),1.03rem);line-height:1.45;color:var(--ink-2);font-
   .piano-head{margin-bottom:6px;gap:5px} .piano-head button{height:38px;padding:0 10px;font-size:13px}
   .piano-head .lbl,.piano-head .oct{font-size:13px} .keys{height:44vh} .wkey{padding-bottom:6px}
   .yatay-kart{max-width:560px;padding:14px 20px} .telefon-ikon-kutu{display:none} .yatay-aciklama{margin-bottom:10px}
-  .yatay-aciklama{font-size:0} .yatay-aciklama::after{content:"Etkinliği en iyi şekilde kullanmak için tam ekrana geçin.";font-size:15px} /* telefonda simge sol menüdedir */
+  .yatay-aciklama{font-size:0} .yatay-aciklama::after{content:"Etkinliği en iyi şekilde kullanmak için tam ekrana geç.";font-size:15px} /* telefonda simge sol menüdedir */
   .yatay-aksiyonlar{flex-direction:row;justify-content:center}
 }
 
-/* ---------- 13 · HAREKETİ AZALT ---------- */
+/* ---------- 13 · DİKEY TELEFON ----------
+   Koşul: dik tutulan ve genişliği 600px'i aşmayan ekran. Tam ekran uyarısı kapatılınca ders burada sürer.
+   Genişlik kıt, yükseklik boldur. Bu yüzden:
+   a) Sekmeler başlığın altına iner.
+   b) Yan yana duran kartlar alt alta dizilir ve sahne aşağı doğru kayar; sayfa hiç kaymaz.
+   c) Satırlar sığmayınca alta geçer. Yatay telefon ve tahta düzeni bu bölümden etkilenmez. */
+@media (orientation:portrait) and (max-width:600px){
+  :root{--fs-min:13.5px;--fs-h2:18px;--fs-h3:15.5px;--satir:min-content;--esnek:min-content}
+  html{font-size:12px}
+
+  .app{grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    grid-template-areas:"rozet baslik arac" "akis akis akis" "ek ek ek" "sahne sahne sahne" "alt alt alt"}
+  .app::before{grid-row:1/3}
+  .eq,.titles .subtitle{display:none}
+  .badge{margin:6px 0 4px 10px}
+  .titles h1{margin-left:8px;font-size:15px}
+  .tools{gap:6px;margin-right:10px}
+  .topbar .chip-btn,.piano-fab{padding:0 8px;font-size:13px}
+  .steps{gap:3px;margin:2px 8px 6px}
+  .step{flex-direction:column;gap:2px;padding:3px 1px;min-height:46px}
+  .step .n svg{width:19px;height:19px}
+  .step .tx{width:100%} .step .l{font-size:11.5px;font-weight:600;text-align:center;letter-spacing:-.01em}
+  .footer{justify-self:center;padding:4px 10px calc(5px + var(--alt));font-size:12px;white-space:normal;text-align:center}
+
+  .scene{padding:8px 10px 14px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+  .app .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;height:auto;gap:10px}
+  .app .scene .grid>*{grid-column:1/-1;grid-row:auto}
+  .app .card{height:auto;overflow:visible;padding:11px 12px;gap:9px}
+  .app .card>*{flex-shrink:0;max-width:100%}
+  .app .svgbox{flex:none;min-height:150px}
+  .app .kicker{white-space:normal}
+
+  .app .rowhead,.app .rowfoot,.app .statusrow,.app .ctlrow,.app .btnrow,.app .toolrow,.app .center-row,.app .round-info{flex-wrap:wrap;gap:8px}
+  .app .rowhead>div:first-child{flex:1 1 170px}
+  .app .rowfoot .say{flex:1 1 100%}
+  .app .btn{white-space:normal;max-width:100%;padding:4px 14px;line-height:1.2}
+  .app .seg{min-width:0!important;max-width:100%;flex:0 1 auto} /* derslerde seçim çubuğuna satır içi genişlik verilmiş */
+  .app .seg button{min-width:0;padding:2px 8px;white-space:normal;line-height:1.15}
+  .app .toggle{white-space:normal}
+
+  .app .think.band{flex-direction:column;align-items:stretch;gap:9px}
+  .app .think.band .tk-l{flex:none}
+  .app .think.band .qs{grid-template-columns:minmax(0,1fr)}
+
+  /* Oyun: başlık, seçim çubuğu ve takımlar alt alta; +/− yalnızca sırası gelen takımda */
+  .app .game-top{flex-wrap:wrap;gap:8px} .app .game-top .seg{margin-left:0;flex:1 1 100%}
+  .app .team{gap:6px;min-width:0} .app .team>div{min-width:0} .app .team .mascot{display:none} .app .team:not(.turn) .adj{display:none}
+  .app .team .nm,.app .team .tag{white-space:normal;line-height:1.05} .app .team .tag{font-size:12.5px} .app .team .sc{font-size:22px}
+
+  .app .opt{min-width:0;padding:6px 10px;gap:9px} .app .opt .tx{min-width:0;overflow-wrap:break-word}
+  .app .opt.opt .no{width:30px;height:30px;font-size:14px}
+  .app .sumt{overflow:visible}
+  #teams.teams,.app #teams{grid-template-columns:repeat(2,minmax(0,1fr))!important} /* motor.js sütun sayısını satır içi yazıyor */
+
+  /* Derslerin kendi yan yana dizileri: genişliği yetmeyenler az sütuna iner */
+  .app .scene :is(.eko,.huntgrid,.dbody,.app11,.mk3,.flow3,.opts3,.pick2,.hand-grid){grid-template-columns:minmax(0,1fr);height:auto}
+  .app .scene :is(.pads,.mysgrid,.mopts,.songs,.signs-grid,.tiles,.oopts,.palette,.measures,.stages,.cgrid,.pcards){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto}
+  .app .scene :is(.dpal,.bank,.igrid){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .app .scene :is(.motifrow,.listen-row,.taskrow,.trail,.duelhd,.steptabs,.pstep,.deskhead,.dhead,.bd-head,.tray,.echo-stage){flex-wrap:wrap}
+  .app .scene .taskrow>*{flex:1 1 100%}
+  .app .scene .trail .tn{flex:1 0 40px}
+  .app .scene .pstep{justify-content:center;column-gap:7px;row-gap:0;padding:3px 8px}
+  .app .scene .tile .tv{min-height:70px} .app .scene :is(.tile .tg,.city .val){white-space:normal}
+  .app .scene .city{grid-template-columns:minmax(0,1fr) 84px minmax(0,1.2fr);padding:5px 10px}
+  .app .scene .icard{flex-direction:column;justify-content:center;text-align:center}
+  .app .scene :is(.lcard,.slot,.stairs) :is(b,small,span){font-size:12.5px;letter-spacing:-.03em}
+  .app .scene .bar{grid-template-columns:86px minmax(0,1fr) 30px}
+  .app .scene .choir{grid-template-columns:78px 30px repeat(16,34px);overflow-x:auto} /* 16 vuruşluk tablo kendi içinde yana kayar */
+  .app .scene .choir .plabel{position:sticky;left:0;z-index:2}
+  .app .scene .steptabs{max-width:100%;flex:0 1 auto}
+  .app .scene .board{flex-direction:column;align-items:stretch}
+  .app .scene .cult .ci{width:34px;height:34px} .app .scene .cult .ci svg{width:22px;height:22px} .app .scene .cult{gap:8px;padding:6px 8px}
+  .app .scene .mname .av{display:none}
+  .app .scene :is(.lycur,.lynext,.plabel small,.mplay small,.kbtn small,.motif small,.cult small,.cult .tg,.mname b){white-space:normal;overflow:visible}
+  .app .scene .lycur{min-height:2.5em}
+  .app .scene .tn b{font-size:12px}
+  .app .scene .app11 .tr{min-height:46px}
+  .app .scene .ruler{min-height:230px}
+  .app .scene .ans b{font-size:17px}
+  .app .scene .dhead .sp,.app .scene .echo-stage .meter{flex:1 1 100%}
+  .app .scene .bd-head .sub{flex:1 1 100%;order:1;white-space:normal}
+  .app .scene .dhead .sp{max-width:100%} .app .scene .dhead h2{white-space:normal}
+  .app .studio{overflow-x:auto;max-width:100%}
+  .toast{font-size:16px;padding:9px 16px;width:max-content}
+  .piano-sheet{padding-left:8px;padding-right:8px} .piano-head{flex-wrap:wrap} .piano-head button{padding:0 9px}
+}
+
+/* ---------- 14 · HAREKETİ AZALT ---------- */
 @media (prefers-reduced-motion:reduce){
   .scene.on{animation:none}
   .btn,.chip-btn,.step,.team,.piano-sheet,.toast{transition:none}

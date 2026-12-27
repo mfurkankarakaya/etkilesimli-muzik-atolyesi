@@ -234,6 +234,10 @@
 @media (orientation:landscape) and (max-height:500px){
   .app .mini .mc svg{width:18px;height:18px} .chip{padding:2px 6px 2px 3px;gap:3px}
 }
+/* Çıkış sorusunda "neden" açıklaması ve sıradaki soru düğmesi */
+.whyrow{display:flex;align-items:center;gap:.8rem;flex:none;margin-top:.7rem;padding:.55rem .6rem .55rem .9rem;border-radius:var(--r-sm);background:var(--gold-s);border:1px solid var(--gold-e)}
+.whyrow p{flex:1;min-width:0;margin:0;font-size:max(var(--fs-min),1.08rem);font-weight:600;line-height:1.35;color:var(--ink)}
+.whyrow .btn{flex:none}
 </style>
 </head>
 <body>
@@ -322,7 +326,7 @@
         <div class="card c-sky">
           <div class="kicker k-sky">Beden perküsyonu</div>
           <h2>Bedenimiz Bir Çalgı</h2>
-          <p>Bedenimizle çıkardığımız seslerle ritim tutmaya <b style="color:var(--ink)">beden perküsyonu</b> denir. Kartlara dokunun, sesi dinleyin.</p>
+          <p>Bedenimizle çıkardığımız seslerle ritim tutmaya <b style="color:var(--ink)">beden perküsyonu</b> denir. Kartlara dokun, sesi dinle.</p>
           <div class="timeline" id="timeline"></div>
         </div>
         <div class="card c-gold">
@@ -364,7 +368,7 @@
         <div class="card seq-card c-plum">
           <div>
             <div class="kicker">Ritim atölyesi</div>
-            <div class="sub" style="font-weight:600">Kutucuklara dokunarak ritim kalıbınızı kurun. Satır başlığına dokunursanız o ses çalar. Üstte ince, altta kalın sesler.</div>
+            <div class="sub" style="font-weight:600">Kutucuklara dokunarak ritim kalıbını kur. Satır başlığına dokunursan o ses çalar. Üstte ince, altta kalın sesler.</div>
           </div>
           <div class="seq" id="seq"></div>
         </div>
@@ -386,7 +390,7 @@
           </div>
           <div class="respect">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Önce yavaş tempoda, yüksek sesle sayarak çalışın: 1 ve 2 ve!
+            Önce yavaş tempoda, yüksek sesle sayarak çalış: 1 ve 2 ve!
           </div>
         </div>
       </div>
@@ -418,7 +422,7 @@
         <div class="card c-green">
           <div class="kicker k-green">Öz değerlendirme</div>
           <h2>Kendimizi Değerlendirelim</h2>
-          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları sayıp ilgili kutuya dokunun.</p>
+          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları say, ilgili kutuya dokun.</p>
           <div id="selfRows"></div>
         </div>
       </div>
@@ -642,7 +646,7 @@ const Atelier = (()=>{
   const fig=makeFigure($('#atFig'));
   const seqEl=$('#seq'), nowEl=$('#atNow'), cd=$('#atCd');
   let meterW=null;
-  const HINT='<span class="sub" style="color:rgba(255,255,255,.8)">Kutucukları seçin, sonra ▶ Çal. Çalarken de değiştirebilirsiniz!</span>';
+  const HINT='<span class="sub" style="color:rgba(255,255,255,.8)">Kutucukları seç, sonra ▶ Çal. Çalarken de değiştirebilirsin!</span>';
 
   function build(){
     seqEl.innerHTML='';
@@ -759,7 +763,7 @@ const Game = (()=>{
     return w;
   }
   const phaseSet=(st)=>p=>{ st.className='status'+(p==='listen'?' listen':p==='echo'||p==='play'?' go':'');
-    st.textContent = p==='listen'?'Dinleyin…' : p==='echo'?'Sıra Sizde!' : p==='play'?'Çalın!' : 'Hazır'; };
+    st.textContent = p==='listen'?'Dinle…' : p==='echo'?'Sıra Sende!' : p==='play'?'Çal!' : 'Hazır'; };
 
   /* a) Yankı Oyunu: dinle → bedeninle yankıla → doğru kalıbı bul */
   const echo = (()=>{
@@ -792,7 +796,7 @@ const Game = (()=>{
       while(list.length<4 && guard++<200){ const m=mutate(answer), j=JSON.stringify(m); if(!keys.has(j)){ keys.add(j); list.push(m); } }
       list.splice(0,list.length,...shuffle(list));
       arena.innerHTML='';
-      arena.append(el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="pill" style="background:var(--rose-s);color:var(--rose-d);border-color:var(--rose-e)">${LEVEL_TXT[level]} · ${answer.length/4} ölçü</span><span class="found">Dinleyin → bedeninizle yankılayın → doğru kalıbı bulun.</span>`));
+      arena.append(el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="pill" style="background:var(--rose-s);color:var(--rose-d);border-color:var(--rose-e)">${LEVEL_TXT[level]} · ${answer.length/4} ölçü</span><span class="found">Dinle → bedeninle yankıla → doğru kalıbı bul.</span>`));
       const stage=el('div','echo-stage');
       const listen=el('button','btn xl rose'); listen.dataset.primary='';
       const ech=el('button','btn sky');
@@ -801,14 +805,14 @@ const Game = (()=>{
       const onStep=i=>meterHit(mw,i), onPhase=phaseSet(st), onCount=n=>{ st.className='status'; st.textContent=n+'…'; };
       soundButton(listen,'Dinle', d=>playPattern(answer,{bpm:BPM(),onStep,onPhase,onCount},d));
       soundButton(ech,'Dinle ve Yankıla', d=>playPattern(answer,{bpm:BPM(),echo:true,onStep,onPhase,onCount},d));
-      const opts=el('div','opts');
+      const opts=el('div','opts eko');
       list.forEach((p,n)=>{
         const o=el('button','opt'); o.append(el('span','no','ABCD'[n]), miniEl(p));
         const isAns = p===answer;
         o.onclick=()=>{
           if(solved || o.classList.contains('no')) return;
           if(isAns){ o.classList.add('ok'); solved=true; stopAllAudio(); Teams.award(tries===0?2:1); correct(o, tries===0?'İlk denemede! +2':'Doğru! +1'); setTimeout(()=>replay(o),900); }
-          else { o.classList.add('no'); tries++; wrong(o,`Tekrar dinleyin! Sıra: ${Teams.name((Teams.turn+1)%Teams.n)}`); Teams.next(); }
+          else { o.classList.add('no'); tries++; wrong(o,`Tekrar dinle! Sıra: ${Teams.name((Teams.turn+1)%Teams.n)}`); Teams.next(); }
         };
         opts.appendChild(o);
       });
@@ -849,7 +853,7 @@ const Game = (()=>{
       beats=gen(); steps=beats.flatMap(b=>b.u==='q'?[b.s[0],null]:b.u==='ee'?[b.s[0],b.s[1]]:[null,null]);
       arena.innerHTML='';
       arena.append(el('div','round-info',`<span class="pill">Kalıp ${qn}</span><span class="pill" style="background:var(--rose-s);color:var(--rose-d);border-color:var(--rose-e)">${LEVEL_TXT[level]}</span>
-        <span class="found">Notayı okuyun; sırası gelen takım bedeniyle çalsın.</span>
+        <span class="found">Notayı oku; sırası gelen takım bedeniyle çalsın.</span>
         <span class="legend"><span>${noteSVG('q')}dörtlük</span><span>${noteSVG('ee')}iki sekizlik</span><span>${noteSVG('r')}es (sus)</span></span>`));
       const nt=el('div','inset notation'), wrap=el('div','nwrap');
       wrap.appendChild(el('div','staff'));
@@ -882,15 +886,21 @@ const Game = (()=>{
   return { start:startMode, started:false };
 })();
 
+/* Cevaptan sonra 1 cümlelik "neden" gösterir; sıradaki soruya öğretmen ya da öğrenci düğmeyle geçer (Boşluk tuşu da çalışır). */
+const whyRow = (txt, next, more) => {
+  const r=el('div','whyrow',`<p><b>Neden?</b> ${txt}</p>`), b=el('button','btn',more?'Sıradaki Soru →':'Sonucu Gör →');
+  $$('.scene.on [data-primary]').forEach(x=>x.removeAttribute('data-primary')); b.dataset.primary=''; b.onclick=next; r.append(b); return r;
+};
+
 /* ---------- 5) PEKİŞTİR ---------- */
 (function review(){
   const Q=[
-    {q:'Dinleyin: Bu hangi beden perküsyonu sesi?', play:'stomp', o:['Alkış','Dize vurma','Ayak vurma','Parmak şıklatma'], a:2},
-    {q:'Beden perküsyonunda en ince (tiz) ve en kısa ses hangisidir?', o:['Ayak vurma','Parmak şıklatma','Dize vurma','Alkış'], a:1},
-    {q:'2/4\'lük ölçüde bir ölçüde kaç vuruş (dörtlük) vardır?', o:['1','2','3','4'], a:1},
-    {q:'2/4\'lük ölçüde kuvvetli zaman hangisidir?', o:['1. vuruş','2. vuruş','“ve” sayıları','Hiçbiri'], a:0},
-    {q:'“1 ve 2 ve” diye sayarken bir ölçüde kaç kez vurabiliriz?', o:['2','3','4','8'], a:2},
-    {q:'Müziğe bedenimizle eşlik ederken en önemli kural hangisidir?', o:['En yüksek sesi çıkarmak','Müziğin temposuna uyup birlikte vurmak','Herkesin farklı hızda çalması','Müziği durdurup sonra çalmak'], a:1},
+    {q:'Dinle: Bu hangi beden perküsyonu sesi?', play:'stomp', o:['Alkış','Dize vurma','Ayak vurma','Parmak şıklatma'], a:2, why:'Ayak vurma bu dört sesin en kalınıdır (bas); alkış parlak, parmak şıklatma ise ince duyulur.'},
+    {q:'Beden perküsyonunda en ince (tiz) ve en kısa ses hangisidir?', o:['Ayak vurma','Parmak şıklatma','Dize vurma','Alkış'], a:1, why:'Parmak şıklatmanın sesi incecik bir “tık”tır ve hemen biter; ayak vurma ise en kalın sestir.'},
+    {q:'2/4\'lük ölçüde bir ölçüde kaç vuruş (dörtlük) vardır?', o:['1','2','3','4'], a:1, why:'Üstteki 2 sayısı her ölçüde 2 vuruş olduğunu, alttaki 4 ise her vuruşun bir dörtlük olduğunu gösterir.'},
+    {q:'2/4\'lük ölçüde kuvvetli zaman hangisidir?', o:['1. vuruş','2. vuruş','“ve” sayıları','Hiçbiri'], a:0, why:'Her ölçünün ilk vuruşu daha güçlü duyulur; 2/4\'lükte sıra hep kuvvetli – zayıf diye gider.'},
+    {q:'“1 ve 2 ve” diye sayarken bir ölçüde kaç kez vurabiliriz?', o:['2','3','4','8'], a:2, why:'“1 – ve – 2 – ve” dört eşit parçadır; her parçada bir kez vurunca bir ölçüde 4 ses çıkar.'},
+    {q:'Müziğe bedenimizle eşlik ederken en önemli kural hangisidir?', o:['En yüksek sesi çıkarmak','Müziğin temposuna uyup birlikte vurmak','Herkesin farklı hızda çalması','Müziği durdurup sonra çalmak'], a:1, why:'Eşlik, müzikle aynı hızda ve birlikte yapılır; herkes ayrı hızda vurursa ritim dağılır.'},
   ];
   const card=$('#quizCard'); let i=0, res=[];
   function draw(){
@@ -904,7 +914,7 @@ const Game = (()=>{
       const again=el('button','btn','Yeniden Başla'); again.onclick=()=>{ i=0; res=[]; draw(); }; const r=el('div','center-row'); r.style.marginTop='1rem'; r.append(again); card.append(r);
       Audio.fanfare(); setTimeout(()=>sparkle(ban.querySelector('.medal'),18),50); return;
     }
-    const {q,o:opts,a:ans,play}=Q[i];
+    const {q,o:opts,a:ans,play,why}=Q[i];
     card.append(el('div','quiz-q',q));
     if(play){ const pb=el('button','btn sky',ICON_PLAY+'Sesi Dinle'); pb.dataset.primary=''; pb.style.marginBottom='1rem';
       pb.onclick=()=>{ const t=Audio.now+.02; [0,.5,1].forEach(d=>Audio.perc(play,t+d,1,'ui')); }; card.append(pb); }
@@ -912,11 +922,12 @@ const Game = (()=>{
     opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(locked) return; locked=true; const ok=k===ans; res[i]=ok;
         b.classList.add(ok?'ok':'no');
-        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[ans].classList.add('ok'); wrong(b,'Doğrusu yeşil olan!'); }
-        setTimeout(()=>{ i++; Teams.next(); draw(); }, 1600); };
+        const go=()=>{ Audio.stopAll(); i++; Teams.next(); draw(); }, because=()=>foot.replaceWith(whyRow(why,go,i<Q.length-1));
+        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[ans].classList.add('ok'); wrong(b,'Bu sefer olmadı, nedenine bak!'); }
+        because(); };
       o.appendChild(b); });
     card.append(o);
-    card.append(el('p',null,`<span class="sub" style="display:block;margin-top:.9rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`));
+    const foot=el('p',null,`<span class="sub" style="display:block;margin-top:.9rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`); card.append(foot);
   }
   draw();
   const S=['Dört beden perküsyonu sesini birbirinden ayırt edebiliyorum.','2/4\'lük ölçüde “1 ve 2 ve” diye sayarak vurabiliyorum.','Ritim döngüsünde kendi ritim kalıbımı oluşturdum.','Bir müziğe bedensel hareketlerle eşlik edebiliyorum.'];

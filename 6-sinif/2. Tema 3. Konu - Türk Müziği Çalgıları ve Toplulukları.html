@@ -308,7 +308,7 @@
           <div class="exrow" id="famEx"></div>
           <div class="ear">
             <div class="eh">
-              <div class="tx">Kulak Testi: Gizemli tını hangi aileden?<small id="earMsg">Dinleyin, sonra ailesini seçin.</small></div>
+              <div class="tx">Kulak Testi: Gizemli tını hangi aileden?<small id="earMsg">Dinle, sonra ailesini seç.</small></div>
               <span class="pill gold" id="earScore">0 / 0</span>
               <button class="btn gold" id="earBtn"></button>
             </div>
@@ -353,15 +353,15 @@
     <section class="scene" data-scene="2">
       <div class="grid apply">
         <div class="apptop">
-          <div style="min-width:0"><div class="kicker k-rose">Uygulayalım</div><h2 id="appTitle">11. Etkinlik: Bulalım, Yazalım</h2></div>
-          <div class="seg" id="appSeg"><button data-a="11" class="on">11. Etkinlik · Bulalım, Yazalım</button><button data-a="12">12. Etkinlik · Benzer ve Farklı</button></div>
+          <div style="min-width:0"><div class="kicker k-rose">Uygulayalım</div><h2 id="appTitle">Bulalım, Yazalım</h2></div>
+          <div class="seg" id="appSeg"><button data-a="11" class="on">Bulalım, Yazalım</button><button data-a="12">Benzer ve Farklı</button></div>
         </div>
         <div class="appbody">
           <div class="app11" id="app11">
             <div class="card c-plum">
               <div class="rowhead">
-                <div class="sub" style="min-width:0"><b style="color:var(--indigo)">Dijital tablo</b> — Görseldeki çalgının ismini ve topluluğunu bulun.</div>
-                <div class="seg" id="tblSeg"><button data-t="book" class="on">Kitaptaki tablo</button><button data-t="rnd">Rastgele Tablo</button></div>
+                <div class="sub" style="min-width:0"><b style="color:var(--indigo)">Dijital tablo</b> — Görseldeki çalgının ismini ve topluluğunu bul.</div>
+                <div class="seg" id="tblSeg"><button data-t="book" class="on">Hazır Tablo</button><button data-t="rnd">Rastgele Tablo</button></div>
               </div>
               <div class="tbl" id="tbl"></div>
             </div>
@@ -836,16 +836,16 @@ function solo(inst, done, o={}, onStop){
   let quiz=null, right=0, total=0;
   const earRow=$('#earRow');
   FORDER.forEach(f=>{ const b=el('button','fb',`${FICON[f]}${FAMS[f].short}`); b.dataset.f=f;
-    b.onclick=()=>{ if(!quiz){ toast('Önce gizemli tınıyı dinleyin','info'); return; } if(quiz.done || b.classList.contains('no')) return;
+    b.onclick=()=>{ if(!quiz){ toast('Önce gizemli tınıyı dinle','info'); return; } if(quiz.done || b.classList.contains('no')) return;
       const inst=I[quiz.id];
       if(f===inst.fam){ quiz.done=true; b.classList.add('ok'); if(!quiz.miss) right++; total++; stopAllAudio(); correct(b, quiz.miss?'Doğru!':'Süper kulak!');
         $('#earMsg').innerHTML=`Bu bir <b>${inst.name}</b> — ${tagTxt(inst)}.`; showFam(f); $('#earBtn').innerHTML=ICON_PLAY+'Yeni Gizemli Tını'; }
-      else { quiz.miss=true; b.classList.add('no'); wrong(b,'Tekrar dinleyelim!'); }
+      else { quiz.miss=true; b.classList.add('no'); wrong(b,'Bu aileden değil!'); $('#earMsg').innerHTML=`<b>${FAMS[f].short}</b> olsaydı: ${{tel:'Ses çekilince başlar, sonra yavaş yavaş söner.',yay:'Ses kesilmeden uzar gider.',ufl:'Ezgide nefes sesi ve nefes araları duyulur.',vur:'Ezgi değil, vuruş duyarsın.'}[f]} Bir daha dinle.`; }
       $('#earScore').textContent=`${right} / ${total}`; };
     earRow.appendChild(b); });
   soundButton($('#earBtn'),'Gizemli Tını', done=>{
     if(!quiz || quiz.done){ let id; do{ id=pick(INSTR).id; }while(quiz && id===quiz.id); quiz={id, miss:false, done:false};
-      $$('.fb',earRow).forEach(x=>x.classList.remove('ok','no')); $('#earMsg').textContent='Hangi aileden? Sesin nasıl çıktığını düşünün.'; }
+      $$('.fb',earRow).forEach(x=>x.classList.remove('ok','no')); $('#earMsg').textContent='Hangi aileden? Sesin nasıl çıktığını düşün.'; }
     solo(I[quiz.id], ()=>{ done(); $('#earBtn').innerHTML=ICON_PLAY+(quiz.done?'Yeni gizemli tını':'Tekrar dinle'); }, {maxBeats:4, light:false});
   });
   showFam('tel');
@@ -859,7 +859,7 @@ const Studio = (()=>{
   function setGroup(g){ stopAllAudio(); gid=g; const G=GROUPS[g];
     $$('button',seg).forEach(b=>b.classList.toggle('on',b.dataset.g===g));
     $('#grpTitle').textContent=G.name+' Topluluğu'; $('#grpTitle').style.color=G.d;
-    $('#grpSay').innerHTML=`${G.list.length} çalgı · ${G.say}<small>Çalgıya dokunun, kartını açın; “Tınısını Dinle” ile sesini duyun.</small>`;
+    $('#grpSay').innerHTML=`${G.list.length} çalgı · ${G.say}<small>Çalgıya dokun, kartını aç; “Tınısını Dinle” ile sesini duy.</small>`;
     const n=G.list.length, cols=n<=3?3:n<=8?4:5; tiles.style.setProperty('--cols',cols); tiles.style.setProperty('--rows',Math.ceil(n/cols));
     tiles.innerHTML='';
     G.list.forEach(id=>{ const inst=I[id];
@@ -920,7 +920,7 @@ const Apply = (()=>{
   function drawWork(){
     work.innerHTML='';
     if(cur>=rows.length){
-      const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:1.9rem">Tablo Tamamlandı!</h2><p>${rows.length-1} çalgının ismini ve topluluğunu buldunuz${miss?` · ${miss} hatalı deneme`:' · hiç hata yok!'}</p>`);
+      const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:1.9rem">Tablo Tamamlandı!</h2><p>${rows.length-1} çalgının ismini ve topluluğunu buldun${miss?` · ${miss} hatalı deneme`:' · hiç hata yok!'}</p>`);
       const again=el('button','btn','Yeni Rastgele Tablo'); again.onclick=()=>{ $$('#tblSeg button').forEach(x=>x.classList.toggle('on',x.dataset.t==='rnd')); newTable('rnd'); }; ban.append(again); work.append(ban); return; }
     const r=rows[cur], inst=I[r.id];
     const hd=el('div','rowhead',`<div><div class="kicker k-rose">Satır ${cur} / ${rows.length-1}</div><h2>${phase==='name'?'Bu çalgının ismi ne?':'Hangi topluluğa ait?'}</h2></div><span class="pill green">Doğru: ${okN}</span>`);
@@ -932,13 +932,13 @@ const Apply = (()=>{
     if(phase==='name'){
       nameOpts(r.id).forEach(o=>{ const b=el('button','ch',o.name); b.onclick=()=>{ if(b.classList.contains('no')) return;
         if(o.id===r.id){ b.classList.add('ok'); r.name=true; correct(b,'İsim doğru!'); drawTable(); setTimeout(()=>{ phase='grp'; drawWork(); },650); }
-        else { miss++; b.classList.add('no'); wrong(b,'Silüete tekrar bakalım!'); } }; ch.appendChild(b); });
+        else { miss++; b.classList.add('no'); wrong(b,`${o.name}: ${FAMS[o.fam].name}. Şekle bir daha bak!`); } }; ch.appendChild(b); });
     } else {
       GORDER.forEach(g=>{ const b=el('button','ch g',GROUPS[g].name); b.style.cssText=gvars(g); b.onclick=()=>{ if(b.classList.contains('no')) return;
         if(inst.groups.includes(g)){ b.classList.add('ok'); r.grp=g; okN++;
           correct(b, inst.groups.length>1?'Doğru! Davul iki toplulukta da var.':'Topluluk doğru!');
           solo(inst,null,{maxBeats:4}); cur++; phase='name'; drawTable(); setTimeout(()=>{ drawWork(); if(cur>=rows.length){ Audio.fanfare(); sparkle(work,18); } },1100); }
-        else { miss++; b.classList.add('no'); b.style.cssText=''; wrong(b,'Bu toplulukta yok!'); } }; ch.appendChild(b); });
+        else { miss++; b.classList.add('no'); b.style.cssText=''; wrong(b,`${GROUPS[g].name} topluluğunda ${inst.name.toLocaleLowerCase('tr')} yok!`); } }; ch.appendChild(b); });
     }
     work.append(hd,st,view,ch);
   }
@@ -949,7 +949,7 @@ const Apply = (()=>{
   function famsOf(g){ return FORDER.filter(f=>GROUPS[g].list.some(id=>I[id].fam===f)); }
   function buildBoard(){
     board.innerHTML='';
-    const hd=el('div','rowhead',`<div><div class="kicker k-green">Benzer ve Farklı Özellikler Tahtası</div><h2>Dört Topluluğu Yan Yana Karşılaştıralım</h2></div><span class="pill">Kartlara dokunun, açın!</span>`);
+    const hd=el('div','rowhead',`<div><div class="kicker k-green">Benzer ve Farklı Özellikler Tahtası</div><h2>Dört Topluluğu Yan Yana Karşılaştıralım</h2></div><span class="pill">Kartlara dokun, aç!</span>`);
     const B=el('div','board'); B.appendChild(el('div',''));
     GORDER.forEach(g=>{ const h=el('div','bh',`<span>${GROUPS[g].name}</span>`); h.style.cssText=gvars(g); const m=el('button','mini'); h.appendChild(m);
       soundButton(m,'Dinle', done=>{ Audio.begin(()=>{ Bus.emit('note',null); done(); }); const end=playEns(g, Audio.now+.15); Audio.later(()=>stopAllAudio(), msTo(end)+700); }, {stopLabel:'Dur'});
@@ -963,7 +963,7 @@ const Apply = (()=>{
     ROWS.forEach(([lb,fn],ri)=>{ B.appendChild(el('div','bl',lb));
       GORDER.forEach(g=>{ const c=el('button','bc',`${fn(g)}<span class="cv">?</span>`); c.dataset.r=ri; c.dataset.g=g;
         c.onclick=()=>{ if(!c.classList.contains('open')){ c.classList.add('open'); Audio.bell(72+ri*2,null,.5,.07); } }; B.appendChild(c); }); });
-    const ft=el('div','bfoot'); const sum=el('div','bsum','Önce kartları açın; sonra benzerlik ve farklılıkları birlikte bulalım.');
+    const ft=el('div','bfoot'); const sum=el('div','bsum','Önce kartları aç; sonra benzerlik ve farklılıkları birlikte bulalım.');
     const bo=el('button','btn ghost','Tümünü Aç'); bo.onclick=()=>{ $$('.bc',B).forEach(c=>c.classList.add('open')); Audio.success(); };
     const bs=el('button','btn green','Benzerlikler'); const bd=el('button','btn rose','Farklılıklar');
     const clearHi=()=>{ $$('.fd',B).forEach(x=>x.classList.remove('hs','hd')); $$('.bc',B).forEach(c=>c.classList.remove('same','diff')); };
@@ -978,7 +978,7 @@ const Apply = (()=>{
   }
   $$('#appSeg button').forEach(b=>b.onclick=()=>{ stopAllAudio(); $$('#appSeg button').forEach(x=>x.classList.toggle('on',x===b));
     const is11=b.dataset.a==='11'; $('#app11').classList.toggle('hidden',!is11); $('#app12').classList.toggle('hidden',is11);
-    $('#appTitle').textContent=is11?'11. Etkinlik: Bulalım, Yazalım':'12. Etkinlik: Kültürel Mirastan Örnekler'; });
+    $('#appTitle').textContent=is11?'Bulalım, Yazalım':'Kültürel Mirastan Örnekler'; });
   newTable('book'); buildBoard();
   return { newTable };
 })();
@@ -1004,19 +1004,19 @@ const Game = (()=>{
     let selId=null, left=pool.length;
     arena.innerHTML='';
     const h=header('Topluluğunu Bul!',' · her doğru yerleştirme +1');
-    const q=el('div','gq','Bir çalgıya dokunun (tınısı çalar), sonra <b>ait olduğu topluluk kutusuna</b> dokunun!');
+    const q=el('div','gq','Bir çalgıya dokun (tınısı çalar), sonra <b>ait olduğu topluluk kutusuna</b> dokun!');
     const tray=el('div','tray'), bins=el('div','bins');
     pool.forEach(id=>{ const c=el('button','chip',`<div class="cv">${isvg(id)}</div>${I[id].name}`); c.dataset.id=id;
       c.onclick=()=>{ $$('.chip',tray).forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); selId=id; arena.classList.add('armed'); solo(I[id],null,{maxBeats:2,light:false}); };
       tray.appendChild(c); });
     GORDER.forEach(g=>{ const b=el('button','bin',`<div class="bt">${GROUPS[g].name}</div><div class="bi"></div>`); b.style.cssText=gvars(g);
-      b.onclick=()=>{ if(!selId){ toast('Önce bir çalgı seçin','info'); return; }
+      b.onclick=()=>{ if(!selId){ toast('Önce bir çalgı seç','info'); return; }
         const inst=I[selId], chip=$(`.chip[data-id="${selId}"]`,tray);
         if(inst.groups.includes(g)){ chip.remove(); b.querySelector('.bi').appendChild(el('span','pc',`${isvg(selId)}${inst.name}`));
           Teams.award(1); correct(b, inst.groups.length>1?`Doğru! ${inst.name} iki toplulukta da var. +1`:'Doğru topluluk! +1'); selId=null; arena.classList.remove('armed'); left--;
           if(left===0){ tray.innerHTML='<span class="empty-msg">Tüm çalgılar yerleşti! 🎉</span>'; setTimeout(()=>{ if(my!==tok) return; Audio.fanfare(); toast('Tur tamam!','ok',1500); },700); }
           setTimeout(()=>{ if(my===tok) Teams.next(); },800); }
-        else { wrong(b,`${inst.name} bu toplulukta değil!`); Teams.next(); } };
+        else { wrong(b,`${inst.name} bu toplulukta yok. Nerede çalındığını düşün!`); Teams.next(); } };
       bins.appendChild(b); });
     const row=el('div','center-row'); row.append(nextBtn());
     arena.append(h,q,tray,bins,row);
@@ -1033,7 +1033,7 @@ const Game = (()=>{
     let tries=0, done=false;
     arena.innerHTML='';
     const h=header(belongs?'Hangisi bu topluluktan?':'Hangisi bu topluluktan değil?',' · ilk denemede +2, sonra +1');
-    const q=el('div','gq',`<span class="gp" style="${gvars(g)};font-size:max(var(--fs-min),1.2rem)">${G.name}</span>&nbsp; ${belongs?'Aşağıdaki çalgılardan hangisi <b>bu topluluğa aittir</b>?':'Bu topluluğa <b>ait olmayan</b> yabancı çalgıyı bulun!'}`);
+    const q=el('div','gq',`<span class="gp" style="${gvars(g)};font-size:max(var(--fs-min),1.2rem)">${G.name}</span>&nbsp; ${belongs?'Aşağıdaki çalgılardan hangisi <b>bu topluluğa aittir</b>?':'Bu topluluğa <b>ait olmayan</b> yabancı çalgıyı bul!'}`);
     const box=el('div','oopts');
     opts.forEach((id,k)=>{ const inst=I[id], b=el('button','oo',`<div class="ov">${isvg(id)}</div><div class="on2"><span class="lt">${'ABCD'[k]}</span><b>${inst.name}</b></div><span class="tg">${FAMS[inst.fam].name}</span>`); b.dataset.id=id;
       const lb=el('span','mini',ICON_PLAY+'Dinle'); b.appendChild(lb);
@@ -1041,7 +1041,7 @@ const Game = (()=>{
       b.onclick=()=>{ if(done||b.classList.contains('bad')) return;
         if(id===target){ done=true; b.classList.add('ok'); stopAllAudio(); Teams.award(tries===0?2:1); correct(b, tries===0?'Çalgı uzmanı! +2':'Doğru! +1');
           $$('.oo',box).forEach(x=>{ x.querySelector('.tg').textContent=tagTxt(I[x.dataset.id]); }); setTimeout(()=>{ if(my===tok) Teams.next(); },900); }
-        else { tries++; b.classList.add('bad'); b.querySelector('.tg').textContent=tagTxt(inst); wrong(b, belongs?'Bu çalgı başka bir topluluğun!':'Bu çalgı bu topluluğa ait!'); Teams.next(); } };
+        else { tries++; b.classList.add('bad'); b.querySelector('.tg').textContent=tagTxt(inst); wrong(b, belongs?`${inst.name}: ${grpLabel(inst)}`:`${inst.name} bu topluluğun çalgısı!`); Teams.next(); } };
       box.appendChild(b); });
     const row=el('div','center-row'); const all=el('button','btn rose'); all.dataset.primary='';
     soundButton(all,'Seçenekleri Sırayla Dinle', d=>{ Audio.begin(()=>{ $$('.oo',box).forEach(x=>x.classList.remove('hl')); Bus.emit('note',null); d(); });
@@ -1070,7 +1070,7 @@ const Game = (()=>{
     card.innerHTML='';
     const hd=el('div','rowhead',`<div><div class="kicker">Çalgı Uzmanı Çıkış Kartı</div><h2>Silüet – Ad – Tür – Topluluk Eşleştir!</h2></div>`);
     const r=el('div','center-row'); r.append(el('span','pill green',`<span id="mFound">${found}</span> / 12 eşleşme`)); const nb=el('button','btn ghost','Yeni Kartlar'); nb.onclick=deal; r.append(nb); hd.append(r);
-    card.append(hd, el('div','sub','Önce soldan bir çalgı silüetine, sonra ona ait <b>adı</b>, <b>türü</b> ve <b>topluluğu</b> gösteren kartlara dokunun. Cevaplayan takım puan alır!'));
+    card.append(hd, el('div','sub','Önce soldan bir çalgı silüetine, sonra ona ait <b>adı</b>, <b>türü</b> ve <b>topluluğu</b> gösteren kartlara dokun. Cevaplayan takım puan alır!'));
     const X=el('div','xm'); ['Silüet','Çalgının adı','Türü','Topluluğu'].forEach(t=>X.appendChild(el('div','xh',t)));
     const cols={ name:shuffle(rows.map(r=>r.name)), fam:shuffle(rows.map(r=>r.fam)), grp:shuffle(rows.map(r=>r.grp)) };
     for(let k=0;k<4;k++){
@@ -1080,7 +1080,7 @@ const Game = (()=>{
       FIELDS.forEach(f=>{ const v=cols[f][k];
         const lbl = f==='name'?I[v].name : f==='fam'?FICON[v]+FAMS[v].name : GROUPS[v].name;
         const c=el('button','xc'+(f==='grp'?' g':''),lbl); if(f==='grp') c.style.cssText=gvars(v); c.dataset.f=f; c.dataset.v=v;
-        c.onclick=()=>{ if(sel<0){ toast('Önce soldan bir silüet seçin','info'); return; }
+        c.onclick=()=>{ if(sel<0){ toast('Önce soldan bir silüet seç','info'); return; }
           const R=rows[sel];
           if(R.got[f]){ toast('Bu satırın o bilgisi zaten bulundu','info'); return; }
           if(R[f]===v){ R.got[f]=true; c.classList.add('used'); c.insertAdjacentHTML('beforeend',`<span class="rn">${sel+1}</span>`); found++; $('#mFound').textContent=found;
@@ -1088,7 +1088,7 @@ const Game = (()=>{
             Teams.award(1); correct(c,'Eşleşti! +1'); Teams.next();
             if(Object.keys(R.got).length===3){ sx.classList.add('done'); sx.classList.remove('sel'); sel=-1; sparkle(sx,10); }
             if(found===12) setTimeout(finish,700); }
-          else { miss++; wrong(c,'Bu kart o çalgıya ait değil!'); Teams.next(); } };
+          else { miss++; wrong(c, f==='name'?'Bu ad o şeklin değil: Teline, yayına, borusuna bak!':f==='fam'?'Sesin nasıl çıktığını düşün: tel mi, yay mı, nefes mi, vuruş mu?':'Bu çalgıyı düğünde mi, konserde mi, törende mi duyarsın?'); Teams.next(); } };
         X.appendChild(c); });
     }
     card.append(X);
@@ -1097,7 +1097,7 @@ const Game = (()=>{
     const n = miss===0?3:miss<=3?2:1; stars(n);
     $('#medalTxt').textContent=['','Çalgı Gezgini','Usta Çalgıcı','Altın Çalgı Uzmanı'][n]+' rozeti kazanıldı!'; $('#medalSub').textContent=`${miss} hatalı deneme · ${n} yıldız`;
     card.innerHTML='';
-    const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2rem">Çalgı Uzmanı Oldunuz!</h2><p>Çalgıları ses üretim biçimlerine göre telli, yaylı, üflemeli ve vurmalı diye ayırdık; THM, TSM, Tasavvuf ve Askerî müzik topluluklarına yerleştirdik.</p>`);
+    const ban=el('div','done-banner',`<div class="medal">${ICON_STAR('#fff')}</div><h2 style="font-size:2rem">Çalgı Uzmanı Oldun!</h2><p>Çalgıları ses üretim biçimlerine göre telli, yaylı, üflemeli ve vurmalı diye ayırdık; THM, TSM, Tasavvuf ve Askerî müzik topluluklarına yerleştirdik.</p>`);
     const again=el('button','btn','Yeni Kartlarla Oyna'); again.onclick=deal; ban.append(again); card.append(ban);
     Audio.fanfare(); setTimeout(()=>sparkle(ban.querySelector('.medal'),18),50);
   }

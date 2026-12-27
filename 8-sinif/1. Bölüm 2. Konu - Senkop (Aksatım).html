@@ -93,6 +93,7 @@
 .opt.ok{background:var(--green-s);border-color:var(--green);box-shadow:none} .opt.ok .no{background:var(--green)}
 .opt.bad{background:var(--err-s);border-color:var(--err);box-shadow:none} .opt.bad .no{background:var(--err)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .qprog{display:flex;gap:.35rem;align-items:center}
@@ -153,7 +154,7 @@
           <div class="tk-l">
             <div class="kicker k-gold">Düşünelim – Bulalım</div>
             <h2>Bazı Ritimlere Neden Zor Eşlik Ederiz?</h2>
-            <p>Yürürken adımlarınızla bir ritmi birlikte duyalım.</p>
+            <p>Yürürken adımlarımızla bir ritmi birlikte duyalım.</p>
           </div>
           <div class="qs">
             <div class="qbox"><span class="qm">?</span><div class="big-q">Bazı ritimlere kolayca eşlik ederken bazılarında neden zorlanırız?</div></div>
@@ -191,7 +192,7 @@
         </div>
         <div class="card c-rose">
           <div><div class="kicker k-rose">Tanım</div><h2>Senkop Nasıl Oluşur?</h2></div>
-          <div class="defn">Zayıf zamanla başlayıp kuvvetli bir vuruşla devam eden ve tekrar zayıf zamanla biten ritim aksamasına <b>senkop</b> denir.</div>
+          <div class="defn">Zayıf zamanda başlayan sesin kuvvetli zamana uzayıp vurguyu kaydırmasına <b>senkop</b> denir. Merdivende bir basamağı boş bulmak gibi: Ayağın kuvvetli zamana iner, ama orada yeni bir vuruş yoktur.</div>
           <div class="stepl" id="stepl">
             <button class="stp" data-k="0"><span class="no">1</span><div><b>Zayıf Zamanda Başla</b><span class="d">Ses, vurgusuz bir zamanda girer.</span></div></button>
             <button class="stp" data-k="1"><span class="no">2</span><div><b>Kuvvetli Zamana Uzat</b><span class="d">Uzatma bağı sesi kuvvetli zamanın üzerine taşır.</span></div></button>
@@ -207,12 +208,12 @@
         <div class="card c-green">
           <div class="rowhead">
             <div><div class="kicker k-green">Nota Üzerinde</div><h2>Güçlü Vuruş Hangi Notaya Kaydı?</h2>
-              <div class="sub">Uzatma bağıyla kuvvetli zamana taşınan, vurgunun yer değiştirdiği notaya dokunun.</div></div>
+              <div class="sub">Uzatma bağıyla kuvvetli zamana taşınan, vurgunun yer değiştirdiği notaya dokun.</div></div>
             <div class="prog" id="aProg"></div>
           </div>
           <div class="svgbox inset" id="aBox"></div>
           <div class="rowfoot">
-            <div class="say" id="aSay" style="font-size:max(var(--fs-min),1.1rem)">Önce ritmi dinleyin, sonra kayan notayı bulun.</div>
+            <div class="say" id="aSay" style="font-size:max(var(--fs-min),1.1rem)">Önce ritmi dinle, sonra kayan notayı bul.</div>
             <button class="btn ghost" id="aNext" disabled>Sonraki Kalıp →</button>
             <button class="btn green" id="aListen" data-primary></button>
           </div>
@@ -420,8 +421,8 @@ const Apply=(()=>{
   function load(){ got=false; const p=P[order[r]];
     st=strip(box,p,{under:p.on.map((_,i)=>PADS[i%3][0]),pick:(i,g)=>{ if(got) return; const sp=syncOf(p);
       if(sp[i]){ got=true; st.mark(i,'ok'); correct(g,'Doğru! Vurgu buraya kaydı'); say.textContent='Bu nota zayıf zamanda başlıyor ve kuvvetli zamana uzanıyor: senkop!'; nextB.disabled=false; prog(); }
-      else { st.mark(i,'bad'); wrong(g,'Bu nota zamanın üzerinde: tekrar dinle!'); setTimeout(()=>st.mark(i,''),700); } }});
-    say.textContent='Önce ritmi dinleyin, sonra kayan notayı bulun.'; nextB.disabled=true; nextB.textContent=r<2?'Sonraki Kalıp →':'Baştan Başla ↺'; prog(); stars(0); $('#aMedal').textContent='Kalıbı vur, yıldız topla!'; }
+      else { st.mark(i,'bad'); wrong(g,'Bu nota zamanın tam üzerinde. Ara vuruşta başlayanı ara!'); setTimeout(()=>st.mark(i,''),700); } }});
+    say.textContent='Önce ritmi dinle, sonra kayan notayı bul.'; nextB.disabled=true; nextB.textContent=r<2?'Sonraki Kalıp →':'Baştan Başla ↺'; prog(); stars(0); $('#aMedal').textContent='Kalıbı vur, yıldız topla!'; }
   nextB.onclick=()=>{ stopAllAudio(); if(r<2) r++; else { r=0; order=shuffle(order); } load(); };
   soundButton($('#aListen'),'Ritmi Dinle',d=>{ Audio.begin(()=>{ st.clear(); d(); }); endAt(playPat(P[order[r]],{loops:2,hit:(i,l,x)=>{ st.lit(i,true); Audio.later(()=>st.lit(i,false),x.sl*P[order[r]].ln[i]*900); }})); });
   /* Pedler */
@@ -457,7 +458,7 @@ const Game=(()=>{
   Bus.on('turn',()=>{ const t=$('#gTurn'); if(t) t.innerHTML=turnTxt()+(t.dataset.x||''); });
   function next(){ stopAllAudio(); qn++;
     let key; do{ key=pick(Math.random()<.6?SYNC_BANK:FLAT_BANK); }while(key===last); last=key;
-    const p=P[key], sp=syncOf(p), isSync=sp.some(Boolean), box=el('div','svgbox inset'), why=el('div','why',''), gq=el('div','gq','Dinlediğiniz ritim <b>düz</b> mü, <b>senkoplu</b> mu?');
+    const p=P[key], sp=syncOf(p), isSync=sp.some(Boolean), box=el('div','svgbox inset'), why=el('div','why',''), gq=el('div','gq','Dinlediğin ritim <b>düz</b> mü, <b>senkoplu</b> mu?');
     let st=strip(box,p,{hide:true}), tries=0, done=false, fin=false;
     const reveal=pickable=>{ st=strip(box,p,{pick:pickable}); };
     const snd=el('button','btn rose'); snd.dataset.primary='';
@@ -483,18 +484,18 @@ const Game=(()=>{
 /* ---------- 5) PEKİŞTİR: çıkış testi ve özet ---------- */
 const Review=(function review(){
   const POOL=[
-    {q:'Senkop nedir?', a:'Zayıf zamanla başlayıp kuvvetli vuruşla devam eden ritim aksaması', o:['Bir ezginin hızının giderek artması','Ölçüdeki tüm vuruşların aynı güçte çalınması','Eserin baştan tekrar edilmesi']},
-    {q:'4/4\'lük ölçüde zamanların güç sırası hangisidir?', a:'Kuvvetli – Zayıf – Yarı Kuvvetli – Zayıf', o:['Kuvvetli – Yarı Kuvvetli – Zayıf – Zayıf','Zayıf – Kuvvetli – Zayıf – Yarı Kuvvetli','Yarı Kuvvetli – Zayıf – Kuvvetli – Zayıf']},
-    {q:'Uzatma bağı ne işe yarar?', a:'İki notanın sürelerini birleştirip sesi uzatır', o:['Notayı daha tiz çalar','Notanın sesini kısaltır','Eserin bittiğini gösterir']},
-    {q:'Senkopta zayıf zamanda başlayan ses kuvvetli zamanda ne yapar?', a:'Yeniden vurulmadan uzamaya devam eder', o:['Yeniden güçlü vurulur','Susar','Hızlanır']},
-    {q:'Senkoplu ritimde vurgu nerede duyulur?', a:'Zayıf zamanda başlayan notada', o:['Her zaman 1. zamanda','Hiçbir yerde','Yalnızca ölçünün sonunda']},
-    {q:'Düz ritimde sesler nasıl gelir?', a:'Zamanların üzerine düzenli gelir', o:['Zayıf zamandan kuvvetli zamana uzar','Hiç vurgu taşımaz','Sürekli kayar']},
-    {q:'Bir ezgide senkop olup olmadığını anlamak için neye bakarız?', a:'Zayıf zamanda başlayan sesin kuvvetli zamana uzanıp uzanmadığına', o:['Notaların kaç tane olduğuna','Ezginin kaç ölçü sürdüğüne','Ezginin tiz ya da pes olduğuna']},
-    {q:'Yürürken adımlarımız vuruşlarla çakışmıyorsa ne söyleyebiliriz?', a:'Ritimde aksama (senkop) olabilir', o:['Ritim her zaman düzgündür','Eser bitmiştir','Ölçü değişmiştir']},
-    {q:'Gösterilen ritimde senkop var mı?', vis:'duz', a:'Hayır, düz bir ritim', o:['Evet, 2. nota senkoplu','Evet, son nota senkoplu']},
-    {q:'Gösterilen ritimde senkop var mı?', vis:'s2', a:'Evet, senkop içeriyor', o:['Hayır, düz bir ritim']},
-    {q:'Gösterilen ritimde vurgusu kaymış nota hangisidir?', vis:'s1', a:'2. nota', o:['1. nota','3. nota']},
-    {q:'Gösterilen ritimde vurgusu kaymış nota hangisidir?', vis:'s3', a:'3. nota', o:['1. nota','2. nota','4. nota']},
+    {q:'Senkop nedir?', a:'Zayıf zamanla başlayıp kuvvetli vuruşla devam eden ritim aksaması', o:['Bir ezginin hızının giderek artması','Ölçüdeki tüm vuruşların aynı güçte çalınması','Eserin baştan tekrar edilmesi'], n:'Hız ve ölçü değişmez, yalnızca vurgunun yeri kayar. Senkop bir hata değil, bestecinin bilerek kurduğu sürprizdir.'},
+    {q:'4/4\'lük ölçüde zamanların güç sırası hangisidir?', a:'Kuvvetli – Zayıf – Yarı Kuvvetli – Zayıf', o:['Kuvvetli – Yarı Kuvvetli – Zayıf – Zayıf','Zayıf – Kuvvetli – Zayıf – Yarı Kuvvetli','Yarı Kuvvetli – Zayıf – Kuvvetli – Zayıf'], n:'En güçlü vuruş ölçünün başıdır. Üçüncü zaman ikinci bir dayanak gibi ondan biraz hafiftir; aradakiler zayıftır.'},
+    {q:'Uzatma bağı ne işe yarar?', a:'İki notanın sürelerini birleştirip sesi uzatır', o:['Notayı daha tiz çalar','Notanın sesini kısaltır','Eserin bittiğini gösterir'], n:'İki nota bağlanınca tek ses gibi çalınır, ikincisine yeniden vurulmaz. Tizliği notanın dizekteki yeri belirler.'},
+    {q:'Senkopta zayıf zamanda başlayan ses kuvvetli zamanda ne yapar?', a:'Yeniden vurulmadan uzamaya devam eder', o:['Yeniden güçlü vurulur','Susar','Hızlanır'], n:'Yeniden vurulsaydı vurgu yerine otururdu. Ses uzadığı için kuvvetli zaman boş kalır, aksama buradan doğar.'},
+    {q:'Senkoplu ritimde vurgu nerede duyulur?', a:'Zayıf zamanda başlayan notada', o:['Her zaman 1. zamanda','Hiçbir yerde','Yalnızca ölçünün sonunda'], n:'Kulak vurguyu kuvvetli zamanda bekler. Ses erken girip uzayınca vurguyu yanında götürür.'},
+    {q:'Düz ritimde sesler nasıl gelir?', a:'Zamanların üzerine düzenli gelir', o:['Zayıf zamandan kuvvetli zamana uzar','Hiç vurgu taşımaz','Sürekli kayar'], n:'Ayağın yere her değdiğinde bir ses duyarsın. Senkopta ses, adımların arasından girer.'},
+    {q:'Bir ezgide senkop olup olmadığını anlamak için neye bakarız?', a:'Zayıf zamanda başlayan sesin kuvvetli zamana uzanıp uzanmadığına', o:['Notaların kaç tane olduğuna','Ezginin kaç ölçü sürdüğüne','Ezginin tiz ya da pes olduğuna'], n:'Az notalı bir ritim de senkoplu olabilir. Önemli olan sesin nerede başlayıp nereye uzadığıdır.'},
+    {q:'Yürürken adımlarımız vuruşlarla çakışmıyorsa ne söyleyebiliriz?', a:'Ritimde aksama (senkop) olabilir', o:['Ritim her zaman düzgündür','Eser bitmiştir','Ölçü değişmiştir'], n:'Adımların sabit nabzı gösterir. Ses iki adımın arasından giriyorsa vurgu kaymış olabilir.'},
+    {q:'Gösterilen ritimde senkop var mı?', vis:'duz', a:'Hayır, düz bir ritim', o:['Evet, 2. nota senkoplu','Evet, son nota senkoplu'], n:'Her ses bir zamanın tam üzerinde başlıyor. Kuvvetli zamanların hiçbiri boş kalmıyor.'},
+    {q:'Gösterilen ritimde senkop var mı?', vis:'s2', a:'Evet, senkop içeriyor', o:['Hayır, düz bir ritim'], n:'Bir ses zamanın arasında başlayıp kuvvetli zamanın üzerinden geçiyor. Orada yeni vuruş duyulmuyor.'},
+    {q:'Gösterilen ritimde vurgusu kaymış nota hangisidir?', vis:'s1', a:'2. nota', o:['1. nota','3. nota'], n:'2. nota zayıf zamanda başlıyor ve bağla 3. zamana uzuyor. Vurguyu bu yüzden o taşıyor.'},
+    {q:'Gösterilen ritimde vurgusu kaymış nota hangisidir?', vis:'s3', a:'3. nota', o:['1. nota','2. nota','4. nota'], n:'3. nota ara vuruşta başlayıp kuvvetli zamanın üzerine uzuyor. Öteki notalar yerli yerinde.'},
   ];
   const card=$('#quizCard'), LEN=8; let qs,i,okN,res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#F0B429':'#EEDDBB')).join('');
@@ -510,7 +511,8 @@ const Review=(function review(){
     const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(res[i]!=null) return; const ok=t===q.a; res[i]=ok?1:0;
-        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu: '+q.a); }
+        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b, q.a.length<40 ? 'Doğrusu: '+q.a : 'Doğrusu işaretli; nedenini oku'); }
+        why.textContent=q.n;
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     if(q.opts.length<4) o.style.gridTemplateColumns=`repeat(${q.opts.length},1fr)`;

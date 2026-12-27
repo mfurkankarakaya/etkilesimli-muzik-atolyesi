@@ -209,6 +209,10 @@
   .arena .opt{padding:1px 8px;min-height:32px} .arena .opt svg{max-height:22px}
   .vrow{grid-template-columns:40px minmax(0,1fr) 74px;gap:8px;padding:3px 8px 3px 4px} .vrow .gb{min-height:44px;border-radius:7px}
 }
+/* Çıkış sorusunda "neden" açıklaması ve sıradaki soru düğmesi */
+.whyrow{display:flex;align-items:center;gap:.8rem;flex:none;margin-top:.7rem;padding:.55rem .6rem .55rem .9rem;border-radius:var(--r-sm);background:var(--gold-s);border:1px solid var(--gold-e)}
+.whyrow p{flex:1;min-width:0;margin:0;font-size:max(var(--fs-min),1.08rem);font-weight:600;line-height:1.35;color:var(--ink)}
+.whyrow .btn{flex:none}
 </style>
 </head>
 <body>
@@ -255,7 +259,7 @@
             <p>Elimizle vuruşu gösterip tartımları dinleyelim.</p>
           </div>
           <div class="qs">
-            <div class="qbox"><span class="qm">?</span><div class="big-q">Kalbimizin atışı ya da adımlarımız gibi düzenli tekrar eden vuruşlar fark ediyor musunuz?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">Kalbimizin atışı ya da adımlarımız gibi düzenli tekrar eden vuruşlar fark ediyor musun?</div></div>
             <div class="qbox"><span class="qm">?</span><div class="big-q">Bir vuruşun içine iki eşit ses sığdırabilir miyiz?</div></div>
         </div>
         </div>
@@ -300,7 +304,7 @@
 
         <div class="card c-plum flexcard">
           <div class="kicker">Dinle ve Taklit Et</div>
-          <h3>Karta Dokunun, Elinizle Vurup Söyleyin</h3>
+          <h3>Karta Dokun, Elinle Vurup Söyle</h3>
           <div class="lisgrid" id="lisgrid"></div>
           <div class="tip" style="margin-top:auto">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
@@ -316,7 +320,7 @@
         <div class="card c-sky">
           <div class="kicker k-sky">Nota ve Sus Değerleri</div>
           <h2>Kim Kaç Vuruş Sürer?</h2>
-          <p>Satırlara dokunun, değerleri dinleyin.</p>
+          <p>Satırlara dokun, değerleri dinle.</p>
           <div class="vlist" id="vlist"></div>
         </div>
         <div class="card c-gold">
@@ -350,7 +354,7 @@
             <div>
               <div class="kicker">Ölçü Atölyesi</div>
               <h2 style="margin:0">2/4'lük Ölçüleri Dolduralım</h2>
-              <p class="sub">Bir ölçü seçin, alttaki kartlara dokunun. Her ölçü tam <b style="color:var(--ink)">2 vuruş</b> olmalı. Yerleşen bir kartı silmek için üstüne dokunun.</p>
+              <p class="sub">Bir ölçü seç, alttaki kartlara dokun. Her ölçü tam <b style="color:var(--ink)">2 vuruş</b> olmalı. Yerleşen bir kartı silmek için üstüne dokun.</p>
             </div>
             <div class="counter" id="counter"><i>1</i><i class="v">ve</i><i>2</i><i class="v">ve</i></div>
           </div>
@@ -408,7 +412,7 @@
         <div class="card c-green">
           <div class="kicker k-green">Öz Değerlendirme</div>
           <h2>Kendimizi Değerlendirelim</h2>
-          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları sayıp ilgili kutuya dokunun.</p>
+          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları say, ilgili kutuya dokun.</p>
           <div id="selfRows"></div>
         </div>
       </div>
@@ -652,7 +656,7 @@ const Work = (()=>{
     if(Rhythm.playing) stopAllAudio();
     const m=M[active], sm=sumOf(m), v=TOK[k].v;
     if(sm+v>2+1e-6){
-      wrong(measEl(active), sm>=2-1e-6 ? 'Bu ölçü dolu! Başka bir ölçüye dokunun.' : `Sığmaz! Bu ölçüde ${fmt(2-sm)} vuruşluk yer kaldı.`);
+      wrong(measEl(active), sm>=2-1e-6 ? 'Bu ölçü dolu! Başka bir ölçüye dokun.' : `Sığmaz! Bu ölçüde ${fmt(2-sm)} vuruşluk yer kaldı.`);
       return;
     }
     m.push(k); Rhythm.preview(k);
@@ -771,7 +775,7 @@ const Game = (()=>{
       while(list.length<4){ const c=[[...pick(LIB)],[...pick(LIB)]], kk=keyOf(c); if(!seen.has(kk)){ seen.add(kk); list.push(c); } }
       list.splice(0,list.length,...shuffle(list));
       arena.innerHTML='';
-      arena.append(el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="found">Dinleyin: çalınan 2 ölçülük tartım hangisi? İlk denemede <b style="color:var(--ink)">+2</b>, sonra <b style="color:var(--ink)">+1</b> puan.</span>`));
+      arena.append(el('div','round-info',`<span class="pill">Soru ${qn}</span><span class="found">Dinle: çalınan 2 ölçülük tartım hangisi? İlk denemede <b style="color:var(--ink)">+2</b>, sonra <b style="color:var(--ink)">+1</b> puan.</span>`));
       const row=el('div','center-row'); const play=el('button','btn xl rose'); play.dataset.primary='';
       const nb=el('button','btn ghost xl','Yeni Soru →'); nb.onclick=()=>{ Teams.next(); ask(); }; row.append(play,nb); arena.append(row);
       soundButton(play,'Tartımı Çal', d=>Rhythm.play(answer,{onDone:d}));
@@ -783,7 +787,7 @@ const Game = (()=>{
           if(done || b.classList.contains('no')) return;
           if(p===answer){ b.classList.add('ok'); done=true; Teams.award(tries===0?2:1); correct(b, tries===0?'İlk denemede! +2':'Doğru! +1');
             setTimeout(()=>Rhythm.play(answer,{onTick:(bt,data)=>trackStrip(st,bt,data), onDone:()=>clearNow(st)}),600); }
-          else { b.classList.add('no'); tries++; wrong(b,'Tekrar dinleyin!'); Teams.next(); }
+          else { b.classList.add('no'); tries++; wrong(b,'Tekrar dinle!'); Teams.next(); }
         };
         og.appendChild(b);
       });
@@ -794,10 +798,24 @@ const Game = (()=>{
   return { start(){ mode==='fill'?fill.start():ear.start(); }, started:false };
 })();
 
+/* Cevaptan sonra 1 cümlelik "neden" gösterir; sıradaki soruya öğretmen ya da öğrenci düğmeyle geçer (Boşluk tuşu da çalışır). */
+const whyRow = (txt, next, more) => {
+  const r=el('div','whyrow',`<p><b>Neden?</b> ${txt}</p>`), b=el('button','btn',more?'Sıradaki Soru →':'Sonucu Gör →');
+  $$('.scene.on [data-primary]').forEach(x=>x.removeAttribute('data-primary')); b.dataset.primary=''; b.onclick=next; r.append(b); return r;
+};
+
 /* ---------- 5) PEKİŞTİR ---------- */
 (function review(){
   const G=(k,h='3.4rem')=>glyphSVG(k,h);
   const SEQ=s=>s.map(k=>G(k,'3rem')).join(' ');
+  const WHY=[
+    'Dörtlük nota, elin bir kez inip kalkması kadar, yani 1 vuruş sürer; yarım vuruş süren nota sekizliktir.',
+    'Bir sekizlik yarım vuruş sürer; iki yarım vuruş birleşince dörtlüğün 1 vuruşu tamamlanır.',
+    'Üstteki 2 bir ölçüde kaç vuruş olduğunu, alttaki 4 ise her vuruşun bir dörtlük olduğunu gösterir.',
+    'Sekizlik sus, tek çengelli küçük işarettir ve yarım vuruş susturur; kıvrımlı uzun işaret ise dörtlük sustur.',
+    'İki sekizlik 1 vuruş, dörtlük sus da 1 vuruştur; toplam tam 2 vuruş eder, öteki seçenekler ise eksik ya da fazladır.',
+    'Sus da bir süredir: ses kesilir ama vuruş sürer; saymazsak sonraki notaya yanlış yerde gireriz.',
+  ];
   const Q=[
     [`Dörtlük nota kaç vuruş sürer? ${G('q','3.6rem')}`,['Yarım vuruş','1 vuruş','2 vuruş','4 vuruş'],1],
     [`Bir dörtlük nota kaç sekizlik notaya eşittir?`,['1 sekizlik','2 sekizlik','3 sekizlik','4 sekizlik'],1],
@@ -824,11 +842,12 @@ const Game = (()=>{
     opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(locked) return; locked=true; const ok=k===ans; res[i]=ok;
         b.classList.add(ok?'ok':'no');
-        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[ans].classList.add('ok'); wrong(b,'Doğrusu yeşil olan!'); }
-        setTimeout(()=>{ i++; Teams.next(); draw(); }, 1600); };
+        const go=()=>{ Audio.stopAll(); i++; Teams.next(); draw(); }, because=()=>foot.replaceWith(whyRow(WHY[i],go,i<Q.length-1));
+        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); setTimeout(go,1600); }
+        else { o.children[ans].classList.add('ok'); wrong(b,'Bu sefer olmadı, nedenine bak!'); because(); } };
       o.appendChild(b); });
     card.append(o);
-    card.append(el('p',null,`<span class="sub" style="display:block;margin-top:.9rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`));
+    const foot=el('p',null,`<span class="sub" style="display:block;margin-top:.9rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`); card.append(foot);
   }
   draw();
   const S=['Dörtlük ve sekizlik notayı tanıyabiliyorum.','Dörtlük ve sekizlik sus işaretlerini tanıyabiliyorum.','Bir vuruşu elimin inişi ve kalkışıyla gösterebiliyorum.','2/4\'lük bir ölçüyü doğru değerlerle doldurabiliyorum.'];

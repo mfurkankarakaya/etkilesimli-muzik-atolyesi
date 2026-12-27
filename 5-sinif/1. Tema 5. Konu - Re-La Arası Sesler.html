@@ -164,6 +164,10 @@ svg text{font-family:var(--font);font-weight:700}
   .idrow{grid-template-columns:36px minmax(0,1fr) 54px;gap:7px;padding:3px 7px}
   .idrow .nm{height:24px;border-radius:7px} .idrow svg{height:26px}
 }
+/* Çıkış sorusunda "neden" açıklaması ve sıradaki soru düğmesi */
+.whyrow{display:flex;align-items:center;gap:.8rem;flex:none;margin-top:.7rem;padding:.55rem .6rem .55rem .9rem;border-radius:var(--r-sm);background:var(--gold-s);border:1px solid var(--gold-e)}
+.whyrow p{flex:1;min-width:0;margin:0;font-size:max(var(--fs-min),1.08rem);font-weight:600;line-height:1.35;color:var(--ink)}
+.whyrow .btn{flex:none}
 </style>
 </head>
 <body>
@@ -210,7 +214,7 @@ svg text{font-family:var(--font);font-weight:700}
             <p>Önce dizeği tanıyalım, sonra sesimizi ısıtalım.</p>
           </div>
           <div class="qs">
-            <div class="qbox"><span class="qm">?</span><div class="big-q">Elinizi yana çevirin: 5 parmağınız ve aralarındaki boşluklar neye benziyor?</div></div>
+            <div class="qbox"><span class="qm">?</span><div class="big-q">Elini yana çevir: 5 parmağın ve aralarındaki boşluklar neye benziyor?</div></div>
             <div class="qbox"><span class="qm">?</span><div class="big-q">Dizekte kaç çizgi, kaç aralık vardır? Çizgileri hangi yönden sayarız?</div></div>
         </div>
         </div>
@@ -222,7 +226,7 @@ svg text{font-family:var(--font);font-weight:700}
           </div>
           <div class="svgbox" id="countBox"></div>
           <div class="rowfoot">
-            <div class="say" id="countSay">Bir çizgiye ya da aralığa dokunun.<small>Çizgiler ve aralıklar aşağıdan yukarı sayılır.</small></div>
+            <div class="say" id="countSay">Bir çizgiye ya da aralığa dokun.<small>Çizgiler ve aralıklar aşağıdan yukarı sayılır.</small></div>
             <button class="btn sky" id="countDemo" data-primary></button>
             <button class="btn ghost" id="countReset">Sıfırla</button>
           </div>
@@ -231,7 +235,7 @@ svg text{font-family:var(--font);font-weight:700}
         <div class="card c-gold flexcol">
           <div class="kicker k-gold" style="align-self:flex-start">Ses Merdiveni</div>
           <h3 style="margin:0">Re'den La'ya Çıkalım, Geri İnelim</h3>
-          <p class="sub">1. turda “na” ile, 2. turda nota adlarıyla söyleyelim. Her notada o yeri elinizde gösterin!</p>
+          <p class="sub">1. turda “na” ile, 2. turda nota adlarıyla söyleyelim. Her notada o yeri elinde göster!</p>
           <div class="ladder" id="ladder"></div>
           <div class="say" id="ladSay" style="text-align:center;flex:none">Hazır olduğumuzda başlayalım.</div>
           <button class="btn gold" id="ladderBtn" style="width:100%"></button>
@@ -269,7 +273,7 @@ svg text{font-family:var(--font);font-weight:700}
             <div><div class="kicker">Kendi Ezgini Diz</div><h2>Dizeğe Dokun, Notanı Yerleştir!</h2></div>
             <div class="palette" id="palette"></div>
           </div>
-          <p class="sub" style="margin-top:-.3rem">Bir kutuya, notanın yüksekliğinde dokunun. Aynı notaya yeniden dokunursanız silinir; boş kutu “sus” olur. <b style="color:var(--rose-d)">İpucu:</b> Ezgini Re ile bitirirsen “bitti” hissi verir.</p>
+          <p class="sub" style="margin-top:-.3rem">Bir kutuya, notanın yüksekliğinde dokun. Aynı notaya yeniden dokunursan silinir; boş kutu “sus” olur. <b style="color:var(--rose-d)">İpucu:</b> Ezgini Re ile bitirirsen “bitti” hissi verir.</p>
           <div class="svgbox" id="compBox"></div>
         </div>
         <div class="card controls">
@@ -322,7 +326,7 @@ svg text{font-family:var(--font);font-weight:700}
         <div class="card c-green">
           <div class="kicker k-green">Öz Değerlendirme</div>
           <h2>Kendimizi Değerlendirelim</h2>
-          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları sayıp ilgili kutuya dokunun.</p>
+          <p class="sub" style="margin-bottom:.3rem">Her ifade için parmak kaldıranları say, ilgili kutuya dokun.</p>
           <div id="selfRows"></div>
         </div>
       </div>
@@ -443,7 +447,7 @@ function svgPoint(svg, e){ const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e
     say.innerHTML = `${label(p)}<small>${p%2?'Çizgi: notanın ortasından geçer.':'Aralık: iki çizginin arasıdır.'}</small>`;
     if(!celebrated && foundL.size===5 && foundS.size===4){ celebrated=true; setTimeout(()=>{ Audio.fanfare(); sparkle(svg,18); toast('Dizek: 5 çizgi + 4 aralık!','ok',1800); },300); }
   });
-  $('#countReset').onclick=()=>{ foundL.clear(); foundS.clear(); celebrated=false; flash(-1); counters(); say.innerHTML='Bir çizgiye ya da aralığa dokunun.<small>Çizgiler ve aralıklar aşağıdan yukarı sayılır.</small>'; };
+  $('#countReset').onclick=()=>{ foundL.clear(); foundS.clear(); celebrated=false; flash(-1); counters(); say.innerHTML='Bir çizgiye ya da aralığa dokun.<small>Çizgiler ve aralıklar aşağıdan yukarı sayılır.</small>'; };
   soundButton($('#countDemo'),'Birlikte Sayalım', done=>{
     Audio.begin(()=>{ flash(-1); done(); });
     const order=[1,3,5,7,9,2,4,6,8], t=Audio.now+.2, gap=.75;
@@ -451,7 +455,7 @@ function svgPoint(svg, e){ const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e
       tone(POSMIDI[p], t+i*gap+(i>=5?.6:0), .6, .75, 'seq');
       Audio.later(()=>{ flash(p); say.innerHTML=`${label(p)}<small>${i<5?'Çizgileri aşağıdan yukarı sayıyoruz…':'Şimdi aralıklar…'}</small>`; Bus.emit('note',POSMIDI[p]); }, (i*gap+(i>=5?.6:0))*1000+200);
     });
-    Audio.later(()=>{ stopAllAudio(); say.innerHTML='Dizek 5 çizgi ve 4 aralıktan oluşur.<small>Şimdi sıra sizde: hepsine dokunun!</small>'; }, (order.length*gap+.6)*1000+500);
+    Audio.later(()=>{ stopAllAudio(); say.innerHTML='Dizek 5 çizgi ve 4 aralıktan oluşur.<small>Şimdi sıra sende: hepsine dokun!</small>'; }, (order.length*gap+.6)*1000+500);
   });
 
   // b) Ses merdiveni: Re Mi Fa Sol La Sol Fa Mi Re
@@ -532,7 +536,7 @@ const ED = (()=>{
 
   const svg=$('#edSvg'), now=$('#nowBox');
   function setNow(i){
-    if(i==null){ now.innerHTML=`<span class="dot" style="background:var(--edge)"></span><span class="inf">Bir notaya dokunun<small>Elde ya da dizekte, ikisi birlikte parlar.</small></span>`; return; }
+    if(i==null){ now.innerHTML=`<span class="dot" style="background:var(--edge)"></span><span class="inf">Bir notaya dokun<small>Elde ya da dizekte, ikisi birlikte parlar.</small></span>`; return; }
     const nt=NOTES[i];
     now.innerHTML=`<span class="dot" style="background:${col(i)}"></span><span class="big" style="color:${DARK[i]}">${nt.n}</span><span class="inf">${nt.pos}<small>Elde: ${nt.hand.toLowerCase()}</small></span>`;
   }
@@ -699,7 +703,7 @@ const Game = (()=>{
         if(p===seq[c]){
           placed[c]=p; temp=null; tone(NOTES[p].m,null,.7,.85,'ui'); draw(); Teams.award(1); correct(node,`Doğru! ${NOTES[p].n} +1`);
           if(placed.every(v=>v!=null)){ locked=true;
-            setTimeout(()=>{ if(my!==tok) return; Audio.fanfare(); sparkle(box,18); toast(n>1?'Ezgi tamamlandı!':'Harika yakaladınız!','ok',1500); },450);
+            setTimeout(()=>{ if(my!==tok) return; Audio.fanfare(); sparkle(box,18); toast(n>1?'Ezgi tamamlandı!':'Harika yakaladın!','ok',1500); },450);
             setTimeout(()=>{ if(my!==tok) return; Teams.next(); ask(); },2300); }
         } else {
           temp={c,p}; draw(); Teams.next(); wrong(node,`Burası ${POSNAME[p]}! Sıra: ${Teams.name(Teams.turn)}`);
@@ -753,7 +757,7 @@ const Game = (()=>{
         o.onclick=()=>{
           if(done || o.classList.contains('no')) return;
           if(key(sq)===key(ans)){ o.classList.add('ok'); done=true; stopAllAudio(); Teams.award(tries===0?2:1); correct(o, tries===0?'İlk denemede! +2':'Doğru! +1'); }
-          else { o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinleyin! Sıra: ${Teams.name(Teams.turn)}`); $('#earTurn').innerHTML=`${turnTxt()} · ilk denemede +2, sonra +1`; }
+          else { o.classList.add('no'); tries++; Teams.next(); wrong(o,`Tekrar dinle! Sıra: ${Teams.name(Teams.turn)}`); $('#earTurn').innerHTML=`${turnTxt()} · ilk denemede +2, sonra +1`; }
         };
         opts.appendChild(o);
       });
@@ -764,24 +768,37 @@ const Game = (()=>{
   return { start(){ mode==='catch'?catchG.start():ear.start(); }, started:false };
 })();
 
+/* Cevaptan sonra 1 cümlelik "neden" gösterir; sıradaki soruya öğretmen ya da öğrenci düğmeyle geçer (Boşluk tuşu da çalışır). */
+const whyRow = (txt, next, more) => {
+  const r=el('div','whyrow',`<p><b>Neden?</b> ${txt}</p>`), b=el('button','btn',more?'Sıradaki Soru →':'Sonucu Gör →');
+  $$('.scene.on [data-primary]').forEach(x=>x.removeAttribute('data-primary')); b.dataset.primary=''; b.onclick=next; r.append(b); return r;
+};
+
 /* ---------- 5) PEKİŞTİR ---------- */
 (function review(){
   const fmt = s => s.map(p=>NOTES[p].n).join(' – ');
   const mk = (q, right, wrongs, extra={}) => { const opts=shuffle([right,...wrongs]); return { q, opts, ans:opts.indexOf(right), ...extra }; };
   const others = (pool, right, k) => shuffle(pool.filter(x=>x!==right)).slice(0,k);
   const rand3 = () => { const s=[]; while(s.length<3){ const p=rnd(5); if(s[s.length-1]!==p) s.push(p); } return s; };
+  /* Yanlış cevapta gösterilecek tek cümlelik nedenler */
+  const EK=['dir','dir','dır','dür','dır'];                       // Re'dir, Mi'dir, Fa'dır, Sol'dür, La'dır
+  const YER=['Re, en alttaki 1. çizginin hemen altına yazılır; bir basamak yukarı çıkınca 1. çizgide Mi vardır.',
+    'Mi, en alttaki 1. çizgiye yazılır; Re bu çizginin altında, Fa ise üstündeki aralıktadır.',
+    'Fa, 1. çizgi ile 2. çizginin arasındaki boşluğa, yani 1. aralığa yazılır.',
+    'Sol, 2. çizgiye yazılır; Sol anahtarının kıvrımı da bu çizgiyi sarar.',
+    'La, 2. çizgi ile 3. çizginin arasındaki boşluğa, yani 2. aralığa yazılır.'];
   const G = {
-    staff(){ const p=rnd(5); return mk('Dizekteki nota hangisidir?', NOTES[p].n, others(NAMES,NOTES[p].n,3), {svg:miniStaff([p])}); },
-    pos(){ const i=rnd(5); return mk(`<b>${NOTES[i].n}</b> notası dizekte nerede yazılır?`, POSNAME[i], others(POSNAME.slice(0,7),POSNAME[i],3)); },
-    hand(){ const i=rnd(5); return mk(`El dizeğinde <b>“${NOTES[i].hand}”</b> hangi notayı gösterir?`, NOTES[i].n, others(NAMES,NOTES[i].n,3)); },
-    kind(){ if(Math.random()<.5){ const c=pick(['Mi','Sol']); return mk('Hangi nota <b>çizgi üzerinde</b> yazılır?', c, ['Re','Fa','La']); }
-      const c=pick(['Fa','La']); return mk('Hangi nota <b>aralıkta</b> yazılır?', c, ['Re','Mi','Sol']); },
+    staff(){ const p=rnd(5); return mk('Dizekteki nota hangisidir?', NOTES[p].n, others(NAMES,NOTES[p].n,3), {svg:miniStaff([p]), why:YER[p]}); },
+    pos(){ const i=rnd(5); return mk(`<b>${NOTES[i].n}</b> notası dizekte nerede yazılır?`, POSNAME[i], others(POSNAME.slice(0,7),POSNAME[i],3), {why:YER[i]}); },
+    hand(){ const i=rnd(5); return mk(`El dizeğinde <b>“${NOTES[i].hand}”</b> hangi notayı gösterir?`, NOTES[i].n, others(NAMES,NOTES[i].n,3), {why:`El dizeğinde başparmak 1. çizgi, işaret parmağı 2. çizgidir; “${NOTES[i].hand}” da ${NOTES[i].pos} demektir ve oradaki nota ${NOTES[i].n}'${EK[i]}.`}); },
+    kind(){ if(Math.random()<.5){ const c=pick(['Mi','Sol']); return mk('Hangi nota <b>çizgi üzerinde</b> yazılır?', c, ['Re','Fa','La'], {why:'Mi 1. çizgide, Sol 2. çizgidedir; Fa ile La aralıkta, Re ise 1. çizginin altındadır.'}); }
+      const c=pick(['Fa','La']); return mk('Hangi nota <b>aralıkta</b> yazılır?', c, ['Re','Mi','Sol'], {why:'Fa 1. aralıkta, La 2. aralıktadır; Mi ile Sol çizgide, Re ise 1. çizginin altındadır.'}); },
     seq(){ const s=rand3(), set=new Map([[fmt(s),1]]); while(set.size<4){ const m=[...s]; const i=rnd(3); let v; do{ v=rnd(5); }while(v===s[i]); m[i]=v; set.set(fmt(m),1); }
-      const w=[...set.keys()].slice(1); return mk('Bu ezgideki notalar sırasıyla hangileridir?', fmt(s), w, {svg:miniStaff(s)}); },
-    ear(){ const p=1+rnd(4); return mk('Önce <b>Re</b>, ardından gizli nota çalacak. Gizli nota hangisi?', NOTES[p].n, others(NAMES.slice(1),NOTES[p].n,3), {ear:p}); },
+      const w=[...set.keys()].slice(1); return mk('Bu ezgideki notalar sırasıyla hangileridir?', fmt(s), w, {svg:miniStaff(s), why:`Notaları soldan sağa, yerlerine bakarak okuruz: ${s.map(p=>`${NOTES[p].pos} ${NOTES[p].n}`).join(', ')}.`}); },
+    ear(){ const p=1+rnd(4); return mk('Önce <b>Re</b>, ardından gizli nota çalacak. Gizli nota hangisi?', NOTES[p].n, others(NAMES.slice(1),NOTES[p].n,3), {ear:p, why:`Gizli nota Re'den ${p} basamak yukarıdaydı; Re'den ${p} basamak çıkınca ${NOTES[p].n} notasına geliriz.`}); },
     step(){ const up=Math.random()<.5, i=up?rnd(4):1+rnd(4), j=up?i+1:i-1;
-      return mk(`<b>${NOTES[i].n}</b> notasından bir basamak <b>${up?'yukarı':'aşağı'}</b> gidersek hangi notayı buluruz?`, NOTES[j].n, others(NAMES.filter(x=>x!==NOTES[i].n),NOTES[j].n,3), {svg:miniStaff([i])}); },
-    count(){ return mk('Dizek kaç çizgi ve kaç aralıktan oluşur?', '5 çizgi, 4 aralık', ['4 çizgi, 5 aralık','5 çizgi, 5 aralık','6 çizgi, 4 aralık']); },
+      return mk(`<b>${NOTES[i].n}</b> notasından bir basamak <b>${up?'yukarı':'aşağı'}</b> gidersek hangi notayı buluruz?`, NOTES[j].n, others(NAMES.filter(x=>x!==NOTES[i].n),NOTES[j].n,3), {svg:miniStaff([i]), why:`Notalar aşağıdan yukarıya Re – Mi – Fa – Sol – La diye sıralanır; ${NOTES[i].n} notasından hemen ${up?'sonra':'önce'} ${NOTES[j].n} gelir.`}); },
+    count(){ return mk('Dizek kaç çizgi ve kaç aralıktan oluşur?', '5 çizgi, 4 aralık', ['4 çizgi, 5 aralık','5 çizgi, 5 aralık','6 çizgi, 4 aralık'], {why:'Dizekte 5 çizgi vardır ve bu çizgilerin arasında 4 boşluk kalır; aralık sayısı bu yüzden bir eksiktir.'}); },
   };
   const newRound = () => shuffle(['staff','staff','pos','hand','kind','seq','ear','step','count']).slice(0,5).map(k=>G[k]());
   const card=$('#quizCard'); let Q=newRound(), i=0, res=[];
@@ -810,11 +827,12 @@ const Game = (()=>{
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(locked) return; locked=true; const ok=k===q.ans; res[i]=ok; stopAllAudio();
         b.classList.add(ok?'ok':'no');
-        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); } else { o.children[q.ans].classList.add('ok'); wrong(b,'Doğrusu yeşil olan!'); }
-        setTimeout(()=>{ i++; Teams.next(); draw(); }, 1700); };
+        const go=()=>{ Audio.stopAll(); i++; Teams.next(); draw(); }, because=()=>foot.replaceWith(whyRow(q.why,go,i<Q.length-1));
+        if(ok){ Teams.award(1); correct(b,'Doğru! +1'); setTimeout(go,1700); }
+        else { o.children[q.ans].classList.add('ok'); wrong(b,'Bu sefer olmadı, nedenine bak!'); because(); } };
       o.appendChild(b); });
     card.append(o);
-    card.append(el('p',null,`<span class="sub" style="display:block;margin-top:.8rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`));
+    const foot=el('p',null,`<span class="sub" style="display:block;margin-top:.8rem">Cevaplayan takım: <b style="color:${Teams.color(Teams.turn)}">${Teams.name(Teams.turn)}</b> · doğru cevap +1 puan</span>`); card.append(foot);
   }
   draw();
   const S=['Elimi dizek gibi kullanabiliyorum.','Re, Mi, Fa, Sol, La notalarının dizekteki yerini biliyorum.','Çizgi notalarını ve aralık notalarını ayırt edebiliyorum.','Bu notalarla kendi kısa ezgimi yazabiliyorum.'];

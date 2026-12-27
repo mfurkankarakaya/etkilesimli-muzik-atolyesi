@@ -118,6 +118,7 @@
 .op{font-size:2.4rem;font-weight:700;color:var(--rose)}
 .qm{min-width:4.4rem;height:4.4rem;border-radius:14px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:2.2rem;font-weight:700;box-shadow:none;padding:0 .6rem}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -195,7 +196,7 @@
             <div><div class="kicker">Kulak Düellosu</div><h2 id="duelQ">Hangi Ses Daha Kalın?</h2></div>
             <div class="seg" id="duelSeg"><button data-l="easy" class="on">Kolay</button><button data-l="hard">Usta</button></div>
           </div>
-          <div class="sub" id="duelSub">İki sesi dinleyin, sonra doğru sesin kartına dokunun.</div>
+          <div class="sub" id="duelSub">İki sesi dinle, sonra doğru sesin kartına dokun.</div>
           <div class="duel" id="duel"></div>
           <div class="svgbox inset" id="duelBox"></div>
           <div class="rowfoot">
@@ -222,7 +223,7 @@
           <div class="chips" id="simChips"></div>
           <div class="svgbox inset" id="simBox"></div>
           <div class="rowfoot">
-            <div class="say" id="simSay">Dizeğe dokunarak nota yaz.<small>Dizeğin altına inmek için önce ek çizgi ekle!</small></div>
+            <div class="say" id="simSay">Dizeğe dokunarak nota yaz.<small>Ek çizgi bodrum katı gibidir: Beş çizgi yetmeyince sese yer açar.</small></div>
             <button class="btn rose" id="simAll" data-primary></button>
           </div>
         </div>
@@ -235,7 +236,7 @@
           <div class="eqbox" id="eqbox"></div>
           <div class="svgbox inset" id="stripBox"></div>
           <div class="rowfoot">
-            <div class="say" id="dotSay" style="font-size:max(var(--fs-min),1.05rem)">Bir satır seç, “Nokta Ekle” ile uzat.<small>Metronomla dinleyip vuruşları say.</small></div>
+            <div class="say" id="dotSay" style="font-size:max(var(--fs-min),1.05rem)">Bir satır seç, “Nokta Ekle” ile uzat.<small>Nokta hep aynı süreyi mi ekler? İkilik ile dörtlüğü karşılaştır, vuruşları say.</small></div>
             <button class="btn rose" id="dotPlay"></button>
           </div>
         </div>
@@ -248,7 +249,7 @@
         <div class="card c-green">
           <div class="rowhead">
             <div><div class="kicker k-green">Dizeğe Nota Yerleştirme Atölyesi</div><h2>Hedef Notayı Doğru Çizgiye ya da Aralığa Yaz!</h2>
-              <div class="sub">Pembe sütunda, notanın yerine dokunun. Ek çizgiler kendiliğinden çizilir.</div></div>
+              <div class="sub">Pembe sütunda, notanın yerine dokun. Ek çizgiler kendiliğinden çizilir.</div></div>
             <div class="target"><small>Hedef nota</small><b id="tName">Kalın La</b><span id="tPos"></span></div>
           </div>
           <div class="statusrow">
@@ -500,7 +501,7 @@ const VALS=[
     duel.innerHTML='';
     [0,1].forEach(k=>{ const b=el('button','ear',`<span class="no">${k+1}</span><div><b>${k+1}. ses</b><small>${q.ask==='kalın'?'Bu ses daha kalın':'Bu ses daha ince'}</small></div>`);
       b.onclick=()=>answer(k,b); duel.appendChild(b); });
-    dbox.innerHTML=`<div class="qbig" style="font-size:max(var(--fs-min),1.3rem);color:var(--ink-3);padding:1rem">Önce “İki sesi dinle” düğmesine basın.<br>Cevaptan sonra iki ses dizekte görünecek.</div>`;
+    dbox.innerHTML=`<div class="qbig" style="font-size:max(var(--fs-min),1.3rem);color:var(--ink-3);padding:1rem">Önce “İki sesi dinle” düğmesine bas.<br>Cevaptan sonra iki ses dizekte görünecek.</div>`;
     dsay.innerHTML='';
   }
   function answer(k, node){
@@ -621,7 +622,7 @@ const msTo = t => Math.max(0,(t-Audio.now)*1000);
     $('#stripBox').innerHTML=s+'</svg>';
   }
   function drawAll(){ drawTable(); drawEq(); drawStrip();
-    const v=VALS[cur]; $('#dotSay').innerHTML = dotted[cur] ? `<b>Noktalı ${v.n.toLowerCase()}</b> = ${fmt(v.d*1.5)} vuruş<small>Nokta, ${v.n.toLowerCase()}ğe kendi değerinin yarısını (${v.h.toLowerCase()}) ekledi.</small>`.replace('birlikğe','birliğe').replace('ikilikğe','ikiliğe').replace('dörtlükğe','dörtlüğe').replace('sekizlikğe','sekizliğe')
+    const v=VALS[cur]; $('#dotSay').innerHTML = dotted[cur] ? `<b>Noktalı ${v.n.toLocaleLowerCase('tr')}</b> = ${fmt(v.d*1.5)} vuruş<small>Nokta, ${v.n.toLocaleLowerCase('tr').replace(/k$/,'ğ')}e kendi değerinin yarısını (${v.h.toLocaleLowerCase('tr')}) ekledi.</small>`
       : `<b>${v.n}</b> = ${fmt(v.d)} vuruş<small>“Nokta Ekle (.)” ile süresini yarısı kadar uzat.</small>`; }
   soundButton($('#dotPlay'),'Metronomla Çal', d=>{
     const v=VALS[cur], tot=v.d*(dotted[cur]?1.5:1), cells=Math.max(1,Math.ceil(tot-1e-9)), spb=60/BPM, x0=50, cw=900/cells;
@@ -650,7 +651,7 @@ const Writer = (()=>{
   function showTarget(){
     const st=targets[idx], info=nt(st); tries=0; hinted=false;
     $('#tName').textContent=info.n; $('#tPos').textContent='';
-    $('#wTry').textContent='1. deneme'; $('#wSay').innerHTML=`<b>${info.n}</b> nerede yazılır?<small>Pembe sütunda doğru çizgiye ya da aralığa dokunun.</small>`;
+    $('#wTry').textContent='1. deneme'; $('#wSay').innerHTML=`<b>${info.n}</b> nerede yazılır?<small>Pembe sütunda doğru çizgiye ya da aralığa dokun.</small>`;
     pl.setCur(idx); pl.clearHint(); prog();
     if(auto) setTimeout(()=>{ if(!Audio.active && Flow.cur===2) playStep(st,1.2,.75); }, 350);
   }
@@ -683,7 +684,7 @@ const Writer = (()=>{
     const n = first>=8?3:first>=6?2:1; stars(n);
     $('#wMedal').textContent=['','Nota Çırağı','Nota Ustası','Altın Kalem'][n]+` · ${first}/8 ilk denemede`;
     $('#tName').textContent='Sayfa tamam!'; $('#tPos').textContent='Ezgini dinle';
-    $('#wSay').innerHTML=`Harika! 8 notayı dizeğe yazdınız.<small>“Yazdığın ezgiyi çal” ile dinleyin, sonra yeni sayfa açın.</small>`;
+    $('#wSay').innerHTML=`Harika! 8 notayı dizeğe yazdın.<small>“Yazdığın ezgiyi çal” ile dinle, sonra yeni sayfa aç.</small>`;
     Audio.fanfare(); sparkle($('#wStars'),16);
   }
   soundButton($('#wListen'),'Hedef Sesi Dinle', d=>{
@@ -702,7 +703,7 @@ const Writer = (()=>{
   $('#wAuto').onclick=e=>{ auto=!auto; e.currentTarget.classList.toggle('on',auto); };
   $$('#wSeg button').forEach(b=>b.onclick=()=>{ poolKey=b.dataset.p; $$('#wSeg button').forEach(x=>x.classList.toggle('on',x===b)); newPage(); });
   targets=makeTargets(); targets.res=[]; stars(0); prog(); pl.setCur(0);
-  const t0=nt(targets[0]); $('#tName').textContent=t0.n; $('#wSay').innerHTML=`<b>${t0.n}</b> nerede yazılır?<small>Pembe sütunda doğru çizgiye ya da aralığa dokunun.</small>`;
+  const t0=nt(targets[0]); $('#tName').textContent=t0.n; $('#wSay').innerHTML=`<b>${t0.n}</b> nerede yazılır?<small>Pembe sütunda doğru çizgiye ya da aralığa dokun.</small>`;
   return { newPage };
 })();
 
@@ -749,12 +750,12 @@ const Game = (()=>{
     const box=el('div','svgbox inset'), why=el('div','why','');
     const snd=el('button','btn rose'); snd.dataset.primary=''; snd.innerHTML=ICON_PLAY+'Hedef Sesi Dinle'; snd.onclick=()=>playStep(st);
     const row=el('div','center-row'); row.append(snd, nextBtn());
-    arena.append(header('Ek Çizgi Avcısı · Dizeğe yerleştir'), el('div','gq',`<b>${info.n}</b> notasını dizekte doğru yere yerleştirin!`), box, why, row);
+    arena.append(header('Ek Çizgi Avcısı · Dizeğe yerleştir'), el('div','gq',`<b>${info.n}</b> notasını dizekte doğru yere yerleştir!`), box, why, row);
     const pl=makePlacer(box, {cols:1, S:28, W:900, onPick:(p,svg)=>{
       if(done) return;
       if(p===st){ done=true; pl.write(0,st,{col:GREEN,label:info.n}); pl.lock(true); playStep(st); Teams.award(tries===0?2:1);
         correct(svg, tries===0?'Ek çizgi avcısı! +2':'Doğru! +1'); why.textContent=`${info.n}: ${info.p}. ${ledgerText(st)}`; setTimeout(()=>Teams.next(),900); }
-      else { tries++; pl.wrongAt(p); Teams.next(); const w=nt(p); wrong(svg, w?`Bu ${w.n}! Diğer takım denesin.`:'Tekrar deneyin!'); if(tries>=2) pl.hint(st); } }});
+      else { tries++; pl.wrongAt(p); Teams.next(); const w=nt(p); wrong(svg, w?`Bu ${w.n}! Diğer takım denesin.`:'Tekrar dene!'); if(tries>=2) pl.hint(st); } }});
   }
   /* c) Noktalı notaların vuruş toplamı */
   function dotQ(){
@@ -788,23 +789,23 @@ const Game = (()=>{
 /* ---------- 5) PEKİŞTİR: Ek çizgili nota ve nokta değerleri quiz'i ---------- */
 (function review(){
   const POOL=[
-    {q:'Alttan 2. ek çizgi üzerindeki nota hangisidir?', vis:{st:-4}, a:'Kalın La', o:['Kalın Si','Kalın Do','Kalın Sol']},
-    {q:'Alttan 1. ek çizgi üzerindeki nota hangisidir?', vis:{st:-2}, a:'Kalın Do', o:['Kalın Si','Kalın La','Re']},
-    {q:'Alttan 1. ek çizginin altındaki nota hangisidir?', vis:{st:-3}, a:'Kalın Si', o:['Kalın Do','Kalın La','Re']},
-    {q:'Dizekte gösterilen nota hangisidir?', vis:{st:6}, a:'İnce Re', o:['İnce Mi','İnce Do','Si']},
-    {q:'Dizekte gösterilen nota hangisidir?', vis:{st:7}, a:'İnce Mi', o:['İnce Re','İnce Fa','İnce Do']},
-    {q:'İnce Re dizeğin neresine yazılır?', a:'4. çizgi üzerine', o:['4. aralığa','3. aralığa','5. çizgi üzerine']},
-    {q:'İnce Mi dizeğin neresine yazılır?', a:'4. aralığa', o:['4. çizgi üzerine','5. çizginin üstüne','3. aralığa']},
-    {q:'Kalın La sesini yazmak için alttan kaç ek çizgi gerekir?', a:'2', o:['1','3','Hiç gerekmez']},
-    {q:'Ek çizgiler ne işe yarar?', a:'Dizeğe sığmayan sesleri yazmamızı sağlar', o:['Notanın süresini uzatır','Şarkıda nefes yerini gösterir','Ölçüleri birbirinden ayırır']},
-    {q:'Çoğaltma noktası notanın süresini ne kadar uzatır?', a:'Kendi değerinin yarısı kadar', o:['Kendi değeri kadar','1 vuruş kadar','İki katı kadar']},
-    {q:'Noktalı ikilik nota kaç vuruştur?', vis:{d:2,dot:true}, a:'3 vuruş', o:['2 vuruş','4 vuruş','2,5 vuruş']},
-    {q:'Noktalı dörtlük nota kaç vuruştur?', vis:{d:1,dot:true}, a:'1,5 vuruş', o:['1 vuruş','2 vuruş','0,5 vuruş']},
-    {q:'Noktalı birlik nota kaç vuruştur?', vis:{d:4,dot:true}, a:'6 vuruş', o:['4 vuruş','5 vuruş','8 vuruş']},
-    {q:'Noktalı sekizlik nota kaç vuruştur?', vis:{d:.5,dot:true}, a:'0,75 vuruş', o:['0,5 vuruş','1 vuruş','1,5 vuruş']},
-    {q:'Noktalı ikilik + dörtlük kaç vuruş eder?', a:'4 vuruş', o:['3 vuruş','5 vuruş','3,5 vuruş']},
-    {q:'Dizekte aşağıya indikçe ses nasıl değişir?', a:'Kalınlaşır (pesleşir)', o:['İncelir (tizleşir)','Uzar','Değişmez']},
-    {q:'Aşağıdakilerden hangisi en kalın (pes) sestir?', a:'Kalın La', o:['Kalın Do','İnce Mi','Kalın Si']},
+    {q:'Alttan 2. ek çizgi üzerindeki nota hangisidir?', vis:{st:-4}, a:'Kalın La', o:['Kalın Si','Kalın Do','Kalın Sol'], n:'Alttan 1. ek çizgide Do, onun altında Si var. Bir basamak daha inince 2. ek çizgideki La’ya gelirsin.'},
+    {q:'Alttan 1. ek çizgi üzerindeki nota hangisidir?', vis:{st:-2}, a:'Kalın Do', o:['Kalın Si','Kalın La','Re'], n:'Mi dizeğin en alt çizgisindedir. Altındaki boşluk Re, sonraki basamak da ilk ek çizgidir: Kalın Do.'},
+    {q:'Alttan 1. ek çizginin altındaki nota hangisidir?', vis:{st:-3}, a:'Kalın Si', o:['Kalın Do','Kalın La','Re'], n:'Kalın Do 1. ek çizginin üzerindedir. Bir basamak aşağısı çizginin altıdır; Do’dan bir önceki ses Si’dir.'},
+    {q:'Dizekte gösterilen nota hangisidir?', vis:{st:6}, a:'İnce Re', o:['İnce Mi','İnce Do','Si'], n:'3. aralık İnce Do’dur. Bir basamak yukarısı 4. çizgidir: İnce Re.'},
+    {q:'Dizekte gösterilen nota hangisidir?', vis:{st:7}, a:'İnce Mi', o:['İnce Re','İnce Fa','İnce Do'], n:'4. çizgi İnce Re’dir. Bir basamak yukarısı 4. aralıktır: İnce Mi.'},
+    {q:'İnce Re dizeğin neresine yazılır?', a:'4. çizgi üzerine', o:['4. aralığa','3. aralığa','5. çizgi üzerine'], n:'Notalar bir çizgi, bir aralık diye sırayla çıkar. İnce Do 3. aralıkta olduğundan İnce Re 4. çizgiye gelir.'},
+    {q:'İnce Mi dizeğin neresine yazılır?', a:'4. aralığa', o:['4. çizgi üzerine','5. çizginin üstüne','3. aralığa'], n:'İnce Re 4. çizgidedir. Hemen üstündeki boşluk 4. aralıktır; İnce Mi dizeğin içinde kalır, ek çizgi istemez.'},
+    {q:'Kalın La sesini yazmak için alttan kaç ek çizgi gerekir?', a:'2', o:['1','3','Hiç gerekmez'], n:'İlk ek çizgi yalnızca Do ile Si’ye yeter. La bir basamak daha aşağıda olduğundan ikinci çizgi gerekir.'},
+    {q:'Ek çizgiler ne işe yarar?', a:'Dizeğe sığmayan sesleri yazmamızı sağlar', o:['Notanın süresini uzatır','Şarkıda nefes yerini gösterir','Ölçüleri birbirinden ayırır'], n:'Beş çizgi ve dört aralık sınırlı sayıda sese yeter. Ek çizgi yalnızca yer açar; süreyi ya da ölçüyü değiştirmez.'},
+    {q:'Çoğaltma noktası notanın süresini ne kadar uzatır?', a:'Kendi değerinin yarısı kadar', o:['Kendi değeri kadar','1 vuruş kadar','İki katı kadar'], n:'Nokta sabit bir süre eklemez, notaya göre değişir: İkiliğe 1 vuruş, dörtlüğe yarım vuruş ekler.'},
+    {q:'Noktalı ikilik nota kaç vuruştur?', vis:{d:2,dot:true}, a:'3 vuruş', o:['2 vuruş','4 vuruş','2,5 vuruş'], n:'İkilik 2 vuruştur, yarısı 1 vuruş. 2 + 1 = 3.'},
+    {q:'Noktalı dörtlük nota kaç vuruştur?', vis:{d:1,dot:true}, a:'1,5 vuruş', o:['1 vuruş','2 vuruş','0,5 vuruş'], n:'Dörtlük 1 vuruştur, yarısı yarım vuruş. 1 + 0,5 = 1,5. Nokta her notaya 1 vuruş eklemez.'},
+    {q:'Noktalı birlik nota kaç vuruştur?', vis:{d:4,dot:true}, a:'6 vuruş', o:['4 vuruş','5 vuruş','8 vuruş'], n:'Birlik 4 vuruştur, yarısı 2 vuruş. 4 + 2 = 6.'},
+    {q:'Noktalı sekizlik nota kaç vuruştur?', vis:{d:.5,dot:true}, a:'0,75 vuruş', o:['0,5 vuruş','1 vuruş','1,5 vuruş'], n:'Sekizlik yarım vuruştur, onun yarısı çeyrek vuruş. 0,5 + 0,25 = 0,75.'},
+    {q:'Noktalı ikilik + dörtlük kaç vuruş eder?', a:'4 vuruş', o:['3 vuruş','5 vuruş','3,5 vuruş'], n:'Noktalı ikilik 3, dörtlük 1 vuruştur. 3 + 1 = 4; yani tam bir 4/4’lük ölçü dolar.'},
+    {q:'Dizekte aşağıya indikçe ses nasıl değişir?', a:'Kalınlaşır (pesleşir)', o:['İncelir (tizleşir)','Uzar','Değişmez'], n:'Dizek bir merdivene benzer: Aşağı indikçe ses kalınlaşır. Sesin uzunluğunu yeri değil, notanın biçimi belirler.'},
+    {q:'Aşağıdakilerden hangisi en kalın (pes) sestir?', a:'Kalın La', o:['Kalın Do','İnce Mi','Kalın Si'], n:'En altta duran nota en kalın sestir. Kalın La, Si’nin ve Do’nun da altında, 2. ek çizgidedir.'},
   ];
   const card=$('#quizCard'), LEN=8; let qs, i, okN, res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#A85B00':'#EEDDE3')).join('');
@@ -819,20 +820,20 @@ const Game = (()=>{
     else if(q.vis) vis.innerHTML=`<div class="qbig"><div style="height:85%;aspect-ratio:.64">${glyph(q.vis.d,true,INK,ROSE)}</div></div>`;
     else vis.innerHTML='<div class="qbig">?</div>';
     const why=el('div','why','');
-    let tried=false;
     const o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(res[i]!=null) return;
         const ok=t===q.a; res[i]=ok?1:0;
         if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); }
         else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,`Doğrusu: ${q.a}`); }
+        why.textContent=q.n;
         if(q.vis && q.vis.st!=null) playStep(q.vis.st);
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     const nb=el('button','btn rose', i<LEN-1?'Sonraki soru →':'Sonucu gör ★'); nb.disabled=true; nb.dataset.primary='';
     nb.onclick=()=>{ if(res[i]==null) return; i++; i<LEN ? draw() : finish(); };
     const row=el('div','center-row'); row.append(nb);
-    card.append(hd, el('div','gq',q.q), vis, o, row);
+    card.append(hd, el('div','gq',q.q), vis, o, why, row);
   }
   function finish(){
     const n = okN>=8?3:okN>=6?2:1; stars(n);
@@ -846,13 +847,13 @@ const Game = (()=>{
   const SUM=[
     {c:'', ic:'↓', b:'Kalın La – Si – Do', s:'Alttan ek çizgiler: Do 1. ek çizgi üzerinde, Si altında, La 2. ek çizgi üzerinde.', play:[-2,-3,-4]},
     {c:'sm-rose', ic:'↑', b:'İnce Re – Mi', s:'İnce Re 4. çizgi üzerinde, İnce Mi 4. aralıkta; ek çizgi gerekmez.', play:[5,6,7]},
-    {c:'sm-green', ic:'•', b:'Çoğaltma noktası', s:'Önündeki notayı kendi değerinin yarısı kadar uzatır.', play:null},
+    {c:'sm-green', ic:'•', b:'Çoğaltma noktası', s:'Sağına konduğu notayı, o notanın yarısı kadar uzatır.', play:null},
     {c:'sm-gold', ic:'♪', b:'Kalın ↔ İnce', s:'Dizekte aşağısı kalın (pes), yukarısı ince (tiz) seslerdir.', play:[-4,7]},
   ];
   const sg=$('#sumgrid');
   SUM.forEach(t=>{ const b=el('button','sumt '+t.c,`<span class="ic">${t.ic}</span><b>${t.b}</b><span>${t.s}</span>`);
     b.onclick=()=>{ if(!t.play) { Audio.bell(84,null,.5,.08); return; } t.play.forEach((st,k)=>setTimeout(()=>playStep(st,.6),k*380)); }; sg.appendChild(b); });
-  $('#ftable').innerHTML=VALS.map(v=>`<div><b>Noktalı ${v.n.toLowerCase()}</b>${fmt(v.d)} + ${fmt(v.d/2)} = ${fmt(v.d*1.5)} vuruş</div>`).join('');
+  $('#ftable').innerHTML=VALS.map(v=>`<div><b>Noktalı ${v.n.toLocaleLowerCase('tr')}</b>${fmt(v.d)} + ${fmt(v.d/2)} = ${fmt(v.d*1.5)} vuruş</div>`).join('');
   start();
 })();
 

@@ -137,6 +137,7 @@
 .gq{font-size:max(var(--fs-min),1.4rem);font-weight:700;line-height:1.3;color:var(--ink);flex:none}
 .gq b{color:var(--rose)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 .ltiles{flex:1;min-height:var(--esnek);display:flex;gap:.9rem;justify-content:center;align-items:stretch;padding:.7rem}
 .ltile{--cc:var(--gold);flex:0 1 13rem;border-radius:var(--r-sm);background:#fff;border:2px solid var(--gold-e);box-shadow:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-width:0;padding:.4rem;transition:background .1s,transform .1s}
@@ -216,7 +217,7 @@
           </div>
           <div class="sounds" id="sounds"></div>
           <div class="rowfoot">
-            <div class="say" id="sndSay">Hangi sesler düzenli aralıklarla tekrar ediyor?<small>Bir sese dokunun, sınıfça ellerinizle ritmini tutun.</small></div>
+            <div class="say" id="sndSay">Hangi sesler düzenli aralıklarla tekrar ediyor?<small>Bir sese dokun, sınıfça ellerinle ritmini tut.</small></div>
             <button class="btn rose" id="sndAll" data-primary></button>
           </div>
         </div>
@@ -226,11 +227,11 @@
             <div><div class="kicker">Ritim Tutma Alanı</div><h2>Sesle Birlikte Alkışla!</h2></div>
             <span class="pill green" id="tapScore">İsabet 0 / 0</span>
           </div>
-          <div class="sub">Bir ses çalarken vuruşlarla birlikte aşağıdaki alana dokunun (ya da <b>A</b> tuşuna basın).</div>
+          <div class="sub">Bir ses çalarken vuruşlarla birlikte aşağıdaki alana dokun (ya da <b>A</b> tuşuna bas).</div>
           <div class="orbwrap inset"><div class="orb" id="orb"></div><div class="bdots" id="bdots"></div><div class="tapfb" id="tapFb"></div></div>
           <button class="tap" id="tapPad"></button>
           <div class="rowfoot">
-            <div class="say" id="irSay" style="font-size:max(var(--fs-min),1.02rem)">Düzensiz bir ses nasıl olurdu?<small>Karşılaştırın: ritmi tutabiliyor musunuz?</small></div>
+            <div class="say" id="irSay" style="font-size:max(var(--fs-min),1.02rem)">Düzensiz bir ses nasıl olurdu?<small>Karşılaştır: ritmi tutabiliyor musun?</small></div>
             <button class="btn ghost" id="irBtn"></button>
           </div>
         </div>
@@ -247,7 +248,7 @@
           </div>
           <div class="cities" id="cities"></div>
           <div class="rowfoot">
-            <div class="say" id="citySay">Bir şehre dokunun: heceler parlarken tartımı duyun.<small>Hece sayısı arttıkça notalar kısalır; toplam yine 1 vuruş.</small></div>
+            <div class="say" id="citySay">Bir şehre dokun: heceler parlarken tartımı duy.<small>Elma dilimlemek gibi: Dilimler çoğalır, küçülür; toplam yine 1 vuruş.</small></div>
             <button class="btn rose" id="cityAll" data-primary></button>
           </div>
         </div>
@@ -273,14 +274,14 @@
         <div class="card c-green" id="studioCard">
           <div class="rowhead">
             <div><div class="kicker k-green">Ritim Cümlesi Stüdyosu</div><h2>Şehir Bloklarıyla 4/4'lük Cümleni Kur!</h2>
-              <div class="sub">Bir şehre dokunun: seçili motifin sıradaki vuruşuna yerleşir. Dolu kutuya dokunursanız boşalır.</div></div>
+              <div class="sub">Bir şehre dokun: seçili motifin sıradaki vuruşuna yerleşir. Dolu kutuya dokunursan boşalır.</div></div>
             <div class="target"><small>Müzik cümlesi</small><b id="senType">0 / 8 vuruş</b><span id="senHint">1. motifi doldur</span></div>
           </div>
           <div class="palette" id="palette"></div>
           <div class="motif act" id="mot0"></div>
           <div class="motif" id="mot1"></div>
           <div class="rowfoot">
-            <div class="say" id="stSay">1. motifi (m1) doldurarak başlayın.<small>Her şehir 1 vuruş; 4 şehir = 4/4'lük bir ölçü.</small></div>
+            <div class="say" id="stSay">1. motifi (m1) doldurarak başla.<small>Her şehir 1 vuruş; 4 şehir = 4/4'lük bir ölçü.</small></div>
           </div>
         </div>
         <div class="card controls">
@@ -484,7 +485,7 @@ const Warm = (function warmup(){
   const bump=n=>{ n.classList.remove('thump'); void n.offsetWidth; n.classList.add('thump'); };
   function pulse(i,k){ if(cards[i]) bump($('.ic',cards[i])); bump(orb); $$('i',bd).forEach((x,j)=>x.classList.toggle('on',j===k%8)); }
   function mark(i){ playing=i; cards.forEach((c,j)=>c.classList.toggle('play',j===i)); setOrb(i);
-    const d=DEF[i]; $('#sndSay').innerHTML=`<b>${d.n}</b> · ♩ = ${d.bpm}<small>${d.ds} Ellerinizle birlikte tutun!</small>`; }
+    const d=DEF[i]; $('#sndSay').innerHTML=`<b>${d.n}</b> · ♩ = ${d.bpm}<small>${d.ds} Ellerinle birlikte tut!</small>`; }
   function reset(){ playing=null; cards.forEach(c=>c.classList.remove('play')); $$('i',bd).forEach(x=>x.classList.remove('on')); setOrb(null); }
   function start(onStop){ Audio.begin(()=>{ reset(); onStop && onStop(); }); beats=[]; hit=0; tot=0; regular=true; updScore(); fb.className='tapfb'; fb.textContent=''; }
   function loop(i){
@@ -506,12 +507,12 @@ const Warm = (function warmup(){
     let next=Audio.now+.15, k=0;
     const pump=()=>{ while(next<Audio.now+.3){ const t=next, kk=k; Perc.drop(t); beats.push(t); Audio.later(()=>pulse(-1,kk), msTo(t)); next+=.16+Math.random()*1.1; k++; } Audio.later(pump,80); };
     pump(); Audio.later(()=>stopAllAudio(), 12000);
-    $('#irSay').innerHTML='Damlalar rastgele düşüyor!<small>Aralar eşit değil → düzenli ritim yok. Alkışla tutmayı deneyin.</small>';
+    $('#irSay').innerHTML='Damlalar rastgele düşüyor!<small>Aralar eşit değil → düzenli ritim yok. Alkışla tutmayı dene.</small>';
   });
   function tap(){
     pad.classList.add('hit'); setTimeout(()=>pad.classList.remove('hit'),90);
     Perc.clap(Audio.now+.005,.9,'ui');
-    if(!Audio.active || !beats.length){ fb.className='tapfb'; fb.textContent='Önce bir sese dokunun, sonra birlikte alkışlayın!'; return; }
+    if(!Audio.active || !beats.length){ fb.className='tapfb'; fb.textContent='Önce bir sese dokun, sonra birlikte alkışla!'; return; }
     const lat=(Audio.ctx.outputLatency||Audio.ctx.baseLatency||0), now=Audio.now-lat; let best=1e9;
     beats.forEach(t=>{ const d=now-t; if(Math.abs(d)<Math.abs(best)) best=d; });
     tot++; const ms=Math.round(best*1000);
@@ -602,9 +603,9 @@ const Studio = (()=>{
   function status(){
     const a=full(0), b=full(1), same = a+b===8 && mot[0].every((k,i)=>k===mot[1][i]);
     let T,H,S;
-    if(a+b<8){ T=`${a+b} / 8 vuruş`; H= a<4?'1. motifi doldur':'2. motifi doldur'; S = a<4 ? `1. motif (m1): ${a}/4 vuruş dolu.<small>Şehir bloklarına dokunarak doldurun.</small>` : `2. motif (m2): ${b}/4 vuruş dolu.<small>Farklı şehirler seçin ya da “Tekrarla” ile m1'i kopyalayın.</small>`; }
-    else if(same){ T='Tekrarlı Cümle'; H='m1 + m1'; S=`<b>Tekrarlanan motifli cümle</b> kurdunuz!<small>${seqLabel(mot[0])} — iki kez. “Cümleyi çal” ile dinleyin.</small>`; }
-    else { T='Farklı Motifli'; H='m1 + m2'; S=`<b>Farklı motifli cümle</b> kurdunuz!<small>m2, m1'e cevap veriyor. “Cümleyi çal” ile dinleyin.</small>`; }
+    if(a+b<8){ T=`${a+b} / 8 vuruş`; H= a<4?'1. motifi doldur':'2. motifi doldur'; S = a<4 ? `1. motif (m1): ${a}/4 vuruş dolu.<small>Şehir bloklarına dokunarak doldur.</small>` : `2. motif (m2): ${b}/4 vuruş dolu.<small>Farklı şehirler seç ya da “Tekrarla” ile m1'i kopyala.</small>`; }
+    else if(same){ T='Tekrarlı Cümle'; H='m1 + m1'; S=`<b>Tekrarlanan motifli cümle</b> kurdun!<small>${seqLabel(mot[0])}, iki kez. Tekrar, ezginin akılda kalmasını sağlar.</small>`; }
+    else { T='Farklı Motifli'; H='m1 + m2'; S=`<b>Farklı motifli cümle</b> kurdun!<small>Konuşur gibi: m1 sorar, m2 cevap verir. “Cümleyi çal” ile dinle.</small>`; }
     $('#senType').textContent=T; $('#senHint').textContent=H; $('#stSay').innerHTML=S;
     const n=(a===4)+(b===4)+(played?1:0);
     $('#stStars').innerHTML=[0,1,2].map(i=>ICON_STAR(i<n?'#A85B00':'#EEDDE3')).join('');
@@ -612,7 +613,7 @@ const Studio = (()=>{
   }
   function add(k){
     stopAllAudio(); let m=act, i=mot[m].indexOf(null);
-    if(i<0){ const o=1-m, j=mot[o].indexOf(null); if(j<0){ Audio.oops(); toast('8 vuruş doldu! Bir kutuya dokunup boşaltın.','no',1700); return; } m=o; i=j; act=o; }
+    if(i<0){ const o=1-m, j=mot[o].indexOf(null); if(j<0){ Audio.oops(); toast('8 vuruş doldu! Bir kutuya dokunup boşalt.','no',1700); return; } m=o; i=j; act=o; }
     mot[m][i]=k; played=false;
     let on=0; const t=Audio.now+.02, spb=60/bpm; CITIES[k].d.forEach((d,j)=>{ hitSound(sound,t+on*spb,j===0,'ui'); on+=d; });
     if(m===0 && full(0)===4 && full(1)<4) act=1;
@@ -634,11 +635,11 @@ const Studio = (()=>{
       end:onEnd }, done);
   }
   soundButton($('#stPlay'),'Cümleyi Çal', d=>{
-    if(!full(0) && !full(1)){ Audio.oops(); toast('Önce şehir bloklarını yerleştirin!','no',1500); d(); return; }
+    if(!full(0) && !full(1)){ Audio.oops(); toast('Önce şehir bloklarını yerleştir!','no',1500); d(); return; }
     const seq = full(1) ? [...mot[0],...mot[1]] : [...mot[0]];
     go(seq, 0, d, ()=>{ if(full(0)+full(1)===8 && !played){ played=true; setTimeout(()=>{ Audio.fanfare(); sparkle($('#stStars'),16); render(); }, 380); } });
   });
-  $('#stRepeat').onclick=()=>{ stopAllAudio(); if(full(0)<4){ Audio.oops(); toast('Önce 1. motifi doldurun!','no',1500); shake($('#mot0')); return; }
+  $('#stRepeat').onclick=()=>{ stopAllAudio(); if(full(0)<4){ Audio.oops(); toast('Önce 1. motifi doldur!','no',1500); shake($('#mot0')); return; }
     mot[1]=[...mot[0]]; act=1; played=false; render(); Audio.bell(84,null,.5,.09); toast('m1 kopyalandı: m1 + m1','info',1300); };
   $('#stRandom').onclick=()=>{ stopAllAudio(); let r; do{ r=[0,1,2,3].map(()=>pick(KEYS)); }while(r.join()===mot[0].join()); mot[1]=r; act=1; played=false; render(); Audio.bell(79,null,.5,.08); };
   $('#stClear').onclick=()=>{ stopAllAudio(); mot[0]=[null,null,null,null]; mot[1]=[null,null,null,null]; act=0; played=false; render(); };
@@ -684,7 +685,7 @@ const Game = (()=>{
       on:(b,i)=>{ const x=tiles()[b]; x.classList.remove('hitp'); void x.offsetWidth; x.classList.add('hitp'); lightK(lt,`${b}-${i}`); },
       off:()=>{ tiles().forEach(x=>x.classList.remove('beat','hitp')); lightK(lt,null); } }, d));
     const row=el('div','center-row'); row.append(snd, nextBtn());
-    arena.append(header(n===2?"2'li dizilim":"4'lü dizilim"), el('div','gq','Duyduğun ritim <b>hangi şehir dizilimi</b>? Dinleyin, sonra seçin.'), lt,
+    arena.append(header(n===2?"2'li dizilim":"4'lü dizilim"), el('div','gq','Duyduğun ritim <b>hangi şehir dizilimi</b>? Dinle, sonra seç.'), lt,
       choices(shown, right, ()=>{
         tiles().forEach((x,b)=>{ const c=CITIES[seq[b]]; x.classList.add('rev'); x.style.setProperty('--cc',c.c);
           x.innerHTML=`<small>${b+1}. vuruş</small><b>${c.n}</b><div class="nota">${rhythmSVG([seq[b]],{center:true,base:b})}</div>`; });
@@ -697,25 +698,25 @@ const Game = (()=>{
 /* ---------- 5) PEKİŞTİR: Motif ve müzik cümlesi çıkış testi ---------- */
 (function review(){
   const POOL=[
-    {q:'“Van” sözcüğünün tartımı hangi nota ile yazılır?', a:'1 dörtlük', o:['2 sekizlik','4 onaltılık','1 sekizlik + 2 onaltılık']},
-    {q:'“İz-mir” sözcüğünün tartımı hangi notalarla yazılır?', a:'2 sekizlik', o:['1 dörtlük','4 onaltılık','2 onaltılık + 1 sekizlik']},
-    {q:'“An-ka-ra” sözcüğünün tartımı hangisidir?', a:'1 sekizlik + 2 onaltılık', o:['2 onaltılık + 1 sekizlik','2 sekizlik','4 onaltılık']},
-    {q:'“Ka-ra-man” sözcüğünün tartımı hangisidir?', a:'2 onaltılık + 1 sekizlik', o:['1 sekizlik + 2 onaltılık','1 dörtlük','2 sekizlik']},
-    {q:'“Ge-li-bo-lu” sözcüğünün tartımı hangisidir?', a:'4 onaltılık', o:['2 sekizlik','1 sekizlik + 2 onaltılık','1 dörtlük']},
-    {q:'Gösterilen tartım hangi şehrin hecelerine uyar?', vis:{seq:['ankara']}, a:'Ankara', o:['Karaman','Gelibolu','İzmir']},
-    {q:'Gösterilen tartım hangi şehrin hecelerine uyar?', vis:{seq:['karaman']}, a:'Karaman', o:['Ankara','Gelibolu','Van']},
-    {q:'Gösterilen ritim hangi şehir ikilisine uyar?', vis:{seq:['gelibolu','izmir'],per:2}, a:'Gelibolu – İzmir', o:['Ankara – İzmir','Gelibolu – Van','Karaman – Van']},
-    {q:'Bir sekizlik + iki onaltılık nota toplam kaç vuruştur?', a:'1 vuruş', o:['1,5 vuruş','2 vuruş','¾ vuruş']},
-    {q:'Bir eserin en küçük anlamlı ritim ya da ezgi yapı taşına ne denir?', a:'Motif', o:['Müzik cümlesi','Ölçü çizgisi','Metronom']},
-    {q:'Müzik cümlesi nasıl oluşur?', a:'İki motifin birleşmesiyle', o:['Tek bir notayla','Yalnızca ölçü çizgisiyle','Bir hecenin tekrarıyla']},
-    {q:'“m1 + m1” şeklinde kurulan cümleye ne denir?', a:'Tekrarlanan motifli cümle', o:['Farklı motifli cümle','Tek motifli ölçü','Düzensiz ritim']},
-    {q:'“m1 + m2” şeklinde kurulan cümleye ne denir?', a:'Farklı motifli cümle', o:['Tekrarlanan motifli cümle','Tek motifli ölçü','Ön sayım']},
-    {q:'Gösterilen müzik cümlesi nasıl bir cümledir?', vis:{seq:[...M.m1,...M.m1],per:4}, a:'Tekrarlanan motifli cümle', o:['Farklı motifli cümle','Tek bir motif','Düzensiz ritim']},
-    {q:'Gösterilen müzik cümlesi nasıl bir cümledir?', vis:{seq:[...M.m1,...M.m2],per:4}, a:'Farklı motifli cümle', o:['Tekrarlanan motifli cümle','Tek bir motif','Düzensiz ritim']},
-    {q:'4/4\'lük ölçüyü tamamlamak için kaç vuruşluk değer gerekir?', vis:{seq:['izmir','van','ankara',null],per:4}, a:'1 vuruş', o:['2 vuruş','½ vuruş','3 vuruş']},
-    {q:'2/4\'lük ölçüyü tamamlamak için hangisi eklenebilir?', vis:{seq:['van',null],per:2}, a:'İki sekizlik (İzmir)', o:['İki dörtlük','Bir ikilik','Üç sekizlik']},
-    {q:'Boş vuruşa “Ti-ti” tartımı gelecek. Hangi şehir yazılmalı?', vis:{seq:['gelibolu',null,'van','van'],per:4}, a:'İzmir', o:['Van','Ankara','Gelibolu']},
-    {q:'4/4\'lük bir ölçüyü şehir bloklarıyla doldurmak için kaç şehir gerekir?', a:'4', o:['2','3','8']},
+    {q:'“Van” sözcüğünün tartımı hangi nota ile yazılır?', a:'1 dörtlük', o:['2 sekizlik','4 onaltılık','1 sekizlik + 2 onaltılık'], n:'“Van” tek hecedir, tek nota yeter. Bütün vuruşu tek başına dolduran nota dörtlüktür.'},
+    {q:'“İz-mir” sözcüğünün tartımı hangi notalarla yazılır?', a:'2 sekizlik', o:['1 dörtlük','4 onaltılık','2 onaltılık + 1 sekizlik'], n:'İki hece bir vuruşu ikiye böler. Yarım vuruşluk nota sekizliktir: 2 sekizlik.'},
+    {q:'“An-ka-ra” sözcüğünün tartımı hangisidir?', a:'1 sekizlik + 2 onaltılık', o:['2 onaltılık + 1 sekizlik','2 sekizlik','4 onaltılık'], n:'“An” hecesi uzun, “ka-ra” kısadır. Uzuna sekizlik, iki kısaya onaltılık düşer.'},
+    {q:'“Ka-ra-man” sözcüğünün tartımı hangisidir?', a:'2 onaltılık + 1 sekizlik', o:['1 sekizlik + 2 onaltılık','1 dörtlük','2 sekizlik'], n:'Bu kez kısalar baştadır: “Ka-ra” iki onaltılık, “man” bir sekizlik. Ankara’nın tersi gibi duyulur.'},
+    {q:'“Ge-li-bo-lu” sözcüğünün tartımı hangisidir?', a:'4 onaltılık', o:['2 sekizlik','1 sekizlik + 2 onaltılık','1 dörtlük'], n:'Dört hece bir vuruşu dörde böler. Çeyrek vuruşluk nota onaltılıktır.'},
+    {q:'Gösterilen tartım hangi şehrin hecelerine uyar?', vis:{seq:['ankara']}, a:'Ankara', o:['Karaman','Gelibolu','İzmir'], n:'Önce uzun, sonra iki kısa nota var: An-ka-ra. Karaman’da kısalar başta olurdu.'},
+    {q:'Gösterilen tartım hangi şehrin hecelerine uyar?', vis:{seq:['karaman']}, a:'Karaman', o:['Ankara','Gelibolu','Van'], n:'Önce iki kısa, sonra bir uzun nota var: Ka-ra-man. Ankara’da uzun hece başta olurdu.'},
+    {q:'Gösterilen ritim hangi şehir ikilisine uyar?', vis:{seq:['gelibolu','izmir'],per:2}, a:'Gelibolu – İzmir', o:['Ankara – İzmir','Gelibolu – Van','Karaman – Van'], n:'İlk vuruşta dört nota (Ge-li-bo-lu), ikincide iki nota (İz-mir) var. Notaları heceler gibi say.'},
+    {q:'Bir sekizlik + iki onaltılık nota toplam kaç vuruştur?', a:'1 vuruş', o:['1,5 vuruş','2 vuruş','¾ vuruş'], n:'Sekizlik ½, iki onaltılık ¼ + ¼ = ½ vuruştur. ½ + ½ = 1.'},
+    {q:'Bir eserin en küçük anlamlı ritim ya da ezgi yapı taşına ne denir?', a:'Motif', o:['Müzik cümlesi','Ölçü çizgisi','Metronom'], n:'Motif, bir ezgiyi tanımanı sağlayan en küçük parçadır; dildeki sözcük gibi. Cümle ise motiflerden kurulur.'},
+    {q:'Müzik cümlesi nasıl oluşur?', a:'İki motifin birleşmesiyle', o:['Tek bir notayla','Yalnızca ölçü çizgisiyle','Bir hecenin tekrarıyla'], n:'Sözcükler birleşince cümle olur; müzikte de motifler birleşir. Tek nota ya da ölçü çizgisi bir düşünce anlatmaz.'},
+    {q:'“m1 + m1” şeklinde kurulan cümleye ne denir?', a:'Tekrarlanan motifli cümle', o:['Farklı motifli cümle','Tek motifli ölçü','Düzensiz ritim'], n:'Aynı ad iki kez yazılmış: m1 ve yine m1. Demek ki aynı motif tekrar ediyor.'},
+    {q:'“m1 + m2” şeklinde kurulan cümleye ne denir?', a:'Farklı motifli cümle', o:['Tekrarlanan motifli cümle','Tek motifli ölçü','Ön sayım'], n:'Adlar değişmiş: m1’den sonra m2 geliyor. İkinci motif birinciden farklı.'},
+    {q:'Gösterilen müzik cümlesi nasıl bir cümledir?', vis:{seq:[...M.m1,...M.m1],per:4}, a:'Tekrarlanan motifli cümle', o:['Farklı motifli cümle','Tek bir motif','Düzensiz ritim'], n:'İlk dört vuruşla son dört vuruş birebir aynı. Aynı motif iki kez çalınıyor.'},
+    {q:'Gösterilen müzik cümlesi nasıl bir cümledir?', vis:{seq:[...M.m1,...M.m2],per:4}, a:'Farklı motifli cümle', o:['Tekrarlanan motifli cümle','Tek bir motif','Düzensiz ritim'], n:'İlk dört vuruşla son dört vuruş birbirinden farklı. İkinci motif yeni bir ritim getiriyor.'},
+    {q:'4/4\'lük ölçüyü tamamlamak için kaç vuruşluk değer gerekir?', vis:{seq:['izmir','van','ankara',null],per:4}, a:'1 vuruş', o:['2 vuruş','½ vuruş','3 vuruş'], n:'4/4’lük ölçü 4 vuruş ister. Üç şehir üç vuruş doldurdu, geriye 1 vuruş kaldı.'},
+    {q:'2/4\'lük ölçüyü tamamlamak için hangisi eklenebilir?', vis:{seq:['van',null],per:2}, a:'İki sekizlik (İzmir)', o:['İki dörtlük','Bir ikilik','Üç sekizlik'], n:'Ölçü 2 vuruşluk, Van birini doldurdu. Geriye 1 vuruş kaldı; iki sekizlik ½ + ½ = 1 eder.'},
+    {q:'Boş vuruşa “Ti-ti” tartımı gelecek. Hangi şehir yazılmalı?', vis:{seq:['gelibolu',null,'van','van'],per:4}, a:'İzmir', o:['Van','Ankara','Gelibolu'], n:'“Ti-ti” iki eşit nota demektir. İki eşit heceli şehir İz-mir’dir.'},
+    {q:'4/4\'lük bir ölçüyü şehir bloklarıyla doldurmak için kaç şehir gerekir?', a:'4', o:['2','3','8'], n:'Her şehir adı, hecesi kaç olursa olsun 1 vuruştur. Dört vuruş için dört şehir gerekir.'},
   ];
   const card=$('#quizCard'), LEN=8; let qs, i, okN, res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#A85B00':'#EEDDE3')).join('');
@@ -733,18 +734,19 @@ const Game = (()=>{
       vis.onclick=()=>{ if(Audio.active){ stopAllAudio(); return; }
         playSeq(sq,{bpm:76,countIn:2,metro:true,per:q.vis.per||4, on:(b,k)=>lightK(vis,`${b}-${k}`), off:()=>lightK(vis,null)}); };
     } else vis.innerHTML='<div class="qbig">?</div>';
-    const o=el('div','opts');
+    const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(res[i]!=null) return;
         const ok=t===q.a; res[i]=ok?1:0;
         if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); }
         else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,`Doğrusu: ${q.a}`); }
+        why.textContent=q.n;
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     const nb=el('button','btn rose', i<LEN-1?'Sonraki soru →':'Sonucu gör ★'); nb.disabled=true; nb.dataset.primary='';
     nb.onclick=()=>{ if(res[i]==null) return; i++; i<LEN ? draw() : finish(); };
     const row=el('div','center-row'); row.append(nb);
-    card.append(hd, el('div','gq',q.q), vis, o, row);
+    card.append(hd, el('div','gq',q.q), vis, o, why, row);
   }
   function finish(){
     stopAllAudio();

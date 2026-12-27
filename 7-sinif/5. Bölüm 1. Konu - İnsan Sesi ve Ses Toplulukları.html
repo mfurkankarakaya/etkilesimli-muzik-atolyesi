@@ -144,6 +144,7 @@
 .gq{font-size:max(var(--fs-min),1.35rem);font-weight:700;line-height:1.3;color:var(--ink);flex:none}
 .gq b{color:var(--rose)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 .btn.ghost[disabled]{opacity:.45}
 
 /* Pekiştir */
@@ -246,10 +247,10 @@
             <div><div class="kicker">Ses Yüksekliği Haritası</div><h2>Duyduğun Ses Piyanonun Neresinde?</h2></div>
             <div class="legend"><span class="pill">← Kalın · pes</span><span class="pill rose">İnce · tiz →</span></div>
           </div>
-          <div class="sub">Ses çalarken yanan tuşları izleyin: sola gittikçe ses kalınlaşır, sağa gittikçe incelir.</div>
+          <div class="sub">Ses çalarken yanan tuşları izle: sola gittikçe ses kalınlaşır, sağa gittikçe incelir.</div>
           <div class="svgbox inset" id="mStrip"></div>
           <div class="rowfoot">
-            <div class="say" id="mMap">Bir karta dokunun ve yanan tuşları izleyin.<small>İki görevi bitirince 6 sesin aralığı burada renkli şeritlerle açılacak.</small></div>
+            <div class="say" id="mMap">Bir karta dokun ve yanan tuşları izle.<small>İki görevi bitirince 6 sesin aralığı burada renkli şeritlerle açılacak.</small></div>
           </div>
         </div>
       </div>
@@ -268,7 +269,7 @@
           </div>
           <div class="svgbox inset" id="pStrip"></div>
           <div class="rowfoot">
-            <div class="say" id="pSay" style="font-size:max(var(--fs-min),1.08rem)">Altı ses türü, tizden pese.<small>Kadın sesleri üstte, erkek sesleri altta. Şeritler piyanodaki ses aralıklarıdır.</small></div>
+            <div class="say" id="pSay" style="font-size:max(var(--fs-min),1.08rem)">Altı ses türü, tizden pese.<small>Ses telleri yavaş titreşince ses kalınlaşır. Kalın ses, gür ses demek değildir.</small></div>
             <button class="btn rose" id="pAll" data-primary></button>
           </div>
         </div>
@@ -280,7 +281,7 @@
           <div class="kgrid" id="kgrid"></div>
           <div class="kdet inset" id="kdet"></div>
           <div class="rowfoot">
-            <div class="say" id="kSay" style="font-size:max(var(--fs-min),1rem)">Tek seste herkes aynı ezgiyi söyler.<small>Çok seste partiler aynı anda farklı ezgiler söyler.</small></div>
+            <div class="say" id="kSay" style="font-size:max(var(--fs-min),1rem)">Tek seste herkes aynı ezgiyi söyler.<small>Çok ses, çok kişi demek değildir: 100 kişi aynı ezgiyi söylerse koro yine tek seslidir.</small></div>
             <button class="btn ghost" id="kOne"></button>
             <button class="btn rose" id="kAll"></button>
           </div>
@@ -294,12 +295,12 @@
         <div class="card c-green">
           <div class="rowhead">
             <div><div class="kicker k-green">4 Sesli Koro Partisyonu Stüdyosu</div><h2>Soru Sor, Cevap Ver, Koroyla Birleş!</h2>
-              <div class="sub">Bir kutucuğa dokunup o partinin aralığındaki notayı seçin. <b style="color:var(--rose)">S</b> ile partiyi tek başına dinleyin.</div></div>
+              <div class="sub">Bir kutucuğa dokunup o partinin aralığındaki notayı seç. <b style="color:var(--rose)">S</b> ile partiyi tek başına dinle.</div></div>
             <span class="pill gold">4/4 · 4 ölçü</span>
           </div>
           <div class="choir" id="choir"></div>
           <div class="rowfoot">
-            <div class="say" id="cSay" style="font-size:max(var(--fs-min),1.05rem)">Hazır bir düzenleme yükleyin ya da kendi koro partisyonunuzu yazın.<small>Partiler aşağıdan yukarıya: Bas → Tenor → Alto → Soprano.</small></div>
+            <div class="say" id="cSay" style="font-size:max(var(--fs-min),1.05rem)">Hazır bir düzenleme yükle ya da kendi koro partisyonunu yaz.<small>Partiler aşağıdan yukarıya: Bas → Tenor → Alto → Soprano.</small></div>
           </div>
           <div class="picker" id="picker"></div>
         </div>
@@ -486,19 +487,19 @@ function makeStrip(box, cfg={}){
       correct(node, phase===0?'Soprano: en ince kadın sesi!':'Bas: en kalın erkek sesi!');
       phase++; tries=0; tasks(); $('#mScore').textContent=`Puan ${pts}`;
       if(phase===1){ render(); $('#mQ').innerHTML='Şimdi: <span style="color:#4338CA">en kalın (pes) erkek sesi</span> hangisi?';
-        $('#mSay').innerHTML='<b>Soprano</b> bulundu!<small>Şimdi erkek seslerinin en kalınını arayın.</small>'; }
+        $('#mSay').innerHTML='<b>Soprano</b> bulundu!<small>Şimdi erkek seslerinin en kalınını ara.</small>'; }
       else reveal();
     } else {
       tries++;
       const msg = phase===0 ? (v.male?'Bu bir erkek sesi!':'Daha ince bir kadın sesi var!') : (!v.male?'Bu bir kadın sesi!':'Daha kalın bir erkek sesi var!');
       wrong(node, msg); node.classList.add('bad'); setTimeout(()=>node.classList.remove('bad'),900);
-      $('#mSay').innerHTML=`${msg}<small>Sesleri yeniden dinleyip karşılaştırın.</small>`;
+      $('#mSay').innerHTML=`${msg}<small>Sesleri yeniden dinleyip karşılaştır.</small>`;
     }
   }
   function reveal(){
     render(); $('#mQ').textContent='Tüm sesler ortaya çıktı!';
     strip.setBands(VOICES.map((v,i)=>({lo:v.lo, hi:v.hi, col:v.col, row:i, label:`${LET[order.indexOf(i)]} · ${v.n}`})));
-    $('#mSay').innerHTML=`Harika! ${pts} puan topladınız.<small>Kartlara dokunup ses türlerini adlarıyla yeniden dinleyin.</small>`;
+    $('#mSay').innerHTML=`Harika! ${pts} puan topladın.<small>Kartlara dokunup ses türlerini adlarıyla yeniden dinle.</small>`;
     $('#mMap').innerHTML='<b>En ince: Soprano · En kalın: Bas</b><small>Renkli şeritler her ses türünün piyanodaki aralığıdır.</small>';
     setTimeout(()=>Audio.fanfare(), 500);
   }
@@ -506,8 +507,8 @@ function makeStrip(box, cfg={}){
     stopAllAudio(); order=shuffle([0,1,2,3,4,5]); phase=0; tries=0; pts=0; found=[];
     strip.setBands([]); render(); tasks(); $('#mScore').textContent='Puan 0';
     $('#mQ').innerHTML='Hangisi <span style="color:var(--rose)">en ince (tiz) kadın sesi</span>?';
-    $('#mSay').innerHTML='Kartlara dokunarak 6 sesi dinleyin.<small>Doğru kartta “Bu ses!” düğmesine basın.</small>';
-    $('#mMap').innerHTML='Bir karta dokunun ve yanan tuşları izleyin.<small>İki görevi bitirince 6 sesin aralığı burada renkli şeritlerle açılacak.</small>';
+    $('#mSay').innerHTML='Kartlara dokunarak 6 sesi dinle.<small>Doğru kartta “Bu ses!” düğmesine bas.</small>';
+    $('#mMap').innerHTML='Bir karta dokun ve yanan tuşları izle.<small>İki görevi bitirince 6 sesin aralığı burada renkli şeritlerle açılacak.</small>';
   }
   $('#mNew').onclick=newRound;
   newRound();
@@ -631,11 +632,11 @@ const Choir = (()=>{
   function closePick(){ sel=null; pk.classList.remove('show'); paint(); }
   function setCell(x){
     if(!sel) return; const {k,i}=sel, v=VOICES[partOf(k).vi];
-    if(x===H && (i===0 || sc[k][i-1]==null)){ Audio.oops(); toast('Uzatmak için önce bir nota yazın!','no',1400); return; }
+    if(x===H && (i===0 || sc[k][i-1]==null)){ Audio.oops(); toast('Uzatmak için önce bir nota yaz!','no',1400); return; }
     sc[k][i]=x;
     if(x==null) for(let j=i+1;j<N && sc[k][j]===H;j++) sc[k][j]=null;
     if(typeof x==='number'){ Audio.voice(x,null,.55,.8,vOpts(v),'ui'); Bus.emit('note',x); setTimeout(()=>{ if(!Audio.active) Bus.emit('note',null); },600);
-      $('#cSay').innerHTML=`<b style="color:${v.col}">${v.n}</b>: ${Math.floor(i/4)+1}. ölçü ${i%4+1}. vuruşa <b>${nameO(x)}</b> yazıldı.<small>${i<8?'Soru cümlesindesiniz (1.–2. ölçü).':'Cevap cümlesindesiniz (3.–4. ölçü).'}</small>`; }
+      $('#cSay').innerHTML=`<b style="color:${v.col}">${v.n}</b>: ${Math.floor(i/4)+1}. ölçü ${i%4+1}. vuruşa <b>${nameO(x)}</b> yazıldı.<small>${i<8?'Soru cümlesindesin (1.–2. ölçü).':'Cevap cümlesindesin (3.–4. ölçü).'}</small>`; }
     if(i<N-1) openPick(k,i+1); else closePick();
   }
   function play(only, done){
@@ -662,7 +663,7 @@ const Choir = (()=>{
   function load(key){ stopAllAudio(); const P=PRE[key]; PARTS.forEach(p=>sc[p.k]=[...P[p.k]]); closePick(); $('#cSay').innerHTML=P.say; Audio.bell(84,null,.5,.08); toast(P.name,'info',1100); }
   soundButton($('#cPlay'),'Tüm Koroyu Çal', d=>play(null,d));
   $('#cPre1').onclick=()=>load('qa'); $('#cPre2').onclick=()=>load('harm');
-  $('#cClear').onclick=()=>{ stopAllAudio(); sc=blank(); closePick(); $('#cSay').innerHTML='Boş sayfa açıldı.<small>Bir kutucuğa dokunun ve partinin aralığındaki notalardan seçin.</small>'; };
+  $('#cClear').onclick=()=>{ stopAllAudio(); sc=blank(); closePick(); $('#cSay').innerHTML='Boş sayfa açıldı.<small>Bir kutucuğa dokun ve partinin aralığındaki notalardan seç.</small>'; };
   $$('#cTempo button').forEach(b=>b.onclick=()=>{ bpm=+b.dataset.b; $$('#cTempo button').forEach(x=>x.classList.toggle('on',x===b)); });
   $('#cMet').onclick=e=>{ met=!met; e.currentTarget.classList.toggle('on',met); };
   PARTS.forEach(p=>sc[p.k]=[...PRE.qa[p.k]]); paint();
@@ -704,7 +705,7 @@ const Game = (()=>{
     const snd=el('button','btn rose'); snd.dataset.primary='';
     const hb=el('button','btn ghost','İpucu: Piyanoda Göster');
     const row=el('div','center-row'); row.append(snd, hb, nextBtn());
-    arena.append(header(mode==='women'?'Kadın sesleri':mode==='men'?'Erkek sesleri':'6 ses türü'), el('div','gq','Dinleyin: bu ezgiyi <b>hangi ses türü</b> söylüyor?'), box, o, why, row);
+    arena.append(header(mode==='women'?'Kadın sesleri':mode==='men'?'Erkek sesleri':'6 ses türü'), el('div','gq','Dinle: bu ezgiyi <b>hangi ses türü</b> söylüyor?'), box, o, why, row);
     const strip=makeStrip(box,{rows:1, rowH:36, follow:false}); strip.col=GOLD;
     soundButton(snd,'Sesi Dinle', d=>{
       Audio.begin(()=>{ if(!done) strip.light([]); d(); });
@@ -720,35 +721,35 @@ const Game = (()=>{
 /* ---------- 5) PEKİŞTİR: Ses türleri ve korolar değerlendirmesi ---------- */
 (function review(){
   const POOL=[
-    {q:'Kadın seslerinin en incesi (tizi) hangisidir?', a:'Soprano', o:['Alto','Mezzosoprano','Tenor']},
-    {q:'Kadın seslerinin en kalını (pesi) hangisidir?', a:'Alto', o:['Soprano','Mezzosoprano','Bariton']},
-    {q:'Erkek seslerinin en incesi (tizi) hangisidir?', a:'Tenor', o:['Bas','Bariton','Alto']},
-    {q:'Erkek seslerinin en kalını (pesi) hangisidir?', a:'Bas', o:['Bariton','Tenor','Alto']},
-    {q:'Orta kalınlıktaki kadın sesine ne ad verilir?', a:'Mezzosoprano', o:['Bariton','Alto','Soprano']},
-    {q:'Orta kalınlıktaki erkek sesine ne ad verilir?', a:'Bariton', o:['Mezzosoprano','Tenor','Bas']},
-    {q:'Aşağıdakilerden hangisi bir kadın ses türü değildir?', a:'Bariton', o:['Soprano','Alto','Mezzosoprano']},
-    {q:'Aşağıdakilerden hangisi bir erkek ses türü değildir?', a:'Alto', o:['Tenor','Bariton','Bas']},
-    {q:'İnsan sesiyle seslendirilen müziğe ne ad verilir?', a:'Vokal müzik', o:['Enstrümantal müzik','Elektronik müzik','Mekanik müzik']},
-    {q:'Kadın ve erkek seslerinin birlikte söylediği koroya ne denir?', a:'Karma koro', o:['Çocuk korosu','Erkekler korosu','Kadınlar korosu']},
-    {q:'Yalnızca tenor, bariton ve bas seslerinden oluşan koro hangisidir?', a:'Erkekler korosu', o:['Karma koro','Kadınlar korosu','Çocuk korosu']},
-    {q:'Soprano, mezzosoprano ve alto seslerinden oluşan koro hangisidir?', a:'Kadınlar korosu', o:['Erkekler korosu','Karma koro','Çocuk korosu']},
-    {q:'Sesi henüz değişmemiş öğrencilerin oluşturduğu koro hangisidir?', a:'Çocuk korosu', o:['Karma koro','Erkekler korosu','Kadınlar korosu']},
-    {q:'Partilerin aynı anda farklı ezgiler söylediği koroya ne denir?', a:'Çok sesli koro', o:['Tek sesli koro','Solo','Ses grubu']},
-    {q:'Dört sesli karma koroda en üstteki parti hangisidir?', a:'Soprano', o:['Alto','Tenor','Bas']},
-    {q:'Dört sesli karma koroda en alttaki parti hangisidir?', a:'Bas', o:['Tenor','Alto','Bariton']},
-    {q:'Dört sesli korodaki partilerin yukarıdan aşağıya sırası hangisidir?', a:'Soprano – Alto – Tenor – Bas', o:['Bas – Tenor – Alto – Soprano','Soprano – Tenor – Alto – Bas','Alto – Soprano – Bas – Tenor']},
-    {q:'Koroda aynı ezgiyi söyleyen ses grubuna ne ad verilir?', a:'Parti', o:['Ölçü','Akor','Aralık']},
+    {q:'Kadın seslerinin en incesi (tizi) hangisidir?', a:'Soprano', o:['Alto','Mezzosoprano','Tenor'], n:'Soprano en üste çıkar. Tenor da incedir, ama erkek sesidir ve sopranodan aşağıda kalır.'},
+    {q:'Kadın seslerinin en kalını (pesi) hangisidir?', a:'Alto', o:['Soprano','Mezzosoprano','Bariton'], n:'Alto kadın seslerinin en alttakidir. Bariton daha kalındır, ama erkek sesidir.'},
+    {q:'Erkek seslerinin en incesi (tizi) hangisidir?', a:'Tenor', o:['Bas','Bariton','Alto'], n:'Tenor erkek seslerinin en üsttekidir. Alto ondan da incedir, ama kadın sesidir.'},
+    {q:'Erkek seslerinin en kalını (pesi) hangisidir?', a:'Bas', o:['Bariton','Tenor','Alto'], n:'Bas en altta kalır; ses telleri en yavaş titreşendir. Bariton onun bir üstündedir.'},
+    {q:'Orta kalınlıktaki kadın sesine ne ad verilir?', a:'Mezzosoprano', o:['Bariton','Alto','Soprano'], n:'“Mezzo” İtalyancada yarı, orta demektir: Soprano ile altonun ortası. Bariton da ortadadır, ama erkek sesidir.'},
+    {q:'Orta kalınlıktaki erkek sesine ne ad verilir?', a:'Bariton', o:['Mezzosoprano','Tenor','Bas'], n:'Bariton, tenor ile bas ortasındadır. Mezzosoprano da orta sestir, ama kadın sesidir.'},
+    {q:'Aşağıdakilerden hangisi bir kadın ses türü değildir?', a:'Bariton', o:['Soprano','Alto','Mezzosoprano'], n:'Bariton erkek sesidir. Kadın sesleri soprano, mezzosoprano ve altodur.'},
+    {q:'Aşağıdakilerden hangisi bir erkek ses türü değildir?', a:'Alto', o:['Tenor','Bariton','Bas'], n:'Alto en kalın kadın sesidir. Kalın olduğu için erkek sesiyle karıştırılır.'},
+    {q:'İnsan sesiyle seslendirilen müziğe ne ad verilir?', a:'Vokal müzik', o:['Enstrümantal müzik','Elektronik müzik','Mekanik müzik'], n:'Vokal, “sesle ilgili” demektir. Enstrümantal müzikte ise ezgiyi çalgılar taşır.'},
+    {q:'Kadın ve erkek seslerinin birlikte söylediği koroya ne denir?', a:'Karma koro', o:['Çocuk korosu','Erkekler korosu','Kadınlar korosu'], n:'“Karma” karışık demektir. Kadın ve erkek sesleri bir arada olunca koronun ses alanı genişler.'},
+    {q:'Yalnızca tenor, bariton ve bas seslerinden oluşan koro hangisidir?', a:'Erkekler korosu', o:['Karma koro','Kadınlar korosu','Çocuk korosu'], n:'Üçü de erkek ses türüdür. Aralarında bir soprano ya da alto olsaydı karma koro olurdu.'},
+    {q:'Soprano, mezzosoprano ve alto seslerinden oluşan koro hangisidir?', a:'Kadınlar korosu', o:['Erkekler korosu','Karma koro','Çocuk korosu'], n:'Üçü de kadın ses türüdür: ince, orta ve kalın.'},
+    {q:'Sesi henüz değişmemiş öğrencilerin oluşturduğu koro hangisidir?', a:'Çocuk korosu', o:['Karma koro','Erkekler korosu','Kadınlar korosu'], n:'Ergenlikte ses telleri uzar ve ses kalınlaşır. Bu değişimden önce kız ve erkek çocukların sesi birbirine benzer.'},
+    {q:'Partilerin aynı anda farklı ezgiler söylediği koroya ne denir?', a:'Çok sesli koro', o:['Tek sesli koro','Solo','Ses grubu'], n:'Ayrı ezgiler üst üste binince çok seslilik doğar. Kişi sayısı değil, aynı anda duyulan farklı ezgi sayısı önemlidir.'},
+    {q:'Dört sesli karma koroda en üstteki parti hangisidir?', a:'Soprano', o:['Alto','Tenor','Bas'], n:'Partiler inceden kalına dizilir. En ince ses sopranodur, bu yüzden en üstte yazılır.'},
+    {q:'Dört sesli karma koroda en alttaki parti hangisidir?', a:'Bas', o:['Tenor','Alto','Bariton'], n:'En kalın ses en alta yazılır. Bas, akorun üzerine kurulduğu temel sesi verir.'},
+    {q:'Dört sesli korodaki partilerin yukarıdan aşağıya sırası hangisidir?', a:'Soprano – Alto – Tenor – Bas', o:['Bas – Tenor – Alto – Soprano','Soprano – Tenor – Alto – Bas','Alto – Soprano – Bas – Tenor'], n:'Sıra inceden kalına gider: önce iki kadın sesi (Soprano, Alto), sonra iki erkek sesi (Tenor, Bas).'},
+    {q:'Koroda aynı ezgiyi söyleyen ses grubuna ne ad verilir?', a:'Parti', o:['Ölçü','Akor','Aralık'], n:'Parti, koronun içindeki takımdır; hepsi aynı ezgiyi söyler. Akor ise aynı anda duyulan seslerin kendisidir.'},
     {listen:0}, {listen:2}, {listen:3}, {listen:5},
   ];
   const card=$('#quizCard'), LEN=8; let qs, i, okN, res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#A85B00':'#EEDDE3')).join('');
   function prep(q){
     if(q.listen!=null){ const v=VOICES[q.listen], others=shuffle(VOICES.filter((_,j)=>j!==q.listen).map(w=>w.n)).slice(0,3);
-      return {...q, q:'Dinlediğiniz ezgiyi hangi ses türü söylüyor?', a:v.n, opts:shuffle([v.n,...others])}; }
+      return {...q, q:'Dinlediğin ezgiyi hangi ses türü söylüyor?', a:v.n, opts:shuffle([v.n,...others])}; }
     return {...q, opts:shuffle([q.a,...q.o])};
   }
   function start(){
-    qs=shuffle([...shuffle(POOL).slice(0,LEN-1).map(prep), {order:true, q:'Ses türlerini <b>inceden (tiz) kalına (pes)</b> doğru sıralayın.'}]);
+    qs=shuffle([...shuffle(POOL).slice(0,LEN-1).map(prep), {order:true, q:'Ses türlerini <b>inceden (tiz) kalına (pes)</b> doğru sırala.'}]);
     i=0; okN=0; res=[]; stars(0);
     $('#qMedal').textContent='Ses Kâşifi rozeti'; $('#qMedalSub').textContent='Testi bitir, yıldızlarını topla!'; draw();
   }
@@ -774,7 +775,7 @@ const Game = (()=>{
       b.onclick=()=>{ if(res[i]!=null) return; const ok=t===q.a; res[i]=ok?1:0;
         if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); }
         else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,`Doğrusu: ${q.a}`); }
-        if(q.listen!=null) why.textContent=`${q.a}: ${VOICES[q.listen].d}.`;
+        why.textContent = q.listen!=null ? `${q.a}: ${VOICES[q.listen].d}. Emin olamazsan aynı ezgiyi içinden söyle: Zorlanmadan çıkabildiğin yer sana ipucu verir.` : q.n;
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     const row=el('div','center-row'); row.append(nb);
@@ -796,7 +797,7 @@ const Game = (()=>{
     undo.onclick=()=>{ if(checked) return; seq.pop(); drawO(); };
     chk.onclick=()=>{ if(checked||seq.length<6) return; checked=true; const ok=seq.every((v,s)=>v===s); res[i]=ok?1:0; if(ok) okN++;
       drawO(); ok ? correct(chk,'Sıralama doğru!') : wrong(chk,'Bazı yerler karıştı!');
-      why.textContent='Doğru sıra: Soprano → Mezzosoprano → Alto → Tenor → Bariton → Bas';
+      why.textContent='Doğru sıra: Soprano → Mezzosoprano → Alto → Tenor → Bariton → Bas. Önce üç kadın sesi, sonra üç erkek sesi gelir.';
       nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
     ow.append(ax, slots, chips);
     const row=el('div','center-row'); row.append(undo, chk, nb);

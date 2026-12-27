@@ -371,7 +371,7 @@ const APPS = [
     file:"genel/Günlük Müzik Egzersiz ve Kulak Stüdyosu.html",
     title:"Günlük Müzik Egzersiz & Kulak Stüdyosu",
     short:"Ses ısıtma, Sol/Fa/Do anahtarı atölyesi, sınırsız nota avı, tiz-pes kulak eğitimi ve ritim diktesi.",
-    long:"Her dersin başında veya bireysel pratiklerde kullanılabilecek; Sol, Fa ve Do anahtarı seçenekli sınırsız nota okuma, ezgi yankısı, tiz-pes ayrımı ve ritim diktesi kokpiti.",
+    long:"Her dersin başında veya bireysel pratiklerde kullanılabilecek; Sol, Fa ve Do anahtarı seçenekli sınırsız nota okuma, ezgi yankısı, tiz-pes ayrımı ve ritim diktesi stüdyosu.",
     skills:["Sol · Fa · Do Anahtarı","Kulak Eğitimi","Ritim Diktesi"],
     keys:"günlük egzersiz kokpit sol fa do anahtarı nota avı kulak ritim ısıtma konservatuvar tiyatro",
     theme:["#2459C4","#1D3F7F","#E9F0FB"]
@@ -444,10 +444,10 @@ const APPS = [
     id:"6-birlikte-soyleyelim", grade:"6", ill:"koro",
     file:"6-sinif/1. Tema 2. Konu - Farklı Türlerde Birlikte Söyleyelim.html",
     title:"Farklı Türlerde Birlikte Söyleyelim",
-    short:"Koro, solo ve eşlikli söyleme türleri; ses örnekleriyle etkileşimli koro dinleme atölyesi.",
-    long:"Koro, solo ve eşlikli söyleme türlerini tanıyan; çok sesli dinleme ve vokal sentez atölyesiyle sesleri katman katman ayrıştıran uygulama.",
-    skills:["Çok Seslilik","Koro Bilinci","Eleştirel Dinleme"],
-    keys:"koro solo eşlik vokal şarkı söyleme çok sesli 6. sınıf",
+    short:"Nefes ve duruş hazırlığından sonra 4/4'lük ve 2/4'lük iki şarkıyı karaokeyle birlikte söyleme atölyesi.",
+    long:"Diyafram nefesi ve doğru duruşla başlar, Anadolu haritasında ezgi ezgi gezer; nefes yerlerini ve röprizleri izleyerek şarkı söyleme, ardından ölçüyü kulaktan bulma oyunu.",
+    skills:["Doğru Nefes","Ölçü Takibi","Röpriz"],
+    keys:"nefes diyafram duruş röpriz karaoke ölçü koro şarkı söyleme 6. sınıf",
     theme:["#0B766C","#0D5753","#E4F3F1"]
   },
   {
@@ -567,7 +567,7 @@ const APPS = [
     file:"7-sinif/5. Bölüm 2. Konu - Çalgı Türleri ve Toplulukları.html",
     title:"Çalgı Türleri ve Toplulukları",
     short:"Türk Müziği, Klasik Batı ve Türk Dünyası çalgıları ile 5 büyük çalgı topluluğu sahnesi.",
-    long:"Senfoni orkestrasından oda müziğine, Türk halk ve sanat müziği topluluklarından Türk dünyası çalgılarına kapsamlı sahne rehberi.",
+    long:"Bando, pop, caz ve Klasik Batı orkestrasından Türk müziği topluluklarına; çalgıları ailelerine ayırıp doğru sahneye yerleştirme.",
     skills:["Orkestra Düzeni","Çalgı Kültürleri","Topluluk Türleri"],
     keys:"çalgı türleri orkestra senfoni oda müziği türk dünyası topluluk 7. sınıf",
     theme:["#6D3BD1","#4F2F98","#F1EBFC"]
@@ -608,9 +608,9 @@ const APPS = [
     id:"8-sol-mi", grade:"8", ill:"solmi",
     file:"8-sinif/3. Bölüm 1. Konu - Sol Majör ve Mi Minör Diziler.html",
     title:"Sol Majör ve Mi Minör Diziler",
-    short:"Fa# donanımını dizekte gör, klavyede bul; Sevinçle ve Mi Minör Ezgi'yi dinle, neşeli ile hüzünlü tınıyı ayırt et.",
-    long:"Fa natürel ve Fa# ile çalınan Sol dizisini karşılaştırma, dizek ve klavye laboratuvarında Sol Majör ile Mi Minör dizilerini çalma, donanımı unutulmuş ölçüde Fa'yı Fa# yapma ve Donanım Kilidi & Duygu Dedektifi oyunu.",
-    skills:["Tek Diyezli Diziler","Fa# Donanımı","Neşeli – Hüzünlü Tını"],
+    short:"Fa# donanımını dizekte gör, klavyede bul; Sevinçle ve Mi Minör Ezgi'yi dinle, dizileri tam ve yarım seslerinden tanı.",
+    long:"Fa natürel ve Fa# ile çalınan Sol dizisini karşılaştırma, dizek ve klavye laboratuvarında Sol Majör ile Mi Minör dizilerini çalma, donanımı unutulmuş ölçüde Fa'yı Fa# yapma ve Donanım Kilidi & Dizi Dedektifi oyunu.",
+    skills:["Tek Diyezli Diziler","Fa# Donanımı","Tam ve Yarım Ses"],
     keys:"sol majör mi minör dizi fa diyez tek diyez donanım sevinçle mi minör ezgi dizek klavye 8. sınıf",
     theme:["#B24A08","#7E3A0F","#FCF0E3"]
   },
@@ -618,8 +618,8 @@ const APPS = [
     id:"8-fa-re", grade:"8", ill:"fare",
     file:"8-sinif/3. Bölüm 2. Konu - Fa Majör ve Re Minör Diziler.html",
     title:"Fa Majör ve Re Minör Diziler",
-    short:"Sib donanımını dizekte gör, klavyede bul; Rüya Dolu Yıllar'ı Moderato ve Andante dinle, parlak ile hüzünlü tınıyı ayırt et.",
-    long:"Si natürel ve Sib ile çalınan Fa dizisini karşılaştırma, dizek ve klavye laboratuvarında Fa Majör ile Re Minör dizilerini çalma, tempoyu değiştirerek şarkıyı takip etme, donanımı unutulmuş ölçüde Si'yi Sib yapma ve Bemol Kilidi & Duygu Dedektifi oyunu.",
+    short:"Sib donanımını dizekte gör, klavyede bul; Rüya Dolu Yıllar'ı Moderato ve Andante dinle, dizileri tam ve yarım seslerinden tanı.",
+    long:"Si natürel ve Sib ile çalınan Fa dizisini karşılaştırma, dizek ve klavye laboratuvarında Fa Majör ile Re Minör dizilerini çalma, tempoyu değiştirerek şarkıyı takip etme, donanımı unutulmuş ölçüde Si'yi Sib yapma ve Bemol Kilidi & Dizi Dedektifi oyunu.",
     skills:["Tek Bemollü Diziler","Sib Donanımı","Moderato – Andante"],
     keys:"fa majör re minör dizi si bemol tek bemol donanım rüya dolu yıllar doğanın şarkısı moderato andante dizek klavye 8. sınıf",
     theme:["#B24A08","#7E3A0F","#FCF0E3"]

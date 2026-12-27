@@ -28,6 +28,11 @@
 .cpath{fill:none;stroke:var(--rose);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;opacity:.55}
 .cur-l{stroke:var(--gold-d);stroke-width:4;opacity:0}
 .cn.fa{fill:var(--rose);stroke:var(--rose-d)}
+/* Birleşme gösterimi: dörtlü / üst bölüm ayraçları ve ortak ses */
+.jn{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round} .jn.lo{stroke:var(--rose)} .jn.hi{stroke:var(--sky)}
+.jt{font-size:20px;font-weight:700;text-anchor:middle} .jt.lo{fill:var(--rose-d)} .jt.hi{fill:var(--sky-d)}
+.jd{fill:#fff;stroke:var(--gold-d);stroke-width:4} .jl{stroke:var(--gold-d);stroke-width:3;stroke-dasharray:10 7} .jk{font-size:17px;font-weight:700;fill:var(--gold-d)}
+.cn.lo:not(.lit){fill:var(--rose);stroke:var(--rose-d)} .cn.hi:not(.lit){fill:var(--sky);stroke:var(--sky-d)} .cn.jo:not(.lit){fill:#fff;stroke:var(--gold-d);stroke-width:4}
 .gtxt{font-size:30px;font-weight:700;fill:var(--ink-3);text-anchor:middle}
 /* Isınma kutuları */
 .tiles{display:grid;gap:.7rem;flex:1;min-height:var(--esnek);align-content:start}
@@ -97,6 +102,7 @@
 .opt.ok{background:var(--green-s);border-color:var(--green);box-shadow:none} .opt.ok .no{background:var(--green)}
 .opt.bad{background:var(--err-s);border-color:var(--err);box-shadow:none} .opt.bad .no{background:var(--err)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .qprog{display:flex;gap:.35rem;align-items:center}
@@ -182,9 +188,9 @@
         <div class="card c-plum">
           <div class="rowhead"><div><div class="kicker">Sınıflandırma</div><h2>Makamlar Üçe Ayrılır</h2></div></div>
           <div class="tiles">
-            <button class="mtile" id="tBasit"><b>Basit</b><span>Tek bir dizi üzerine kurulur.</span><small>Örnek: Kürdi</small></button>
+            <button class="mtile" id="tBasit"><b>Basit</b><span>Tek bir dizi üzerine kurulur: bir dörtlü, bir beşli.</span><small>Kürdi = Kürdi dörtlüsü (La–Re) + Buselik beşlisi (Re–La)</small></button>
             <button class="mtile t2" id="tSed"><b>Şed (Göçürülmüş)</b><span>Basit makamın başka perdeye taşınmış hâlidir.</span><small>Örnek: Re'ye göçürülmüş Kürdi</small></button>
-            <button class="mtile t3" id="tBilesik"><b>Bileşik</b><span>İki ayrı makamın dizisi birleşir.</span><small>Örnek: Muhayyerkürdi</small></button>
+            <button class="mtile t3" id="tBilesik"><b>Bileşik</b><span>İki makam art arda gelir, ortak bir seste birleşir.</span><small>Muhayyerkürdi: önce Muhayyer, Neva'dan (Re) sonra Kürdi dörtlüsü</small></button>
           </div>
           <div class="rowfoot"><div class="say" id="tSay" style="font-size:max(var(--fs-min),1.05rem)">Bir kutuya dokun ve dinle.</div></div>
         </div>
@@ -303,7 +309,7 @@ const PERDE=['Dügâh','Kürdi','Çargâh','Neva','Hüseyni','Acem','Gerdâniye'
 const PNOTE=['La','Sib','Do','Re','Mi','Fa','Sol','La'];
 const MK={
   kurdi:{nm:'Kürdi',tur:'Basit makam',seyir:'Çıkıcı',gen:'Dügâh (La) civarından başlar, yukarı çıkar; Neva ve Hüseyni üzerinde durur, Dügâh\'a iner.'},
-  muh:{nm:'Muhayyerkürdi',tur:'Bileşik makam',seyir:'İnici',gen:'Muhayyer (tiz La) civarından başlar, basamak basamak iner, Dügâh\'ta karar verir.'},
+  muh:{nm:'Muhayyerkürdi',tur:'Bileşik makam',seyir:'İnici',gen:'Muhayyer (tiz La) civarından başlar, basamak basamak iner; Neva\'dan (Re) sonra Kürdi dörtlüsüyle Dügâh\'ta karar verir.'},
   acem:{nm:'Acemkürdi',tur:'Bileşik makam',seyir:'İnici',gen:'Tiz bölgeden başlar, Acem (Fa) perdesini vurgular, inerek Dügâh\'ta karar verir.'}
 };
 const USUL={u44:{n:8,g:[2,2,2,2],nm:'4/4'},u98:{n:9,g:[2,2,2,3],nm:'9/8'},u108:{n:10,g:[3,2,2,3],nm:'10/8'}};
@@ -376,7 +382,7 @@ function gen(k,u,bars=4){ let ml; for(let i=0;i<60;i++){ ml=genRaw(k,u,bars); if
 
 /* ---------- Seyir grafiği (SVG) ---------- */
 function roll(box,ml,o={}){
-  const W=1000, LH=44, H=LH*8+34, x0=175, x1=W-16, T=ml.total, u=(x1-x0)/T;
+  const W=1000, LH=44, H=LH*8+34, x0=o.join?222:175, x1=W-16, T=ml.total, u=(x1-x0)/T;
   const ly=d=>H-26-(d+.5)*LH; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;
   for(let d=0;d<8;d++){
     const cls=d===0?'karar':d===o.strong?'guclu':d%2?'alt':'';
@@ -384,8 +390,11 @@ function roll(box,ml,o={}){
     s+=`<text class="lt ${d===0?'k':d===o.strong?'g':''}" x="${x0-16}" y="${ly(d)+8}">${PERDE[d]}</text>`;
   }
   let tt=0, bs=-1; ml.notes.forEach(n=>{ if(n.bar!==bs){ bs=n.bar; s+=`<line class="bar-l" x1="${x0+n.t*u}" x2="${x0+n.t*u}" y1="6" y2="${H-26}"/>`; } });
+  /* o.join: altta Kürdi dörtlüsü (Dügâh–Neva), üstte o.join adlı bölüm; ikisi Neva'da (Re) birleşir */
+  if(o.join){ const y0=ly(0)+LH/2-4, yj=ly(3), y7=ly(7)-LH/2+4, br=(a,b,c)=>`<path class="jn ${c}" d="M48 ${a}H38V${b}H48"/>`, tx=(y,t,c)=>`<text class="jt ${c}" x="22" y="${y}" transform="rotate(-90 22 ${y})">${t}</text>`;
+    s+=br(y0,yj+7,'lo')+br(yj-7,y7,'hi')+tx((y0+yj)/2,'Kürdi dörtlüsü','lo')+tx((yj+y7)/2,o.join,'hi')+`<line class="jl" x1="${x0-8}" x2="${x1+8}" y1="${yj}" y2="${yj}"/><circle class="jd" cx="43" cy="${yj}" r="9"/><text class="jk" x="${x0-8}" y="${H-6}">○ Birleşme sesi: Neva (Re)</text>`; }
   s+=`<polyline class="cpath" points="${ml.notes.map(n=>`${x0+(n.t+n.len/2)*u},${ly(n.d)}`).join(' ')}"/>`;
-  ml.notes.forEach((n,i)=>{ s+=`<rect class="cn ${n.d===5&&ml.k==='acem'?'fa':''}" data-i="${i}" x="${x0+n.t*u+2}" y="${ly(n.d)-14}" width="${Math.max(10,n.len*u-4)}" height="28" rx="9"/>`; });
+  ml.notes.forEach((n,i)=>{ s+=`<rect class="cn ${o.join?(n.d<3?'lo':n.d>3?'hi':'jo'):n.d===5&&ml.k==='acem'?'fa':''}" data-i="${i}" x="${x0+n.t*u+2}" y="${ly(n.d)-14}" width="${Math.max(10,n.len*u-4)}" height="28" rx="9"/>`; });
   s+=`<text class="tag" x="${x1}" y="${H-4}" style="text-anchor:end">${ml.nm||''}</text></svg>`;
   box.innerHTML=s; const rs=[...box.querySelectorAll('.cn')];
   return { lit:(i,on)=>rs[i]&&rs[i].classList.toggle('lit',on), clear:()=>rs.forEach(r=>r.classList.remove('lit')) };
@@ -406,16 +415,16 @@ const stairs=()=>({k:'kurdi',u:'u44',nm:'Dizi',notes:[0,1,2,3,4,5,6,7].map((d,i)
 /* ---------- 1) ISINMA: dizi mi, makam mı? ---------- */
 const Warm=(function(){
   const box=$('#wGraph'), say=$('#wSay'), tsay=$('#tSay'); let g;
-  const show=(ml,txt,strong)=>{ g=roll(box,ml,{strong}); say.textContent=txt; };
+  const show=(ml,txt,strong,join)=>{ g=roll(box,ml,{strong,join}); say.textContent=txt; };
   const TXT={dizi:'Dizi: sesler sırayla dizilir, hiçbirinde özellikle durulmaz.', seyir:'Makam: ezgi bir yol izler, bazı seslerde durur ve karar sesine döner.'};
   show(stairs(),TXT.dizi);
   const b1=$('#wScale'), b2=$('#wSeyir');
   soundButton(b1,'Diziyi Dinle',d=>{ show(stairs(),TXT.dizi); Audio.begin(()=>{ g.clear(); d(); }); const ml=stairs(); endAt(playMel(ml,'ney',.3,{pulse:false,cb:(i,on)=>g.lit(i,on)})); });
   soundButton(b2,'Seyri Dinle',d=>{ const ml=exem('kurdi'); show(ml,TXT.seyir,3); Audio.begin(()=>{ g.clear(); d(); }); endAt(playMel(ml,'ney',SP,{cb:(i,on)=>g.lit(i,on)})); });
-  const T={ tBasit:['Basit makam: tek bir dizi üzerine kurulur. Kürdi böyledir.',()=>exem('kurdi'),0],
+  const T={ tBasit:['Kürdi dörtlüsü (La–Sib–Do–Re) ile Buselik beşlisi (Re–Mi–Fa–Sol–La) Neva (Re) sesinde birleşir ve tek bir dizi olur.',()=>exem('kurdi'),0,'Buselik beşlisi'],
             tSed:['Şed (göçürülmüş) makam: aynı makam, dizisi başka bir perdeye taşınarak çalınır. Seyir aynı kalır, ses yükselir.',()=>exem('kurdi'),5],
-            tBilesik:['Bileşik makam: iki ayrı makamın dizisi birleşir. Muhayyerkürdi, Muhayyer ile Kürdi\'nin birleşimidir.',()=>exem('muh'),0] };
-  Object.keys(T).forEach(id=>{ $('#'+id).onclick=()=>{ const [txt,mk,sh]=T[id]; tsay.textContent=txt; const ml=mk(); show(ml,MK[ml.k].nm+' seyri',id==='tBilesik'?7:3);
+            tBilesik:['Ezgi Muhayyer makamıyla tiz La\'dan iner. Neva (Re) sesine gelince Kürdi dörtlüsüne geçer: Re–Do–Sib–La. Böylece Dügâh\'ta (La) biter.',()=>exem('muh'),0,'Muhayyer bölümü'] };
+  Object.keys(T).forEach(id=>{ $('#'+id).onclick=()=>{ const [txt,mk,sh,jn]=T[id]; tsay.textContent=txt; const ml=mk(); show(ml,MK[ml.k].nm+' seyri'+(jn?': mavi üst bölüm, kırmızı Kürdi dörtlüsü, beyaz birleşme sesi.':''),jn?null:3,jn);
     run(()=>playMel(ml,'ney',SP,{shift:sh,cb:(i,on)=>g.lit(i,on)}),()=>g.clear()); }; });
 })();
 
@@ -502,22 +511,24 @@ const Game=(()=>{
 const Review=(function(){
   const NMS=['Kürdi','Muhayyerkürdi','Acemkürdi'];
   const POOL=[
-    {q:'Dizi ile makamı ayıran en önemli özellik hangisidir?', a:'Makamın seyri (durak, güçlü ses, yön) olması', o:['Makamda daha çok ses olması','Makamın hep hızlı çalınması','Dizinin ölçüsü olması']},
-    {q:'Kürdi makamının karar sesi hangisidir?', a:'Dügâh (La)', o:['Rast (Sol)','Çargâh (Do)','Neva (Re)']},
-    {q:'Kürdi makamının seyri genel olarak nasıldır?', a:'Çıkıcı', o:['İnici','Hep aynı seste','Seyri yoktur']},
-    {q:'Muhayyerkürdi hangi perde civarından başlar?', a:'Muhayyer (tiz La)', o:['Dügâh (La)','Kürdi (Sib)','Neva (Re)']},
-    {q:'Muhayyerkürdi nasıl bir seyir izler?', a:'İnici', o:['Çıkıcı','Düz','Seyri yoktur']},
-    {q:'Acemkürdi seyrinde hangi perde vurgulanır?', a:'Acem (Fa)', o:['Kürdi (Sib)','Hüseyni (Mi)','Dügâh (La)']},
-    {q:'Tek bir diziden oluşan makam hangi türdendir?', a:'Basit makam', o:['Bileşik makam','Şed makam','Seyir makamı']},
-    {q:'İki makamın dizisinin birleşmesiyle oluşan makam hangi türdendir?', a:'Bileşik makam', o:['Basit makam','Şed makam','Dizi makam']},
-    {q:'Basit bir makamın başka bir perdeye taşınarak çalınmasına ne denir?', a:'Şed (göçürülmüş) makam', o:['Bileşik makam','Basit makam','Çıkıcı makam']},
-    {q:'Kürdi ailesi makamlarının donanımında hangi ses vardır?', a:'Sib', o:['Fa#','Mib','Hiçbiri']},
-    {q:'Muhayyerkürdi hangi iki makamın birleşimidir?', a:'Muhayyer ve Kürdi', o:['Acem ve Kürdi','Rast ve Kürdi','Hicaz ve Kürdi']},
-    {q:'"Al Fadimem" türküsü hangi makam ve usuldedir?', a:'Kürdi · 10/8', o:['Muhayyerkürdi · 9/8','Muhayyerkürdi · 4/4','Acemkürdi · 10/8']},
-    {q:'"Evlerinin Önü Handır" türküsü hangi makam ve usuldedir?', a:'Muhayyerkürdi · 9/8', o:['Kürdi · 10/8','Muhayyerkürdi · 4/4','Kürdi · 4/4']},
-    {q:'"Çökertme" türküsü hangi makam ve usuldedir?', a:'Muhayyerkürdi · 4/4', o:['Kürdi · 10/8','Muhayyerkürdi · 9/8','Acemkürdi · 9/8']},
-    {q:'Çalan ezgi hangi makamdan?', ear:'kurdi', a:'Kürdi', o:['Muhayyerkürdi','Acemkürdi']},
-    {q:'Çalan ezgi hangi makamdan?', ear:'muh', a:'Muhayyerkürdi', o:['Kürdi','Acemkürdi']},
+    {q:'Dizi ile makamı ayıran en önemli özellik hangisidir?', a:'Makamın seyri (durak, güçlü ses, yön) olması', o:['Makamda daha çok ses olması','Makamın hep hızlı çalınması','Dizinin ölçüsü olması'], n:'Dizi merdivendir, makam o merdivende izlenen yoldur. Aynı basamaklardan iki ayrı yolculuk çıkar.'},
+    {q:'Kürdi makamının karar sesi hangisidir?', a:'Dügâh (La)', o:['Rast (Sol)','Çargâh (Do)','Neva (Re)'], n:'Kürdi ailesinde ezgi Dügâh’a iner ve orada dinlenir. Neva ise yolda durulan sestir.'},
+    {q:'Kürdi makamının seyri genel olarak nasıldır?', a:'Çıkıcı', o:['İnici','Hep aynı seste','Seyri yoktur'], n:'Çıkıcı seyir karar sesine yakın, kalın bölgeden başlar ve yukarı açılır. İnici seyir tizden başlar.'},
+    {q:'Muhayyerkürdi hangi perde civarından başlar?', a:'Muhayyer (tiz La)', o:['Dügâh (La)','Kürdi (Sib)','Neva (Re)'], n:'Adı başlangıcını söyler: Muhayyer, tiz La’dır. Ezgi oradan basamak basamak iner.'},
+    {q:'Muhayyerkürdi nasıl bir seyir izler?', a:'İnici', o:['Çıkıcı','Düz','Seyri yoktur'], n:'Tizden başladığı için gidecek yönü aşağısıdır. Kürdi ise aynı sesleri aşağıdan başlayarak kullanır.'},
+    {q:'Acemkürdi seyrinde hangi perde vurgulanır?', a:'Acem (Fa)', o:['Kürdi (Sib)','Hüseyni (Mi)','Dügâh (La)'], n:'Adındaki “Acem” bu perdedir. Ezgi Fa’ya tekrar tekrar uğrayıp onu parlatır.'},
+    {q:'Tek bir diziden oluşan makam hangi türdendir?', a:'Basit makam', o:['Bileşik makam','Şed makam','Seyir makamı'], n:'Basit, kolay demek değildir; tek dizi üzerine kurulduğunu anlatır.'},
+    {q:'Bir makamın sonuna başka bir makamın dörtlüsü eklenerek oluşan makam hangi türdendir?', a:'Bileşik makam', o:['Basit makam','Şed makam','Dizi makam'], n:'İki parça ortak bir seste eklenir, iki vagonun birbirine bağlanması gibi.'},
+    {q:'Basit bir makamın başka bir perdeye taşınarak çalınmasına ne denir?', a:'Şed (göçürülmüş) makam', o:['Bileşik makam','Basit makam','Çıkıcı makam'], n:'Şarkıyı sesine uygun olsun diye daha inceden söylemek gibi: Ezgi aynı kalır, yeri değişir.'},
+    {q:'Kürdi ailesi makamlarının donanımında hangi ses vardır?', a:'Sib', o:['Fa#','Mib','Hiçbiri'], n:'Kürdi dörtlüsü La–Sib–Do–Re’dir. Sib bu ailenin ortak rengidir.'},
+    {q:'Muhayyerkürdi hangi iki makamın birleşimidir?', a:'Muhayyer ve Kürdi', o:['Acem ve Kürdi','Rast ve Kürdi','Hicaz ve Kürdi'], n:'Adı iki parçasını yan yana söyler: önce Muhayyer, inişin sonunda Kürdi.'},
+    {q:'Kürdi dizisinde Kürdi dörtlüsü ile Buselik beşlisi hangi seste birleşir?', a:'Neva (Re)', o:['Dügâh (La)','Çargâh (Do)','Acem (Fa)'], n:'Dörtlünün son sesi beşlinin ilk sesidir: La–Sib–Do–Re ve Re–Mi–Fa–Sol–La.'},
+    {q:'Kürdi dörtlüsünün sesleri hangileridir?', a:'La – Sib – Do – Re', o:['La – Si – Do – Re','Re – Mi – Fa – Sol','Mi – Fa – Sol – La'], n:'Dörtlü dört komşu sestir ve Dügâh’tan başlar. Rengini La–Sib arasındaki yarım ses verir.'},
+    {q:'“Al Fadimem” türküsü hangi makam ve usuldedir?', a:'Kürdi · 10/8', o:['Muhayyerkürdi · 9/8','Muhayyerkürdi · 4/4','Acemkürdi · 10/8'], n:'Ezgi aşağıdan başlayıp Dügâh’ta karar verir: Kürdi. On vuruşu 3 + 2 + 2 + 3 diye say.'},
+    {q:'“Evlerinin Önü Handır” türküsü hangi makam ve usuldedir?', a:'Muhayyerkürdi · 9/8', o:['Kürdi · 10/8','Muhayyerkürdi · 4/4','Kürdi · 4/4'], n:'Ezgi tizden iner: Muhayyerkürdi. Dokuz vuruşun sonundaki uzun grup ritmi aksatır.'},
+    {q:'“Çökertme” türküsü hangi makam ve usuldedir?', a:'Muhayyerkürdi · 4/4', o:['Kürdi · 10/8','Muhayyerkürdi · 9/8','Acemkürdi · 9/8'], n:'Ezgi tizden iner: Muhayyerkürdi. Vuruşlar dörder sayılır, hiçbir grup uzamaz.'},
+    {q:'Çalan ezgi hangi makamdan?', ear:'kurdi', a:'Kürdi', o:['Muhayyerkürdi','Acemkürdi'], n:'Kalın bölgeden başladı ve yukarı doğru açıldı. Bu, çıkıcı seyrin izidir.'},
+    {q:'Çalan ezgi hangi makamdan?', ear:'muh', a:'Muhayyerkürdi', o:['Kürdi','Acemkürdi'], n:'İlk ses tizdeydi, ezgi baştan aşağı indi. Acemkürdi olsaydı Fa’ya tekrar tekrar uğrardı.'},
   ];
   const card=$('#quizCard'), LEN=8; let qs,i,okN,res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(j=>ICON_STAR(j<n?'#F0B429':'#EEDDBB')).join('');
@@ -534,7 +545,8 @@ const Review=(function(){
     const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,j)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[j]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(res[i]!=null) return; const ok=t===q.a; res[i]=ok?1:0;
-        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu: '+q.a); }
+        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b, q.a.length<34 ? 'Doğrusu: '+q.a : 'Doğrusu işaretli; nedenini oku'); }
+        why.textContent=q.n;
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     if(q.opts.length<4) o.style.gridTemplateColumns=`repeat(${q.opts.length},1fr)`;
@@ -554,7 +566,7 @@ const Review=(function(){
   const SUM=[
     {c:'', ic:'♪', b:'Dizi ve Makam', s:'Dizi sesleri sıralar; makam seyri, durağı ve karar sesiyle bir yol izler.', f:()=>exem('kurdi')},
     {c:'sm-rose', ic:'K', b:'Kürdi', s:'Basit makam, çıkıcı seyir. Karar sesi Dügâh (La).', f:()=>exem('kurdi')},
-    {c:'sm-gold', ic:'M', b:'Muhayyerkürdi', s:'Bileşik makam, inici seyir. Muhayyer\'den başlar.', f:()=>exem('muh')},
+    {c:'sm-gold', ic:'M', b:'Muhayyerkürdi', s:'Bileşik makam, inici seyir. Muhayyer\'den başlar, Kürdi dörtlüsüyle biter.', f:()=>exem('muh')},
     {c:'sm-green', ic:'A', b:'Acemkürdi', s:'Bileşik makam, inici seyir. Acem (Fa) vurgulanır.', f:()=>exem('acem')},
   ];
   SUM.forEach(t=>{ const b=el('button','sumt '+t.c,`<span class="ic">${t.ic}</span><b>${t.b}</b><span class="d">${t.s}</span>`); b.onclick=()=>run(()=>playMel(t.f(),'ney',SP)); $('#sumgrid').appendChild(b); });

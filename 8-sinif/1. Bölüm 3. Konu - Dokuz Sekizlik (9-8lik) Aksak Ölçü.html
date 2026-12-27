@@ -90,6 +90,7 @@
 .opt.ok{background:var(--green-s);border-color:var(--green);box-shadow:none} .opt.ok .no{background:var(--green)}
 .opt.bad{background:var(--err-s);border-color:var(--err);box-shadow:none} .opt.bad .no{background:var(--err)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 /* Pekiştir */
 .review{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .qprog{display:flex;gap:.35rem;align-items:center}
@@ -165,7 +166,7 @@
         <div class="card c-plum">
           <div class="rowhead"><div><div class="kicker">Yeni Ölçü</div><h2>9/8'lik Ölçü: 2 + 2 + 2 + 3</h2></div><span class="pill gold">9 sekizlik</span></div>
           <div class="svgbox inset" id="w9"></div>
-          <div class="rowfoot"><div class="say" id="w9s" style="font-size:max(var(--fs-min),1.08rem)">Üç tane 2'li, bir tane 3'lü grup var.</div><button class="btn ghost" id="wAB"></button><button class="btn" id="w9b"></button></div>
+          <div class="rowfoot"><div class="say" id="w9s" style="font-size:max(var(--fs-min),1.08rem)">Üç kısa adım, bir uzun adım at: Yürüyüşün sonunda aksarsın. Aksak ölçü adını buradan alır.</div><button class="btn ghost" id="wAB"></button><button class="btn" id="w9b"></button></div>
         </div>
       </div>
     </section>
@@ -518,17 +519,17 @@ const Game=(()=>{
 /* ---------- 5) PEKİŞTİR: çıkış testi ve özet ---------- */
 const Review=(function review(){
   const POOL=[
-    {q:'9/8\'lik ölçüde bir ölçüde kaç sekizlik değerinde nota veya sus bulunur?', a:'9', o:['7','8','6']},
-    {q:'9/8\'lik aksak ölçü hangi gruplardan oluşur?', a:'2 + 2 + 2 + 3', o:['2 + 2 + 3','3 + 3 + 3 + 3','4 + 5']},
-    {q:'3\'lü grupta el vuruşu hangi yönlerdedir?', a:'Aşağı – Sağa – Yukarı', o:['Aşağı – Yukarı','Yukarı – Aşağı – Sağa','Sağa – Sola – Aşağı']},
-    {q:'9/8\'lik eserlere çoğunlukla Türkiye\'nin hangi kesimlerinde rastlanır?', a:'Marmara, Ege ve Akdeniz', o:['Doğu Anadolu ve Karadeniz','Yalnızca İç Anadolu','Güneydoğu Anadolu ve Karadeniz']},
-    {q:'7/8\'lik ölçü ile 9/8\'lik ölçü arasındaki fark hangisidir?', a:'9/8\'de bir tane daha 2\'li grup vardır', o:['9/8\'de 3\'lü grup yoktur','7/8\'de dört grup vardır','İkisi de aynı gruplardan oluşur']},
-    {q:'Hangi dizilim 9/8\'lik ölçüye aittir?', a:'2 + 2 + 2 + 3', o:['2 + 2 + 3','2 + 2 + 2 + 2','3 + 4']},
-    {q:'Noktalı dörtlük nota 9/8\'lik ölçüde kaç sekizlik uzunluğundadır?', a:'3 sekizlik', o:['2 sekizlik','4 sekizlik','1 sekizlik']},
-    {q:'"Dere Geliyor Dere" türküsü hangi yöremize aittir?', a:'Lüleburgaz', o:['Isparta','Kayseri','Çankırı']},
-    {q:'Dinlediğiniz ritim hangi ölçüdedir?', ear:'m9', a:'9/8 aksak (2+2+2+3)', o:['7/8 aksak (2+2+3)','4/4 düz']},
-    {q:'Dinlediğiniz ritim hangi ölçüdedir?', ear:'m7', a:'7/8 aksak (2+2+3)', o:['9/8 aksak (2+2+2+3)','4/4 düz']},
-    {q:'Dinlediğiniz ritim hangi ölçüdedir?', ear:'m4', a:'4/4 düz', o:['7/8 aksak (2+2+3)','9/8 aksak (2+2+2+3)']},
+    {q:'9/8\'lik ölçüde bir ölçüde kaç sekizlik değerinde nota veya sus bulunur?', a:'9', o:['7','8','6'], n:'Üstteki 9 sayıyı, alttaki 8 birimin sekizlik olduğunu söyler. Suslar da sayılır, çünkü sessizlik de yer kaplar.'},
+    {q:'9/8\'lik aksak ölçü hangi gruplardan oluşur?', a:'2 + 2 + 2 + 3', o:['2 + 2 + 3','3 + 3 + 3 + 3','4 + 5'], n:'Üç tane 2’li 6 eder, sondaki 3’lüyle 9 olur. Aksaklığı, sondaki uzun grup yaratır.'},
+    {q:'3\'lü grupta el vuruşu hangi yönlerdedir?', a:'Aşağı – Sağa – Yukarı', o:['Aşağı – Yukarı','Yukarı – Aşağı – Sağa','Sağa – Sola – Aşağı'], n:'Üç vuruşa üç yön gerekir. Aşağı–Yukarı yalnızca 2’li gruba yeter.'},
+    {q:'9/8\'lik eserlere çoğunlukla Türkiye\'nin hangi kesimlerinde rastlanır?', a:'Marmara, Ege ve Akdeniz', o:['Doğu Anadolu ve Karadeniz','Yalnızca İç Anadolu','Güneydoğu Anadolu ve Karadeniz'], n:'Bu bölgelerin zeybek, karşılama gibi oyunlarında 9 vuruşlu ölçüler sık duyulur. Başka yörelerde de örnekleri vardır.'},
+    {q:'7/8\'lik ölçü ile 9/8\'lik ölçü arasındaki fark hangisidir?', a:'9/8\'de bir tane daha 2\'li grup vardır', o:['9/8\'de 3\'lü grup yoktur','7/8\'de dört grup vardır','İkisi de aynı gruplardan oluşur'], n:'2 + 2 + 3 yedi eder. Başına bir 2’li eklersen dokuza çıkarsın; 3’lü grup ikisinde de sondadır.'},
+    {q:'Hangi dizilim 9/8\'lik ölçüye aittir?', a:'2 + 2 + 2 + 3', o:['2 + 2 + 3','2 + 2 + 2 + 2','3 + 4'], n:'Topla: 2 + 2 + 2 + 3 = 9. Öteki dizilimler 7 ya da 8 eder.'},
+    {q:'Noktalı dörtlük nota 9/8\'lik ölçüde kaç sekizlik uzunluğundadır?', a:'3 sekizlik', o:['2 sekizlik','4 sekizlik','1 sekizlik'], n:'Dörtlük 2 sekizliktir, nokta yarısını ekler: 2 + 1 = 3. Bu yüzden tek başına bir 3’lü grubu doldurur.'},
+    {q:'“Dere Geliyor Dere” türküsü hangi yöremize aittir?', a:'Lüleburgaz', o:['Isparta','Kayseri','Çankırı'], n:'Lüleburgaz Trakya’dadır; 9/8’lik ölçü Trakya ezgilerinde çok duyulur.'},
+    {q:'Dinlediğin ritim hangi ölçüdedir?', ear:'m9', a:'9/8 aksak (2+2+2+3)', o:['7/8 aksak (2+2+3)','4/4 düz'], n:'Üç kısa gruptan sonra uzun grup geldi: dört güçlü vuruş saydın, sonuncusunun ardı uzundu.'},
+    {q:'Dinlediğin ritim hangi ölçüdedir?', ear:'m7', a:'7/8 aksak (2+2+3)', o:['9/8 aksak (2+2+2+3)','4/4 düz'], n:'İki kısa, bir uzun grup vardı: üç güçlü vuruş. 9/8’de dört güçlü vuruş sayarsın.'},
+    {q:'Dinlediğin ritim hangi ölçüdedir?', ear:'m4', a:'4/4 düz', o:['7/8 aksak (2+2+3)','9/8 aksak (2+2+2+3)'], n:'Güçlü vuruşların arası hep eşitti, hiçbir grup uzamadı. Aksak ölçüde gruplardan biri daha uzundur.'},
   ];
   const card=$('#quizCard'), LEN=8; let qs,i,okN,res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#F0B429':'#EEDDBB')).join('');
@@ -546,7 +547,8 @@ const Review=(function review(){
     const why=el('div','why',''), o=el('div','opts');
     q.opts.forEach((t,k)=>{ const b=el('button','opt',`<span class="no">${'ABCD'[k]}</span><span class="tx">${t}</span>`);
       b.onclick=()=>{ if(res[i]!=null) return; const ok=t===q.a; res[i]=ok?1:0;
-        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b,'Doğrusu: '+q.a); }
+        if(ok){ okN++; b.classList.add('ok'); correct(b,'Doğru!'); } else { b.classList.add('bad'); [...o.children].find(x=>$('.tx',x).textContent===q.a).classList.add('ok'); wrong(b, q.a.length<40 ? 'Doğrusu: '+q.a : 'Doğrusu işaretli; nedenini oku'); }
+        why.textContent=q.n;
         nb.disabled=false; $$('i',pr)[i].className=ok?'ok':'no'; };
       o.appendChild(b); });
     if(q.opts.length<4) o.style.gridTemplateColumns=`repeat(${q.opts.length},1fr)`;

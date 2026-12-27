@@ -118,6 +118,7 @@
 .gq{font-size:max(var(--fs-min),1.35rem);font-weight:700;line-height:1.3;color:var(--ink);flex:none}
 .gq b{color:var(--rose)}
 .why{flex:none;text-align:center;font-weight:700;font-size:max(var(--fs-min),1.05rem);color:var(--green-d);min-height:1.4rem}
+#quizCard .why{min-height:2.7em;line-height:1.35;display:flex;align-items:center;justify-content:center} @media (orientation:landscape) and (max-height:500px){#quizCard .why{min-height:0}}
 .qbig{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:4.4rem;font-weight:700;color:var(--plum-e)}
 .qbig small{display:block;font-size:max(var(--fs-min),1.15rem);color:var(--ink-3)}
 .minibtn{min-height:3rem;padding:0 .8rem;border-radius:12px;font-weight:700;font-size:max(var(--fs-min),.95rem);display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--edge);box-shadow:none}
@@ -216,7 +217,7 @@
             <div class="lane" id="laneM"><div class="lh"><span class="pill rose">2</span>Ezgi hali <small>— aynı ritme nota yükseklikleri eklendi</small></div><div class="svgbox" id="izM"></div></div>
           </div>
           <div class="rowfoot">
-            <div class="say" id="izSay">Önce ritmi, sonra ezgiyi dinleyin.<small>Ritim aynı kaldı; değişen ne oldu?</small></div>
+            <div class="say" id="izSay">Önce ritmi, sonra ezgiyi dinle.<small>Ritim aynı kaldı; değişen ne oldu?</small></div>
             <button class="btn rose" id="izCmp" data-primary></button>
             <button class="btn ghost" id="izRhy"></button>
             <button class="btn" id="izMel"></button>
@@ -564,11 +565,11 @@ const WARM = mk([[['q',3],['q',2],['e',1],['e',0],['q',1]], [['q',2],['e',1],['e
   soundButton($('#izCmp'),'Karşılaştır', d=>{
     Audio.begin(()=>{ clear(); d(); });
     const e1=perform(flat,{mode:'rhy',bpm:92,stop:false,onNote:onR});
-    Audio.later(()=>{ lightIn('#izRs',-1); say.innerHTML='Şimdi aynı ritim, ezgi olarak…<small>Dikkatle dinleyin!</small>'; }, msTo(e1)+100);
+    Audio.later(()=>{ lightIn('#izRs',-1); say.innerHTML='Şimdi aynı ritim, ezgi olarak…<small>Dikkatle dinle!</small>'; }, msTo(e1)+100);
     perform(flat,{mode:'mel',bpm:92,t0:e1+60/92*2,onNote:onM,tail:900});
   });
   const C=[
-    {c:'', ic:'♪', b:'Beste', t:'Sesleri ve ritimleri düzenleyerek yeni, özgün bir müzik eseri oluşturmaktır.', act:()=>{ Audio.bell(84,null,.6,.08); }},
+    {c:'', ic:'♪', b:'Beste', t:'Seslerin ve ritimlerin yeni bir biçimde düzenlenmesiyle ortaya çıkan özgün müzik eseridir.', act:()=>{ Audio.bell(84,null,.6,.08); }},
     {c:'cb-gold', ic:'✎', b:'Besteci', t:'Beste yapan kişiye besteci denir. Bugün hepimiz küçük birer besteciyiz!', act:()=>{ Audio.bell(79,null,.6,.08); }},
     {c:'cb-green', ic:'♩', b:'Ritim kalıbı', t:'Notaların uzun-kısa sürelerle sıralanışıdır. Dokun, alkışla dinle!', act:()=>$('#izRhy').click()},
     {c:'cb-rose', ic:'♫', b:'Ezgi', t:'Ritim kalıbına ses yükseklikleri eklenince ezgi doğar. Dokun, dinle!', act:()=>$('#izMel').click()},
@@ -603,8 +604,8 @@ const Discover = (()=>{
     $('#kfBox').innerHTML=view().svg;
     const sums=M.ms.map(m=>m.map(n=>fmt(DUR[n.k].b)).join(' + ')+' = 4');
     $('#kfSay').innerHTML = step===0 ? `<b>1. Adım:</b> Ölçüyü kur, ritmi yerleştir.<small>${sums.map((t,i)=>`${i+1}. ölçü: ${t}`).join(' · ')}</small>`
-      : step===1 ? `<b>2. Adım:</b> <b style="color:var(--plum)">${NT[a].n}</b> ile başla, <b>${NT[z].n}</b> ile bitir.<small>Başlangıç Do, Mi ya da Sol; bitiş Do olunca ezgi kararlı biter.</small>`
-      : `<b>3. Adım:</b> Ara sesleri Do dizisinden doldur.<small>Sesler basamak basamak ilerleyince ezgi akıcı olur.</small>`;
+      : step===1 ? `<b>2. Adım:</b> <b style="color:var(--plum)">${NT[a].n}</b> ile başla, <b>${NT[z].n}</b> ile bitir.<small>Do, Mi ve Sol birlikte Do akorunu kurar, bu yüzden sağlam bir başlangıçtır. Do’ya dönünce de ezgi evine varmış gibi biter.</small>`
+      : `<b>3. Adım:</b> Ara sesleri Do dizisinden doldur.<small>Merdiveni birer birer çıkmak gibi: Yakın seslerle ilerleyen ezgiyi söylemek kolaydır, büyük atlama dikkat çeker.</small>`;
     $('#kfNext').textContent = step<2 ? 'Sonraki adım →' : '↺ Baştan';
     $$('.motif').forEach((r,i)=>r.classList.toggle('sel',i===mi));
   }
@@ -666,22 +667,22 @@ const Studio = (()=>{
     const D=DUR[k], rem=4-beats(ms[act]);
     if(D.b>rem+1e-9){
       const node=$('#measures').children[act];
-      wrong(node, rem<1e-9 ? `${act+1}. ölçü dolu! Başka ölçü seçin.` : `Bu ölçüde yalnızca ${fmt(rem)} vuruş yer var!`);
-      say(`${D.n} (${fmt(D.b)} vuruş) sığmıyor.`, `${act+1}. ölçüde ${fmt(rem)} vuruşluk yer kaldı. Daha kısa bir süre seçin.`);
+      wrong(node, rem<1e-9 ? `${act+1}. ölçü dolu! Başka ölçü seç.` : `Bu ölçüde yalnızca ${fmt(rem)} vuruş yer var!`);
+      say(`${D.n} (${fmt(D.b)} vuruş) sığmıyor.`, `${act+1}. ölçüde ${fmt(rem)} vuruşluk yer kaldı. Daha kısa bir süre seç.`);
       return;
     }
     ms[act].push(N(k)); hist.push(act);
     clapAt(Audio.now+.01, false);
     if(isFull(ms[act])){
       const done=act; const nx=ms.findIndex(m=>!isFull(m));
-      if(nx<0){ correct($('#measures').children[done],'4 ölçü tamam!'); say('Ritim kalıbınız hazır!','Önce “Ritmi Dinle” ile test edin, sonra 2. aşamaya geçin.'); }
+      if(nx<0){ correct($('#measures').children[done],'4 ölçü tamam!'); say('Ritim kalıbın hazır!','Önce “Ritmi Dinle” ile test et, sonra 2. aşamaya geç.'); }
       else { toast(`${done+1}. ölçü tamam: 4 vuruş ✓`,'ok',1000); act=nx; }
     }
     render();
   }
   function undo(){ if(!hist.length){ toast('Geri alınacak nota yok','info'); return; } const mi=hist.pop(); const n=ms[mi].pop(); act=mi; render(); say(`${DUR[n.k].n} kaldırıldı.`, `${mi+1}. ölçüde ${fmt(4-beats(ms[mi]))} vuruş boş.`); }
-  function clearM(){ ms[act]=[]; hist=hist.filter(x=>x!==act); render(); say(`${act+1}. ölçü temizlendi.`,'Yeni süre değerleri ekleyin.'); }
-  function example(){ stopAllAudio(); ms=[0,1,2,3].map(i=>pick(i===3?RP_END:RP4).map(k=>N(k))); hist=[]; act=0; render(); say('Örnek ritim dolduruldu!','Dinleyin, isterseniz ölçüleri temizleyip kendiniz değiştirin.'); }
+  function clearM(){ ms[act]=[]; hist=hist.filter(x=>x!==act); render(); say(`${act+1}. ölçü temizlendi.`,'Yeni süre değerleri ekle.'); }
+  function example(){ stopAllAudio(); ms=[0,1,2,3].map(i=>pick(i===3?RP_END:RP4).map(k=>N(k))); hist=[]; act=0; render(); say('Örnek ritim dolduruldu!','Dinle, istersen ölçüleri temizleyip kendin değiştir.'); }
   function say(b,s){ $('#stSay').innerHTML=`${b}<small>${s||''}</small>`; }
 
   /* Ses atama (2. aşama) */
@@ -694,9 +695,9 @@ const Studio = (()=>{
     $('#stForce').classList.remove('show');
     render();
     const r=rules();
-    if(cur===0) say(`İlk ses: <b>${NT[st].f}</b> ${r.startOk?'✓':'— '}`, r.startOk?'Harika başlangıç! Do, Mi ya da Sol ile başlamak kuralımız.':'Kuralımız: bestemiz Do, Mi ya da Sol ile başlamalı.');
+    if(cur===0) say(`İlk ses: <b>${NT[st].f}</b> ${r.startOk?'✓':'— '}`, r.startOk?'Harika başlangıç! Do, Mi ya da Sol ile başlamak kuralımız.':'Bugünkü kuralımız: Do, Mi ya da Sol ile başla. Her bestenin kuralı bu değildir; biz sağlam bir başlangıç için seçtik.');
     else if(cur===f.length-1) say(`Son ses: <b>${NT[st].f}</b> ${r.endOk?'✓':''}`, r.endOk?'Do ile bitti: ezgi kararlı, tamamlanmış duyulur.':'Son ses Do (kalın ya da ince) olursa ezgi kararlı biter.');
-    else say(`${cur+1}. nota: <b>${NT[st].f}</b>`, r.left?`${r.left} notanın sesi kaldı.`:'Tüm notalar seslendi! “Bestemi Çal” ile dinleyin.');
+    else say(`${cur+1}. nota: <b>${NT[st].f}</b>`, r.left?`${r.left} notanın sesi kaldı.`:'Tüm notalar seslendi! “Bestemi Çal” ile dinle.');
   }
   function rules(){ const f=flat(), a=f[0]?.st, z=f[f.length-1]?.st;
     return {startOk:a==null?null:START_OK.includes(a), endOk:z==null?null:END_OK.includes(z), left:f.filter(n=>n.st==null).length, n:f.length, a, z}; }
@@ -750,17 +751,17 @@ const Studio = (()=>{
 
   function setStage(s){
     if(s===2 && !allFull()){ const nx=ms.findIndex(m=>!isFull(m)); act=nx; render();
-      wrong($('#measures').children[nx],'Önce 4 ölçüyü de 4 vuruşla doldurun!');
+      wrong($('#measures').children[nx],'Önce 4 ölçüyü de 4 vuruşla doldur!');
       say(`${nx+1}. ölçü henüz dolmadı.`, `Her ölçü tam 4 vuruş olmalı: şu an ${fmt(beats(ms[nx]))} vuruş.`); return; }
     stopAllAudio(); stage=s; root.dataset.st=s;
     $$('#stSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.s===s));
     $('#stRhy').toggleAttribute('data-primary', s===1); $('#stPlay').toggleAttribute('data-primary', s===2);
     $('#stForce').classList.remove('show');
-    if(s===1){ $('#stH').textContent='1. Aşama — Ritim tasarımı'; $('#stSub').textContent='Bir ölçü seçin, süre değerlerine dokunarak her ölçüyü tam 4 vuruşla doldurun.';
-      say('Ritim kalıbını kurun.','Pembe ölçü etkin ölçüdür. Sığmayan süre soluk görünür.'); }
+    if(s===1){ $('#stH').textContent='1. Aşama — Ritim tasarımı'; $('#stSub').textContent='Bir ölçü seç, süre değerlerine dokunarak her ölçüyü tam 4 vuruşla doldur.';
+      say('Ritim kalıbını kur.','Pembe ölçü etkin ölçüdür. Sığmayan süre soluk görünür.'); }
     else { const f=flat(), nx=f.findIndex(n=>n.st==null); sel=nx>=0?nx:0;
-      $('#stH').textContent='2. Aşama — Ezgi giydirme'; $('#stSub').textContent='Bir notaya dokunun; dizekte istediğiniz yüksekliğe tıklayın ya da alttaki ses düğmelerini kullanın.';
-      say('Ritminiz dizeğe aktarıldı!','İlk notaya Do, Mi ya da Sol verin; son notayı Do ile bitirin.'); }
+      $('#stH').textContent='2. Aşama — Ezgi giydirme'; $('#stSub').textContent='Bir notaya dokun; dizekte istediğin yüksekliğe tıkla ya da alttaki ses düğmelerini kullan.';
+      say('Ritmin dizeğe aktarıldı!','İlk notaya Do, Mi ya da Sol ver; son notayı Do ile bitir.'); }
     render();
   }
 
@@ -768,12 +769,12 @@ const Studio = (()=>{
   $$('#stSeg button').forEach(b=>b.onclick=()=>setStage(+b.dataset.s));
   $('#stGo').onclick=()=>setStage(2); $('#stBack').onclick=()=>setStage(1);
   $('#stUndo').onclick=undo; $('#stClr').onclick=clearM; $('#stEx').onclick=example;
-  $('#stPClr').onclick=()=>{ stopAllAudio(); flat().forEach(n=>n.st=null); sel=0; render(); say('Tüm sesler silindi.','Ritim duruyor; yeniden ezgi giydirin.'); };
+  $('#stPClr').onclick=()=>{ stopAllAudio(); flat().forEach(n=>n.st=null); sel=0; render(); say('Tüm sesler silindi.','Ritim duruyor; yeniden ezgi giydir.'); };
   $('#stSug').onclick=()=>{ stopAllAudio(); const f=flat(), p=walkPitches(f.length,'do'); f.forEach((n,i)=>n.st=p[i]); sel=0; render();
-    say('Örnek bir ezgi giydirildi.','Beğenmediğiniz notalara dokunup değiştirin. Kurallar yeşil mi?'); };
+    say('Örnek bir ezgi giydirildi.','Beğenmediğin notalara dokunup değiştir. Kurallar yeşil mi?'); };
   tempoSeg($('#stTempo'),1,t=>{ tempo=t; });
 
-  const rhy = d => { const f=flat(); if(!f.length){ toast('Önce ritim kalıbı oluşturun','no'); d(); return; }
+  const rhy = d => { const f=flat(); if(!f.length){ toast('Önce ritim kalıbı oluştur','no'); d(); return; }
     Audio.begin(()=>{ lightIn('#scoreSvg',-1); d(); });
     perform(f,{bpm:tempo.bpm,mode:'rhy',onNote:i=>lightIn('#scoreSvg',i)}); };
   soundButton($('#stRhy'),'Ritmi Dinle', rhy);
@@ -783,11 +784,11 @@ const Studio = (()=>{
   $('#stForce').onclick=()=>{ force=true; $('#stForce').classList.remove('show'); $('#stPlay').click(); force=false; };
   soundButton($('#stPlay'),'Bestemi Çal', d=>{
     const r=rules(), f=flat();
-    if(r.left){ const nx=f.findIndex(n=>n.st==null); sel=nx; render(); toast(`${r.left} notanın sesi eksik`,'no',1400); say('Önce tüm notalara bir ses verin.',`Pembe kutudaki notadan devam edin (${nx+1}. nota).`); d(); return; }
+    if(r.left){ const nx=f.findIndex(n=>n.st==null); sel=nx; render(); toast(`${r.left} notanın sesi eksik`,'no',1400); say('Önce tüm notalara bir ses ver.',`Pembe kutudaki notadan devam et (${nx+1}. nota).`); d(); return; }
     if((!r.startOk || !r.endOk) && !force){
       Audio.bell(72,null,.6,.08); toast('Müzikal Karar Onayı: küçük bir öneri','info',1500);
-      const tips=[]; if(!r.startOk) tips.push(`başlangıç sesi ${NT[r.a].n} — Do, Mi ya da Sol deneyin`); if(!r.endOk) tips.push(`bitiş sesi ${NT[r.z].n} — Do ile bitirirseniz ezgi kararlı biter`);
-      say('Bestemiz neredeyse hazır!', tips.join('; ')+'. Düzeltebilir ya da “Yine de çal” diyebilirsiniz.');
+      const tips=[]; if(!r.startOk) tips.push(`başlangıç sesi ${NT[r.a].n} — Do, Mi ya da Sol dene`); if(!r.endOk) tips.push(`bitiş sesi ${NT[r.z].n} — Do ile bitirirsen ezgi kararlı biter`);
+      say('Bestemiz neredeyse hazır!', tips.join('; ')+'. Düzeltebilir ya da “Yine de çal” diyebilirsin.');
       sel = !r.startOk ? 0 : f.length-1; render(); $('#stForce').classList.add('show'); d(); return; }
     const ok=r.startOk && r.endOk;
     if(ok){ toast('Müzikal Karar Onayı ✓','ok',1300); say(`<b>${NT[r.a].n}</b> ile başladı, <b>${NT[r.z].n}</b> ile kararlı bitti ✓`,`Tempo: ${tempo.n}. Dinleyelim!`); }
@@ -798,7 +799,7 @@ const Studio = (()=>{
       const n = !ok ? 1 : (kinds>=3 && pits>=5 ? 3 : 2); stars(n);
       $('#stMedal').textContent=['','Genç Besteci','Usta Besteci','Altın Nota Bestecisi'][n]+` · ${kinds} süre, ${pits} farklı ses`;
       if(n===3){ Audio.fanfare(); sparkle($('#stStars'),16); } else sparkle($('#stStars'),8);
-      say(n===3?'Muhteşem bir beste!':'Bestemiz çalındı!', n===3?'Kurallara uygun, zengin ritimli ve çok sesli bir ezgi.':ok?'3. yıldız için en az 3 farklı süre ve 5 farklı ses kullanın.':'Kurala uygun başlangıç/bitişle 2. yıldızı kazanın.');
+      say(n===3?'Muhteşem bir beste!':'Bestemiz çalındı!', n===3?'Kuralına uygun; ritmi de sesleri de çeşitli bir ezgi.':ok?'3. yıldız için en az 3 farklı süre ve 5 farklı ses kullan.':'Kurala uygun başlangıç/bitişle 2. yıldızı kazan.');
     }, msTo(end)+300);
   });
 
@@ -861,7 +862,7 @@ const Game = (()=>{
     show(false);
     const why=el('div','why','');
     const opts=choices(cands.map(c=>`<span class="mini">${scoreSVG([c.m],{S:20,W:420,clef:false,final:false,top:1.4,bottom:1.6}).svg}</span>`), ri, {
-      onRight:()=>{ show(true); why.textContent='4 vuruş tamam, Do ile kararlı bitiş! Şimdi bestenin tamamını dinleyin.';
+      onRight:()=>{ show(true); why.textContent='4 vuruş tamam, Do ile kararlı bitiş! Şimdi bestenin tamamını dinle.';
         setTimeout(()=>{ if(my===tok && Flow.cur===3 && !Audio.active) $('#gPlayAll')?.click(); }, 1100); },
       onWrong:k=>{ const w=cands[k].why; why.textContent=w; wrong(opts.children[k], w.split(':')[0]+'!'); } });
     const snd=el('button','btn rose'); snd.dataset.primary='';
@@ -885,18 +886,18 @@ const Game = (()=>{
       items=['<span class="tx">Tamamlanmış — Do karar sesiyle bitti</span>','<span class="tx">Yarım kalmış — soru cümlesi gibi asılı</span>']; }
     const f=piece.flat(), L=f.length, z=f[L-1].st;
     arena.innerHTML='';
-    const box=el('div','svgbox inset'); box.innerHTML='<div class="qbig">?<small>Önce motifi dinleyin; cevaptan sonra dizek açılacak.</small></div>';
+    const box=el('div','svgbox inset'); box.innerHTML='<div class="qbig">?<small>Önce motifi dinle; cevaptan sonra dizek açılacak.</small></div>';
     const why=el('div','why','');
     const reveal=()=>{ box.innerHTML = mode==='rhy' ? scoreSVG(piece,{rhythm:true,S:26,W:1300,id:'gEar',beatLbl:true}).svg
       : scoreSVG(piece,{S:24,W:1300,id:'gEar',labels:true,colFn:(n,gi)=>gi===L-1?(END_OK.includes(z)?GREEN:ERR):INK,lcolFn:(n,gi)=>gi===L-1?(END_OK.includes(z)?GREEN:ERR):PLUM}).svg; };
     const explain = kind==='rv' ? (ans===0?'Ses yüksekliği değişmedi; yalnızca uzun-kısa vuruşlar vardı: bu bir ritim kalıbı.':'Sesler incelip kalınlaştı: ritme ses yükseklikleri eklenmiş, bu bir ezgi.')
       : (ans===0?`Son ses ${NT[z].n}: kulağa “bitti” dedirten karar sesi.`:`Son ses ${NT[z].n}: ezgi bir soru sorar gibi havada kaldı.`);
     const opts=choices(items, ans, { onRight:()=>{ reveal(); why.textContent=explain; },
-      onWrong:k=>{ wrong(opts.children[k],'Tekrar dinleyelim!'); } });
+      onWrong:k=>{ wrong(opts.children[k],kind==='rv'?'Tekrar dinle: Ses inip çıkıyor mu?':'Son sese odaklan: Ezgi durdu mu, devam mı etmek istiyor?'); } });
     const snd=el('button','btn rose'); snd.dataset.primary='';
     soundButton(snd,'Motifi dinle', d=>{ Audio.begin(()=>{ lightIn('#gEar',-1); d(); }); perform(f,{bpm:96,mode,onNote:i=>lightIn('#gEar',i),tail:1100}); });
     const row=el('div','center-row'); row.append(snd, nextBtn());
-    arena.append(header(label), el('div','gq', kind==='rv'?'Duyduğunuz motif <b>ritim</b> mi, yoksa <b>ezgi</b> mi?':'Ezgi nasıl bitti: <b>tamamlanmış</b> mı, <b>yarım</b> mı?'), box, opts, why, row);
+    arena.append(header(label), el('div','gq', kind==='rv'?'Duyduğun motif <b>ritim</b> mi, yoksa <b>ezgi</b> mi?':'Ezgi nasıl bitti: <b>tamamlanmış</b> mı, <b>yarım</b> mı?'), box, opts, why, row);
   }
   return { start(){ qn=0; next(); }, started:false };
 })();
@@ -905,27 +906,27 @@ const Game = (()=>{
 (function review(){
   const TF=(q,a,why)=>({t:'tf',q,a:a?'Doğru':'Yanlış',o:[],why});
   const POOL=[
-    TF('Beste; sesler ve ritimler düzenlenerek yeni, özgün bir müzik eseri oluşturmaktır.',1,'Beste, özgün bir müzik eseri yaratmaktır.'),
-    TF('Bir ezgi oluştururken önce ritim kalıbı, sonra ses yükseklikleri belirlenebilir.',1,'Önce ritim, sonra ezgi: bugün böyle besteledik.'),
-    TF('4/4\'lük ölçüde her ölçü 3 vuruştan oluşur.',0,'4/4\'lük ölçüde her ölçü 4 vuruştur.'),
-    TF('4/4\'lük bir ölçüde notaların vuruş toplamı 5 olabilir.',0,'Toplam her zaman tam 4 vuruş olmalı.'),
-    TF('Noktalı ikilik nota 3 vuruş sürer.',1,'2 + 1 = 3 vuruş.'),
-    TF('Noktalı dörtlük ile bir sekizlik notanın toplamı 2 vuruştur.',1,'1,5 + 0,5 = 2 vuruş.'),
-    TF('Dört onaltılık nota bir dörtlük nota kadar sürer.',1,'4 × 0,25 = 1 vuruş.'),
-    TF('Do dizisinde Do sesiyle biten bir ezgi kulağa yarım kalmış gibi gelir.',0,'Do ile biten ezgi kararlı, tamamlanmış duyulur.'),
-    TF('Ölçü çizgisi, ölçüleri birbirinden ayırır.',1,'Ölçü çizgisi ölçüleri ayırır.'),
-    TF('Bitiş çizgisi, müzik eserinin başladığı yeri gösterir.',0,'Bitiş çizgisi eserin sonunu gösterir.'),
-    TF('İnternette bulduğumuz bir şarkıyı kendi bestemiz gibi paylaşabiliriz.',0,'Başkasının eserini kendimizinmiş gibi göstermek etik değildir.'),
-    TF('Başkasına ait bir müzik eserini paylaşırken eser sahibinin adını belirtmeliyiz.',1,'Kaynağı ve eser sahibini belirtmek emeğe saygıdır.'),
-    TF('Müzik eserleri, sahibinin izni olmadan çoğaltılıp satılabilir.',0,'İzinsiz çoğaltma ve satış telif hakkını ihlal eder.'),
-    TF('Telif hakkı, eser sahibinin eseri üzerindeki haklarını korur.',1,'Telif hakkı eser sahibini korur.'),
-    TF('İzinsiz kopyalanmış (korsan) müzik indirmek, sanatçının emeğine zarar verir.',1,'Korsan kullanım sanatçının emeğine zarar verir.'),
-    TF('Kendi bestemizi dijital ortamda paylaşırken kişisel bilgilerimizi korumaya dikkat etmeliyiz.',1,'Dijital ortamda kişisel bilgilerimizi korumalıyız.'),
-    {t:'mc',q:'4/4\'lük bir ölçüde “İkilik + Dörtlük” var. Ölçüyü tamamlamak için hangisi eklenmeli?',a:'Dörtlük',o:['İkilik','Noktalı ikilik','Sekizlik'],why:'2 + 1 + 1 = 4 vuruş.'},
-    {t:'mc',q:'Bestemizin kararlı (tamamlanmış) bitmesi için Do dizisinde hangi sesle bitirmeliyiz?',a:'Do',o:['Re','Fa','Si'],why:'Do, Do dizisinin karar sesidir.'},
-    {t:'mc',q:'Dijital ortamda müzik paylaşırken hangisi doğru bir davranıştır?',a:'Eserin sahibini ve kaynağını belirtmek',o:['Başkasının eserini kendi adımızla yüklemek','Eseri izinsiz kopyalayıp satmak','Sanatçının adını silerek paylaşmak'],why:'Eser sahibini belirtmek etik paylaşımdır.'},
-    {t:'mc',q:'Noktalı dörtlük + sekizlik + ikilik toplam kaç vuruştur?',a:'4 vuruş',o:['3,5 vuruş','4,5 vuruş','3 vuruş'],why:'1,5 + 0,5 + 2 = 4 vuruş.'},
-    {t:'mc',q:'Bugünkü beste kuralımıza göre 4 ölçülük ezgimiz hangi seslerden biriyle başlayabilir?',a:'Do, Mi veya Sol',o:['Re, Fa veya La','Yalnızca Si','Yalnızca La'],why:'Do, Mi veya Sol ile başlayıp Do ile bitiriyoruz.'},
+    TF('Beste, seslerin ve ritimlerin düzenlenmesiyle ortaya çıkan özgün müzik eseridir.',1,'Beste eserin adıdır, besteci onu yapan kişinin. Var olan bir şarkıyı çalmak beste yapmak sayılmaz.'),
+    TF('Bir ezgi oluştururken önce ritim kalıbı, sonra ses yükseklikleri belirlenebilir.',1,'Bugün böyle yaptık. Tek yol bu değil; bazı besteciler önce ezgiyi mırıldanır.'),
+    TF('4/4\'lük ölçüde her ölçü 3 vuruştan oluşur.',0,'Üstteki 4, her ölçüde dört vuruş olduğunu söyler. Üç vuruşluk ölçü 3/4’lüktür.'),
+    TF('4/4\'lük bir ölçüde notaların vuruş toplamı 5 olabilir.',0,'Ölçü 4 vuruşluk bir kap gibidir. Beşinci vuruş taşar ve sonraki ölçüye geçer.'),
+    TF('Noktalı ikilik nota 3 vuruş sürer.',1,'İkilik 2 vuruş, nokta onun yarısını ekler: 2 + 1 = 3.'),
+    TF('Noktalı dörtlük ile bir sekizlik notanın toplamı 2 vuruştur.',1,'Dörtlük 1, noktası yarım vuruş. Sekizlik kalan yarımı tamamlar: 1,5 + 0,5 = 2.'),
+    TF('Dört onaltılık nota bir dörtlük nota kadar sürer.',1,'Onaltılık çeyrek vuruştur. Dört çeyrek bir bütün eder: 4 × 0,25 = 1.'),
+    TF('Do dizisinde Do sesiyle biten bir ezgi kulağa yarım kalmış gibi gelir.',0,'Dizi Do’nun çevresinde kurulur, kulak Do’yu ev gibi duyar. Yarım kalmışlık Re ya da Si’de bitince oluşur.'),
+    TF('Ölçü çizgisi, ölçüleri birbirinden ayırır.',1,'Cümledeki virgül gibi, vuruşları eşit kümelere böler. Sesin süresini ya da yüksekliğini değiştirmez.'),
+    TF('Bitiş çizgisi, müzik eserinin başladığı yeri gösterir.',0,'İnce ve kalın çift çizgi en sona konur. Başlangıçta anahtar ve ölçü sayısı bulunur.'),
+    TF('İnternette bulduğumuz bir şarkıyı kendi bestemiz gibi paylaşabiliriz.',0,'Şarkının internette olması sahibi yok demek değildir. Kendi eserin gibi göstermek emeği sahiplenmektir.'),
+    TF('Başkasına ait bir müzik eserini paylaşırken eser sahibinin adını belirtmeliyiz.',1,'Eser sahibi böylece tanınır. Ama ad yazmak tek başına izin yerine geçmez.'),
+    TF('Müzik eserleri, sahibinin izni olmadan çoğaltılıp satılabilir.',0,'Eserden kazanç sağlama hakkı sahibinindir. İzinsiz satış bu hakkı elinden alır.'),
+    TF('Telif hakkı, eser sahibinin eseri üzerindeki haklarını korur.',1,'Eserin nasıl çoğaltılıp yayımlanacağına sahibi karar verir. Bir evin anahtarının ev sahibinde olması gibi.'),
+    TF('İzinsiz kopyalanmış (korsan) müzik indirmek, sanatçının emeğine zarar verir.',1,'Bestecinin, çalanların ve kaydı yapanların emeği karşılıksız kalır; yeni eser üretmek zorlaşır.'),
+    TF('Kendi bestemizi dijital ortamda paylaşırken kişisel bilgilerimizi korumaya dikkat etmeliyiz.',1,'Eserine adını yazman yeter. Okulun, adresin ya da telefonun paylaşınca herkesin eline geçer.'),
+    {t:'mc',q:'4/4\'lük bir ölçüde “İkilik + Dörtlük” var. Ölçüyü tamamlamak için hangisi eklenmeli?',a:'Dörtlük',o:['İkilik','Noktalı ikilik','Sekizlik'],why:'İkilik 2, dörtlük 1 vuruş: 3 etti. 4’e tamamlamak için 1 vuruşluk dörtlük gerekir.'},
+    {t:'mc',q:'Bestemizin kararlı (tamamlanmış) bitmesi için Do dizisinde hangi sesle bitirmeliyiz?',a:'Do',o:['Re','Fa','Si'],why:'Do bu dizinin karar sesidir; kulak orada dinlenir. Si’de biterse ezgi Do’yu bekler gibi asılı kalır.'},
+    {t:'mc',q:'Dijital ortamda müzik paylaşırken hangisi doğru bir davranıştır?',a:'Eserin sahibini ve kaynağını belirtmek',o:['Başkasının eserini kendi adımızla yüklemek','Eseri izinsiz kopyalayıp satmak','Sanatçının adını silerek paylaşmak'],why:'Dinleyen, eseri kimin yaptığını bilir. Öteki seçenekler emeği gizler ya da izinsiz kazanca çevirir.'},
+    {t:'mc',q:'Noktalı dörtlük + sekizlik + ikilik toplam kaç vuruştur?',a:'4 vuruş',o:['3,5 vuruş','4,5 vuruş','3 vuruş'],why:'Noktalı dörtlük 1,5, sekizlik 0,5, ikilik 2 vuruş. Toplam 4: tam bir 4/4’lük ölçü.'},
+    {t:'mc',q:'Bugünkü beste kuralımıza göre 4 ölçülük ezgimiz hangi seslerden biriyle başlayabilir?',a:'Do, Mi veya Sol',o:['Re, Fa veya La','Yalnızca Si','Yalnızca La'],why:'Bu üç ses Do akorunu kurar ve ezgiye sağlam bir başlangıç verir. Re, Fa, La ve Si bir yere gitmek ister.'},
   ];
   const card=$('#quizCard'), LEN=10; let qs, i, okN, res;
   const stars=n=>$('#qStars').innerHTML=[0,1,2].map(k=>ICON_STAR(k<n?'#A85B00':'#EEDDE3')).join('');
@@ -951,7 +952,7 @@ const Game = (()=>{
     const nb=el('button','btn rose', i<LEN-1?'Sonraki soru →':'Sonucu gör ★'); nb.disabled=true; nb.dataset.primary='';
     nb.onclick=()=>{ if(res[i]==null) return; i++; i<LEN ? draw() : finish(); };
     const row=el('div','center-row'); row.append(nb);
-    card.append(hd, el('div','gq', q.t==='tf'?'Bu ifade <b>doğru</b> mu, <b>yanlış</b> mı?':'Doğru seçeneği bulun.'), vis, o, why, row);
+    card.append(hd, el('div','gq', q.t==='tf'?'Bu ifade <b>doğru</b> mu, <b>yanlış</b> mı?':'Doğru seçeneği bul.'), vis, o, why, row);
   }
   function finish(){
     const n = okN>=9?3:okN>=7?2:1; stars(n);
